@@ -1,7 +1,7 @@
 package com.comp2042.controller;
 
 import com.comp2042.model.Game;
-import com.comp2042.utill.SoundManager;
+import com.comp2042.util.SoundManager;
 import com.comp2042.view.GameView;
 import com.comp2042.model.coins.*;
 import com.comp2042.model.Obstacle;
@@ -12,8 +12,6 @@ import javafx.animation.Timeline;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import java.util.Random;
 
 public class GameController {
     private Snake snake;

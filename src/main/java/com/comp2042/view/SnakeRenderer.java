@@ -91,7 +91,7 @@ public class SnakeRenderer {
         params.setFill(Color.TRANSPARENT);
         return image.snapshot(params, null);
     }
-    
+
     public void draw(GraphicsContext gc, Snake snake, double cellSize, double fullScale){
         int bodyIndex = 0;
         for (Point point : snake.getBody()) {

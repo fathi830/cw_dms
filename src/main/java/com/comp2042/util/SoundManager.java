@@ -1,4 +1,4 @@
-package com.comp2042.utill;
+package com.comp2042.util;
 
 import javafx.scene.media.AudioClip;
 
