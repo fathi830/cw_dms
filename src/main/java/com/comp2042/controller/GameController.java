@@ -61,7 +61,7 @@ public class GameController {
                 powerCoin();
                 game.incScore();
                 if (game.gameWon()) {
-                    gameView.drawGrid(coin, snake, obstacle, gameView.getGc(), false, 0);
+                    gameView.drawGrid(coin, snake, obstacle);
                     return;
                 }
                 newCoin();
@@ -70,7 +70,7 @@ public class GameController {
             inputHandler.unlockInput();
 
             if (!snake.getDead() || snake.hitSelf()) {
-                gameView.drawGrid(coin, snake, obstacle, gameView.getGc(), false, 0);
+                gameView.drawGrid(coin, snake, obstacle);
             }
 
             game.notifyGameOver(snake.getDead());
@@ -90,7 +90,7 @@ public class GameController {
         game.resetScore();
         obstacle.reset();
 
-        gameView.drawGrid(coin, snake, obstacle, gameView.getGc(), false, 0);
+        gameView.drawGrid(coin, snake, obstacle);
         gameView.resetTurns();
     }
 

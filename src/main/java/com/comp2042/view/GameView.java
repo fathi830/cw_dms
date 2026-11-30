@@ -45,7 +45,7 @@ public class GameView implements GameObserver {
         initX = scene.getWidth();
         initY = scene.getHeight();
         gc = gridCanvas.getGraphicsContext2D();
-        drawGrid(coin, snake, gc);
+        drawGrid(coin, snake);
 
         gameOverLabel = new Label("GAME OVER");
         gameOverLabel.setId("gameOverLabel");
@@ -95,10 +95,10 @@ public class GameView implements GameObserver {
 
         gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
         gameWonLabel.setFont(new Font("Arial", 25 * fullScale));
-        drawGrid(coin, snake, obstacle, gc, false, 0);
+        drawGrid(coin, snake, obstacle);
     }
 
-    public void drawGrid(Coin coin, Snake snake, Obstacle obstacle, GraphicsContext gc, boolean a, int b) {
+    public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
         gc.setFill(game.getColor());
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
@@ -112,7 +112,7 @@ public class GameView implements GameObserver {
         }
     }
 
-    private void drawGrid(Coin coin, Snake snake, GraphicsContext gc) {
+    private void drawGrid(Coin coin, Snake snake) {
         gc.setFill(game.getColor());
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
