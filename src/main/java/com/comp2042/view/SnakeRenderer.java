@@ -51,9 +51,7 @@ public class SnakeRenderer {
         Image rotatedImage;
         if (snake.getBody().size() <= 1) {
             imageTail.setRotate(snake.getSnakeDir());
-            SnapshotParameters params = new SnapshotParameters();
-            params.setFill(javafx.scene.paint.Color.TRANSPARENT);
-            rotatedImage = imageTail.snapshot(params, null);
+            rotatedImage = getRotatedImage(imageTail);
         } else if (index == 0) {
             int rotateTail;
             if (snake.getBody().get(1).getX() == snake.getBody().get(0).getX() && snake.getBody().get(1).getY() == snake.getBody().get(0).getY() - 1) {
@@ -66,19 +64,13 @@ public class SnakeRenderer {
                 rotateTail = 90;
             }
             imageTail.setRotate(rotateTail);
-            SnapshotParameters params = new SnapshotParameters();
-            params.setFill(javafx.scene.paint.Color.TRANSPARENT);
-            rotatedImage = imageTail.snapshot(params, null);
+            rotatedImage = getRotatedImage(imageTail);
         } else if (index > 0 && (turnArray[(int) snake.getBody().get(index).getX()][(int) snake.getBody().get(index).getY()] != 0)) {
             imageTurn.setRotate(90 * turnArray[(int) snake.getBody().get(index).getX()][(int) snake.getBody().get(index).getY()]);
-            SnapshotParameters params = new SnapshotParameters();
-            params.setFill(javafx.scene.paint.Color.TRANSPARENT);
-            rotatedImage = imageTurn.snapshot(params, null);
+            rotatedImage = getRotatedImage(imageTurn);
         } else {
             imageBody.setRotate(snake.getBodyDir(index));
-            SnapshotParameters params = new SnapshotParameters();
-            params.setFill(Color.TRANSPARENT);
-            rotatedImage = imageBody.snapshot(params, null);
+            rotatedImage = getRotatedImage(imageBody);
         }
 
         if (turnArray[(int) snake.getBody().get(0).getX()][(int) snake.getBody().get(0).getY()] != 0) {
@@ -90,12 +82,16 @@ public class SnakeRenderer {
 
     private void drawHead(Snake snake, GraphicsContext gc, double cellSize, double fullScale) {
         imageHead.setRotate(snake.getSnakeDir());
-        SnapshotParameters params = new SnapshotParameters();
-        params.setFill(Color.TRANSPARENT);
-        Image rotatedImage = imageHead.snapshot(params, null);
+        Image rotatedImage = getRotatedImage(imageHead);
         gc.drawImage(rotatedImage, (snake.getHead().x * cellSize) * fullScale, (snake.getHead().y * cellSize) * fullScale, cellSize * fullScale, cellSize * fullScale);
     }
 
+    private Image getRotatedImage(ImageView image) {
+        SnapshotParameters params = new SnapshotParameters();
+        params.setFill(Color.TRANSPARENT);
+        return image.snapshot(params, null);
+    }
+    
     public void draw(GraphicsContext gc, Snake snake, double cellSize, double fullScale){
         int bodyIndex = 0;
         for (Point point : snake.getBody()) {

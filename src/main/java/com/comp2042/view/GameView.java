@@ -99,16 +99,16 @@ public class GameView implements GameObserver {
     }
 
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
-        gc.setFill(game.getColor());
-        gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
-
-        gc.drawImage(getCoinImage(coin), (coin.getPos().x * game.getMultiplier()) * fullScale, (coin.getPos().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale - 3 * fullScale, game.getMultiplier() * fullScale - 3 * fullScale);
-
-        snakeRenderer.draw(gc, snake, game.getMultiplier(), fullScale);
+        drawGrid(coin, snake);
 
         gc.setFill(obstacle.getColor());
         for (Point point : obstacle.getObstacles()) {
-            gc.fillRect(point.x * game.getMultiplier() * fullScale, point.y * game.getMultiplier() * fullScale, game.getMultiplier() * fullScale, game.getMultiplier() * fullScale);
+            gc.fillRect(
+                    point.x * game.getMultiplier() * fullScale,
+                    point.y * game.getMultiplier() * fullScale,
+                    game.getMultiplier() * fullScale,
+                    game.getMultiplier() * fullScale
+            );
         }
     }
 
