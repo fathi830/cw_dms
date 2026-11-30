@@ -1,9 +1,6 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coins.Coin;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.paint.Color;
 
 import java.awt.*;
 import java.util.ArrayList;

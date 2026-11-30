@@ -5,7 +5,6 @@ import javafx.scene.media.AudioClip;
 public class SoundManager {
     private final String coinEatenSoundPath = "resources/views/res/coinSound.wav";
     private AudioClip coinSound;
-    private boolean muted = false;
 
 
     public SoundManager() {

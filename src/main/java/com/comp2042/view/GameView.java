@@ -25,8 +25,6 @@ public class GameView implements GameObserver {
     private Label gameOverLabel;
     private Label gameWonLabel;
     private Label scoreLabel;
-    private boolean gameOverVis = false;
-    private boolean gameWonVis = false;
     private Game game;
     private double initX;
     private double initY;
@@ -131,14 +129,12 @@ public class GameView implements GameObserver {
 
     public void onGameWon(boolean won){
         if (gameWonLabel != null){
-            gameWonVis = won;
             gameWonLabel.setVisible(won);
         }
     }
 
     public void onGameOver(boolean isOver){
         if  (gameOverLabel != null){
-            gameOverVis = isOver;
             gameOverLabel.setVisible(isOver);
         }
     }
