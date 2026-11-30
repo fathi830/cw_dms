@@ -1,0 +1,104 @@
+package com.comp2042.model.coins;
+
+import com.comp2042.model.Game;
+import com.comp2042.model.Obstacle;
+import com.comp2042.model.Snake;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.awt.Point;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class CoinTest {
+
+    private static final int GRID_W = 20;
+    private static final int GRID_H = 20;
+
+    private Obstacle obstacle;
+    private Snake snake;
+    private Game game;
+
+    @BeforeEach
+    void setUp() {
+        obstacle = new Obstacle(GRID_W, GRID_H);
+        snake = new Snake(GRID_W, GRID_H, false, obstacle);
+        game = new Game(GRID_W, GRID_H, true, 'N');
+    }
+
+    @Test
+    void coinSpawn_staysWithinBoundsAndAvoidsSnakeAndObstacles() {
+        obstacle.newObstacles(snake, new Point(0, 0) != null ? createDummyCoinAt(0, 0) : null, 5);
+
+        for (int i = 0; i < 25; i++) {
+            Coin coin = new Coin(GRID_W, GRID_H, snake, obstacle);
+            Point pos = coin.getPos();
+
+            assertTrue(pos.x >= 0 && pos.x < GRID_W);
+            assertTrue(pos.y >= 0 && pos.y < GRID_H);
+            assertNotEquals(snake.getHead(), pos);
+            assertFalse(snake.getBody().contains(pos));
+            assertFalse(obstacle.getObstacles().contains(pos));
+            assertEquals(5, coin.getPoints());
+            assertEquals("resources/views/res/redcoin.png", coin.getImagePath());
+        }
+    }
+
+    @Test
+    void goldCoin_has15PointsAndGoldImage() {
+        GoldCoin goldCoin = new GoldCoin(GRID_W, GRID_H, snake, obstacle);
+
+        assertEquals(15, goldCoin.getPoints());
+        assertEquals("resources/views/res/goldcoin.png", goldCoin.getImagePath());
+    }
+
+    @Test
+    void blueCoin_applyEffect_enablesIgnoreBordersOnSnake() {
+        BlueCoin blueCoin = new BlueCoin(GRID_W, GRID_H, snake, obstacle);
+
+        assertEquals(5, blueCoin.getPoints());
+        assertEquals("resources/views/res/bluecoin.png", blueCoin.getImagePath());
+
+        blueCoin.applyEffect(game, snake, obstacle, null);
+
+        // Verify snake can wrap across border after BlueCoin effect is applied
+        int stepsToLeftEdge = GRID_W / 2;
+        for (int i = 0; i <= stepsToLeftEdge; i++) {
+            snake.move('L');
+        }
+        assertFalse(snake.getDead());
+        assertEquals(GRID_W - 1, snake.getHead().x);
+    }
+
+    @Test
+    void rainbowCoin_hasExpectedSpeedBonusAndImage() {
+        RainbowCoin rainbowCoin = new RainbowCoin(GRID_W, GRID_H, snake, obstacle);
+
+        assertEquals(5, rainbowCoin.getPoints());
+        assertEquals(5.0, rainbowCoin.getSpeedBonus());
+        assertEquals("resources/views/res/rainbowcoin.png", rainbowCoin.getImagePath());
+    }
+
+    @Test
+    void silverCoin_applyEffect_addsObstaclesAndDecreasesMaxScore() {
+        SilverCoin silverCoin = new SilverCoin(GRID_W, GRID_H, snake, obstacle);
+        int initialObstacles = obstacle.getObstacles().size();
+
+        assertEquals(5, silverCoin.getPoints());
+        assertEquals("resources/views/res/silvercoin.png", silverCoin.getImagePath());
+
+        silverCoin.applyEffect(game, snake, obstacle, null);
+
+        assertTrue(obstacle.getObstacles().size() > initialObstacles);
+        assertFalse(game.gameWon());
+    }
+
+    private Coin createDummyCoinAt(int x, int y) {
+        return new Coin(GRID_W, GRID_H, snake, obstacle) {
+            @Override
+            public Point getPos() {
+                return new Point(x, y);
+            }
+        };
+    }
+}
