@@ -39,7 +39,7 @@ public class GameController {
     }
 
     private final Timeline animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-        if (snake.getDead()) {
+        if (snake.isDead()) {
             return;
         } else {
 
@@ -53,7 +53,7 @@ public class GameController {
                 snake.move('D');
             }
 
-            if (!snake.getDead() && snake.ateCoin(coin)) {
+            if (!snake.isDead() && snake.ateCoin(coin)) {
                 soundManager.playCoinEatenSound();
 
                 powerCoin();
@@ -67,11 +67,11 @@ public class GameController {
 
             inputHandler.unlockInput();
 
-            if (!snake.getDead() || snake.hitSelf()) {
+            if (!snake.isDead() || snake.hitSelf()) {
                 gameView.drawGrid(coin, snake, obstacle);
             }
 
-            game.notifyGameOver(snake.getDead());
+            game.notifyGameOver(snake.isDead());
         }
     }));
 

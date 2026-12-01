@@ -66,7 +66,7 @@ class CoinTest {
         for (int i = 0; i <= stepsToLeftEdge; i++) {
             snake.move('L');
         }
-        assertFalse(snake.getDead());
+        assertFalse(snake.isDead());
         assertEquals(GRID_W - 1, snake.getHead().x);
     }
 

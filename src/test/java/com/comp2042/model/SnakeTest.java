@@ -24,7 +24,7 @@ class SnakeTest {
 
     @Test
     void initialState_setsHeadAndBodyInCenter() {
-        assertFalse(snake.getDead());
+        assertFalse(snake.isDead());
         assertEquals(new Point(GRID_W / 2, GRID_H / 2), snake.getHead());
         assertEquals(1, snake.getBody().size());
         assertEquals(new Point(GRID_W / 2 + 1, GRID_H / 2), snake.getBody().get(0));
@@ -35,7 +35,7 @@ class SnakeTest {
         Point startHead = snake.getHead();
         snake.move('U');
 
-        assertFalse(snake.getDead());
+        assertFalse(snake.isDead());
         assertEquals(new Point(startHead.x, startHead.y - 1), snake.getHead());
         assertEquals(0, snake.getSnakeDir());
     }
@@ -80,12 +80,12 @@ class SnakeTest {
         Point edgeHead = snake.getHead();
         // Move left until hitting x = 0, then one more step out of bounds
         for (int i = 0; i <= edgeHead.x; i++) {
-            if (!snake.getDead()) {
+            if (!snake.isDead()) {
                 snake.move('L');
             }
         }
 
-        assertTrue(snake.getDead());
+        assertTrue(snake.isDead());
         assertEquals(0, snake.getHead().x);
     }
 
@@ -100,7 +100,7 @@ class SnakeTest {
         // Next step crosses x = 0 and should wrap to GRID_W - 1
         wrapSnake.move('L');
 
-        assertFalse(wrapSnake.getDead());
+        assertFalse(wrapSnake.isDead());
         assertEquals(GRID_W - 1, wrapSnake.getHead().x);
     }
 
@@ -111,7 +111,7 @@ class SnakeTest {
 
         snake.move('L');
 
-        assertTrue(snake.getDead());
+        assertTrue(snake.isDead());
         assertNotEquals(target, snake.getHead());
     }
 
@@ -124,7 +124,7 @@ class SnakeTest {
             snake.move('L');
         }
 
-        assertFalse(snake.getDead());
+        assertFalse(snake.isDead());
         assertEquals(GRID_W - 1, snake.getHead().x);
     }
 
@@ -133,7 +133,7 @@ class SnakeTest {
         Point before = snake.getHead();
         snake.move('X');
 
-        assertFalse(snake.getDead());
+        assertFalse(snake.isDead());
         assertEquals(before, snake.getHead());
     }
 }
