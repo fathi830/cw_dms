@@ -1,9 +1,9 @@
 package com.comp2042.model.coins;
 
-import com.comp2042.controller.GameController;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
+import com.comp2042.model.SpeedControl;
 
 import java.util.Random;
 
@@ -13,7 +13,7 @@ public class SilverCoin extends Coin {
     }
 
     @Override
-    public void applyEffect(Game game, Snake snake, Obstacle obstacle, GameController controller) {
+    public void applyEffect(Game game, Snake snake, Obstacle obstacle, SpeedControl speedControl) {
         Random rnd = new Random();
         obstacle.newObstacles(snake, this, rnd.nextInt(game.getWidth() * game.getHeight()/ 20) +3);
         game.decMaxScore(obstacle.getObstacles().size());    }

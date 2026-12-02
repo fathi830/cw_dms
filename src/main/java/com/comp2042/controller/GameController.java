@@ -1,6 +1,7 @@
 package com.comp2042.controller;
 
 import com.comp2042.model.Game;
+import com.comp2042.model.SpeedControl;
 import com.comp2042.util.SoundManager;
 import com.comp2042.view.GameView;
 import com.comp2042.model.coins.*;
@@ -12,7 +13,7 @@ import javafx.animation.Timeline;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class GameController {
+public class GameController implements SpeedControl {
     private Snake snake;
     private Coin coin;
     private GameView gameView;
@@ -116,6 +117,7 @@ public class GameController {
         return inputHandler;
     }
 
+    @Override
     public void setGameSpeed(double speed) {
         animation.setRate(speed);
     }

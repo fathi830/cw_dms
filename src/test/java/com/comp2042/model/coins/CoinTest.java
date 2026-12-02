@@ -81,6 +81,16 @@ class CoinTest {
     }
 
     @Test
+    void rainbowCoin_applyEffect_increasesSpeedByBonus() {
+        RainbowCoin coin = new RainbowCoin(GRID_W, GRID_H, snake, obstacle);
+        double[] captured = new double[1];
+
+        coin.applyEffect(game, snake, obstacle, speed -> captured[0] = speed);
+
+        assertEquals(game.getSpeed() + coin.getSpeedBonus(), captured[0]);
+    }
+
+    @Test
     void silverCoin_applyEffect_addsObstaclesAndDecreasesMaxScore() {
         SilverCoin silverCoin = new SilverCoin(GRID_W, GRID_H, snake, obstacle);
         int initialObstacles = obstacle.getObstacles().size();
