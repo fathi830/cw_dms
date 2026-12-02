@@ -11,7 +11,6 @@ public class CoinFactory {
 
     public static Coin createCoin(Game game, Snake snake, Obstacle obstacle){
         if (game.isPowerUp()) {
-            Random rnd = new Random();
             int ran = rnd.nextInt(12);
             if (ran == 1) {
                 return new GoldCoin(game.getWidth(), game.getHeight(), snake, obstacle);

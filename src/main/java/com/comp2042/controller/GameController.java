@@ -1,7 +1,7 @@
 package com.comp2042.controller;
 
 import com.comp2042.model.Game;
-import com.comp2042.utill.SoundManager;
+import com.comp2042.util.SoundManager;
 import com.comp2042.view.GameView;
 import com.comp2042.model.coins.*;
 import com.comp2042.model.Obstacle;
@@ -12,8 +12,6 @@ import javafx.animation.Timeline;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import java.util.Random;
 
 public class GameController {
     private Snake snake;
@@ -41,7 +39,7 @@ public class GameController {
     }
 
     private final Timeline animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-        if (snake.getDead()) {
+        if (snake.isDead()) {
             return;
         } else {
 
@@ -55,13 +53,13 @@ public class GameController {
                 snake.move('D');
             }
 
-            if (!snake.getDead() && snake.ateCoin(coin)) {
+            if (!snake.isDead() && snake.ateCoin(coin)) {
                 soundManager.playCoinEatenSound();
 
                 powerCoin();
                 game.incScore();
                 if (game.gameWon()) {
-                    gameView.drawGrid(coin, snake, obstacle, gameView.getGc(), false, 0);
+                    gameView.drawGrid(coin, snake, obstacle);
                     return;
                 }
                 newCoin();
@@ -69,11 +67,11 @@ public class GameController {
 
             inputHandler.unlockInput();
 
-            if (!snake.getDead() || snake.hitSelf()) {
-                gameView.drawGrid(coin, snake, obstacle, gameView.getGc(), false, 0);
+            if (!snake.isDead() || snake.hitSelf()) {
+                gameView.drawGrid(coin, snake, obstacle);
             }
 
-            game.notifyGameOver(snake.getDead());
+            game.notifyGameOver(snake.isDead());
         }
     }));
 
@@ -85,14 +83,12 @@ public class GameController {
         snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
 
-        int unusedObstacleCount = new Random().nextInt(game.getWidth() * game.getHeight() / 20) + 3;
-
         animation.setRate(game.getSpeed());
         inputHandler.resetInput();
         game.resetScore();
         obstacle.reset();
 
-        gameView.drawGrid(coin, snake, obstacle, gameView.getGc(), false, 0);
+        gameView.drawGrid(coin, snake, obstacle);
         gameView.resetTurns();
     }
 

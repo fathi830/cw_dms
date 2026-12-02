@@ -58,6 +58,7 @@ public class InputHandler {
     public void resetInput() {
         key = KeyCode.LEFT;
         keyPressed = false;
+        lastKey = KeyCode.LEFT;
     }
 
     public void unlockInput() {

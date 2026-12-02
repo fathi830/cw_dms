@@ -25,8 +25,6 @@ public class GameView implements GameObserver {
     private Label gameOverLabel;
     private Label gameWonLabel;
     private Label scoreLabel;
-    private boolean gameOverVis = false;
-    private boolean gameWonVis = false;
     private Game game;
     private double initX;
     private double initY;
@@ -47,7 +45,7 @@ public class GameView implements GameObserver {
         initX = scene.getWidth();
         initY = scene.getHeight();
         gc = gridCanvas.getGraphicsContext2D();
-        drawGrid(coin, snake, gc);
+        drawGrid(coin, snake);
 
         gameOverLabel = new Label("GAME OVER");
         gameOverLabel.setId("gameOverLabel");
@@ -97,24 +95,24 @@ public class GameView implements GameObserver {
 
         gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
         gameWonLabel.setFont(new Font("Arial", 25 * fullScale));
-        drawGrid(coin, snake, obstacle, gc, false, 0);
+        drawGrid(coin, snake, obstacle);
     }
 
-    public void drawGrid(Coin coin, Snake snake, Obstacle obstacle, GraphicsContext gc, boolean a, int b) {
-        gc.setFill(game.getColor());
-        gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
-
-        gc.drawImage(getCoinImage(coin), (coin.getPos().x * game.getMultiplier()) * fullScale, (coin.getPos().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale - 3 * fullScale, game.getMultiplier() * fullScale - 3 * fullScale);
-
-        snakeRenderer.draw(gc, snake, game.getMultiplier(), fullScale);
+    public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
+        drawGrid(coin, snake);
 
         gc.setFill(obstacle.getColor());
         for (Point point : obstacle.getObstacles()) {
-            gc.fillRect(point.x * game.getMultiplier() * fullScale, point.y * game.getMultiplier() * fullScale, game.getMultiplier() * fullScale, game.getMultiplier() * fullScale);
+            gc.fillRect(
+                    point.x * game.getMultiplier() * fullScale,
+                    point.y * game.getMultiplier() * fullScale,
+                    game.getMultiplier() * fullScale,
+                    game.getMultiplier() * fullScale
+            );
         }
     }
 
-    private void drawGrid(Coin coin, Snake snake, GraphicsContext gc) {
+    private void drawGrid(Coin coin, Snake snake) {
         gc.setFill(game.getColor());
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
@@ -131,14 +129,12 @@ public class GameView implements GameObserver {
 
     public void onGameWon(boolean won){
         if (gameWonLabel != null){
-            gameWonVis = won;
             gameWonLabel.setVisible(won);
         }
     }
 
     public void onGameOver(boolean isOver){
         if  (gameOverLabel != null){
-            gameOverVis = isOver;
             gameOverLabel.setVisible(isOver);
         }
     }
