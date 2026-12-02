@@ -22,10 +22,6 @@ public class SnakeRenderer {
     // Rotated sprites are rendered once and reused
     private final Map<String, Image> spriteCache = new HashMap<>();
 
-    public SnakeRenderer(int width, int height) {
-        // size no longer needed; constructor kept so callers don't change
-    }
-
     public void draw(GraphicsContext gc, Snake snake, double cellSize, double fullScale) {
         double size = cellSize * fullScale;
         List<Point> body = snake.getBody();   // copy once, not per segment

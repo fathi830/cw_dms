@@ -1,9 +1,10 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coins.Coin;
-import java.util.Objects;
-import java.awt.Point;
+
+import java.awt.*;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Snake {
     private static final int MIN_BODY_FOR_SELF_HIT = 4;

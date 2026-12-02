@@ -41,7 +41,7 @@ public class GameView implements GameObserver {
     public GameView(Game game) {
         this.game = game;
         this.game.addObserver(this);
-        this.snakeRenderer = new SnakeRenderer(game.getWidth(), game.getHeight());
+        this.snakeRenderer = new SnakeRenderer();
         this.cellSize = cellSizeFor(game.getHeight());
     }
 
@@ -74,14 +74,14 @@ public class GameView implements GameObserver {
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snake, Coin coin) {
         primaryStage.setFullScreen(fullScreen);
 
-        double xScaling = Screen.getPrimary().getVisualBounds().getHeight() / initY;
-        double yScaling = Screen.getPrimary().getVisualBounds().getWidth() / initX;
+        double heightScaling = Screen.getPrimary().getVisualBounds().getHeight() / initY;
+        double widthScaling = Screen.getPrimary().getVisualBounds().getWidth() / initX;
 
         if (fullScreen && !fullsize) {
-            if (xScaling < yScaling) {
-                fullScale = xScaling;
+            if (heightScaling < widthScaling) {
+                fullScale = heightScaling;
             } else {
-                fullScale = yScaling;
+                fullScale = widthScaling;
             }
             gridCanvas.setWidth(gridCanvas.getWidth() * fullScale);
             gridCanvas.setHeight(gridCanvas.getHeight() * fullScale);
