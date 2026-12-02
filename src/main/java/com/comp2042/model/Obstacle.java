@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class Obstacle {
+    private static final int MAX_OBSTACLES = 50;
 
     private final Random rnd = new Random();
     private ArrayList<Point> obstacles = new ArrayList<>();
@@ -19,7 +20,7 @@ public class Obstacle {
     }
 
     public void newObstacles(Snake snake, Coin coin, int amount) {
-        if (obstacles.size() > 50) {
+        if (obstacles.size() > MAX_OBSTACLES) {
             return;
         }
         for (int i = 0; i < amount; i++) {

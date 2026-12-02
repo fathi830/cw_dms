@@ -6,6 +6,8 @@ import java.awt.Point;
 import java.util.ArrayList;
 
 public class Snake {
+    private static final int MIN_BODY_FOR_SELF_HIT = 4;
+
     private boolean dead = false;
     private final Point head = new Point();
     private final ArrayList<Point> body = new ArrayList<>();
@@ -45,7 +47,7 @@ public class Snake {
             crash(previous);
         }
 
-        if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
+        if (body.size() > MIN_BODY_FOR_SELF_HIT && hitSelf() && !body.get(0).equals(head)) {
             dead = true;
         }
     }
