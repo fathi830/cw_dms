@@ -1,9 +1,6 @@
 package com.comp2042.model.coins;
 
-import com.comp2042.model.Direction;
-import com.comp2042.model.Game;
-import com.comp2042.model.Obstacle;
-import com.comp2042.model.Snake;
+import com.comp2042.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +21,7 @@ class CoinTest {
     void setUp() {
         obstacle = new Obstacle(GRID_W, GRID_H);
         snake = new Snake(GRID_W, GRID_H, false, obstacle);
-        game = new Game(GRID_W, GRID_H, true, 'N');
+        game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
     }
 
     @Test

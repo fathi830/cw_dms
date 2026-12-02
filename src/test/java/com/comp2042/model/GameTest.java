@@ -18,7 +18,7 @@ class GameTest {
 
     @BeforeEach
     void setUp() {
-        game = new Game(GRID_W, GRID_H, true, 'N');
+        game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
     }
 
     @Test
@@ -36,8 +36,8 @@ class GameTest {
 
     @Test
     void easyAndHardDifficulty_configureBordersAndSpeed() {
-        Game easyGame = new Game(GRID_W, GRID_H, false, 'E');
-        Game hardGame = new Game(GRID_W, GRID_H, true, 'H');
+        Game easyGame = new Game(GRID_W, GRID_H, false, Difficulty.EASY);
+        Game hardGame = new Game(GRID_W, GRID_H, true, Difficulty.HARD);
 
         assertTrue(easyGame.isNoBorder());
         assertEquals(8.5, easyGame.getSpeed());
@@ -48,8 +48,14 @@ class GameTest {
     }
 
     @Test
+    void constructor_withNullDifficulty_throwsException() {
+        assertThrows(NullPointerException.class,
+                () -> new Game(GRID_W, GRID_H, true, null));
+    }
+
+    @Test
     void largeGridHeight_usesSmallerMultiplier() {
-        Game tallGame = new Game(60, 60, false, 'N');
+        Game tallGame = new Game(60, 60, false, Difficulty.NORMAL);
         assertEquals(10.0, tallGame.getMultiplier());
     }
 
