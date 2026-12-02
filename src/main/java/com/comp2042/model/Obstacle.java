@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class Obstacle {
+
+    private final Random rnd = new Random();
     private ArrayList<Point> obstacles = new ArrayList<>();
     private int x;
     private int y;
@@ -20,14 +22,36 @@ public class Obstacle {
         if (obstacles.size() > 50) {
             return;
         }
-        Random rnd = new Random();
-        Point p;
-        for (int i=0; i<amount; i++) {
-            do {
-                p = new Point(rnd.nextInt(x), rnd.nextInt(y));
-            } while (coin.getPos().equals(p) || snake.getBody().contains(p) || snake.getHead().equals(p) || obstacles.contains(p));
-            obstacles.add(p);
+        for (int i = 0; i < amount; i++) {
+            ArrayList<Point> freeCells = findFreeCells(snake, coin);
+            if (freeCells.isEmpty()) {
+                return;   // no space left, stop instead of looping forever
+            }
+            Point chosen = freeCells.get(rnd.nextInt(freeCells.size()));
+            obstacles.add(chosen);
         }
+    }
+
+    /** Returns every cell that has no snake, coin or obstacle on it. */
+    private ArrayList<Point> findFreeCells(Snake snake, Coin coin) {
+        ArrayList<Point> freeCells = new ArrayList<>();
+        Point head = snake.getHead();
+        ArrayList<Point> body = snake.getBody();
+        Point coinPos = coin.getPos();
+
+        for (int cellX = 0; cellX < x; cellX++) {
+            for (int cellY = 0; cellY < y; cellY++) {
+                Point cell = new Point(cellX, cellY);
+                boolean taken = cell.equals(head)
+                        || cell.equals(coinPos)
+                        || body.contains(cell)
+                        || obstacles.contains(cell);
+                if (!taken) {
+                    freeCells.add(cell);
+                }
+            }
+        }
+        return freeCells;
     }
 
     public ArrayList<Point> getObstacles() {
