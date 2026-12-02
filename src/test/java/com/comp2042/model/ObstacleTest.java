@@ -27,7 +27,7 @@ class ObstacleTest {
 
     @Test
     void initialState_isEmpty() {
-        assertTrue(obstacle.getObstacles().isEmpty());
+        assertTrue(obstacle.isEmpty());
     }
 
     @Test
@@ -35,7 +35,7 @@ class ObstacleTest {
         int amount = 5;
         obstacle.newObstacles(snake, coin, amount);
 
-        assertEquals(amount, obstacle.getObstacles().size());
+        assertEquals(amount, obstacle.getCount());
         for (Point p : obstacle.getObstacles()) {
             assertTrue(p.x >= 0 && p.x < GRID_W);
             assertTrue(p.y >= 0 && p.y < GRID_H);
@@ -48,26 +48,26 @@ class ObstacleTest {
     @Test
     void newObstacles_whenAboveCap_doesNotAddMoreObstacles() {
         obstacle.newObstacles(snake, coin, 52);
-        int countBefore = obstacle.getObstacles().size();
+        int countBefore = obstacle.getCount();
         assertTrue(countBefore > 50);
 
         obstacle.newObstacles(snake, coin, 5);
-        assertEquals(countBefore, obstacle.getObstacles().size());
+        assertEquals(countBefore, obstacle.getCount());
     }
 
     @Test
     void newObstacles_withZeroAmount_addsNothing() {
         obstacle.newObstacles(snake, coin, 0);
-        assertTrue(obstacle.getObstacles().isEmpty());
+        assertTrue(obstacle.isEmpty());
     }
 
     @Test
     void reset_clearsAllObstacles() {
         obstacle.newObstacles(snake, coin, 6);
-        assertFalse(obstacle.getObstacles().isEmpty());
+        assertFalse(obstacle.isEmpty());
 
         obstacle.reset();
-        assertTrue(obstacle.getObstacles().isEmpty());
+        assertTrue(obstacle.isEmpty());
     }
 
     @Test
@@ -80,11 +80,47 @@ class ObstacleTest {
         smallObstacle.newObstacles(smallSnake, smallCoin, 100);   // asks for far too many
 
         // 9 cells - 1 head - 1 body - 1 coin = 6 free cells
-        assertEquals(6, smallObstacle.getObstacles().size());
+        assertEquals(6, smallObstacle.getCount());
         for (Point p : smallObstacle.getObstacles()) {
             assertNotEquals(smallSnake.getHead(), p);
             assertFalse(smallSnake.getBody().contains(p));
             assertNotEquals(smallCoin.getPos(), p);
         }
+    }
+
+    @Test
+    void getObstacles_returnsCopy_soOutsideChangesDoNotAffectObstacle() {
+        obstacle.add(new Point(1, 1));
+
+        obstacle.getObstacles().clear();
+
+        assertEquals(1, obstacle.getCount());
+    }
+
+    @Test
+    void add_sameCellTwice_storesItOnce() {
+        obstacle.add(new Point(2, 2));
+        obstacle.add(new Point(2, 2));
+
+        assertEquals(1, obstacle.getCount());
+        assertTrue(obstacle.contains(new Point(2, 2)));
+    }
+
+    @Test
+    void add_outsideGrid_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> obstacle.add(new Point(-1, 0)));
+        assertThrows(IllegalArgumentException.class, () -> obstacle.add(new Point(GRID_W, 0)));
+        assertThrows(IllegalArgumentException.class, () -> obstacle.add(new Point(0, GRID_H)));
+    }
+
+    @Test
+    void contains_andIsEmpty_reflectTheCurrentObstacles() {
+        assertTrue(obstacle.isEmpty());
+        assertFalse(obstacle.contains(new Point(3, 3)));
+
+        obstacle.add(new Point(3, 3));
+
+        assertFalse(obstacle.isEmpty());
+        assertTrue(obstacle.contains(new Point(3, 3)));
     }
 }

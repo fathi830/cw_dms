@@ -97,7 +97,7 @@ class SnakeTest {
     @Test
     void moveIntoObstacle_marksSnakeDeadAndRevertsHead() {
         Point startHead = snake.getHead();
-        obstacle.getObstacles().add(new Point(startHead.x - 1, startHead.y));
+        obstacle.add(new Point(startHead.x - 1, startHead.y));
 
         snake.move(Direction.LEFT);
 
@@ -203,7 +203,7 @@ class SnakeTest {
         for (int i = 0; i < GRID_W / 2; i++) {
             wrapSnake.move(Direction.LEFT);                 // head is now at x = 0
         }
-        obstacle.getObstacles().add(new Point(GRID_W - 1, wrapSnake.getHead().y));
+        obstacle.add(new Point(GRID_W - 1, wrapSnake.getHead().y));
 
         wrapSnake.move(Direction.LEFT);                     // would wrap onto the obstacle
 

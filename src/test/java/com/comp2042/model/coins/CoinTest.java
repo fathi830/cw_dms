@@ -36,7 +36,7 @@ class CoinTest {
             assertTrue(pos.y >= 0 && pos.y < GRID_H);
             assertNotEquals(snake.getHead(), pos);
             assertFalse(snake.getBody().contains(pos));
-            assertFalse(obstacle.getObstacles().contains(pos));
+            assertFalse(obstacle.contains(pos));
             assertEquals(5, coin.getPoints());
             assertEquals("resources/views/res/redcoin.png", coin.getImagePath());
         }
@@ -90,14 +90,14 @@ class CoinTest {
     @Test
     void silverCoin_applyEffect_addsObstaclesAndDecreasesMaxScore() {
         SilverCoin silverCoin = new SilverCoin(GRID_W, GRID_H, snake, obstacle);
-        int initialObstacles = obstacle.getObstacles().size();
+        int initialObstacles = obstacle.getCount();
 
         assertEquals(5, silverCoin.getPoints());
         assertEquals("resources/views/res/silvercoin.png", silverCoin.getImagePath());
 
         silverCoin.applyEffect(game, snake, obstacle, null);
 
-        assertTrue(obstacle.getObstacles().size() > initialObstacles);
+        assertTrue(obstacle.getCount() > initialObstacles);
         assertFalse(game.gameWon());
     }
 
