@@ -1,7 +1,6 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coins.Coin;
-import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,9 +25,8 @@ class ObstacleTest {
     }
 
     @Test
-    void initialState_isEmptyAndHasExpectedColor() {
+    void initialState_isEmpty() {
         assertTrue(obstacle.getObstacles().isEmpty());
-        assertEquals(Color.BLACK, obstacle.getColor());
     }
 
     @Test

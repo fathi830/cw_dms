@@ -1,19 +1,15 @@
 package com.comp2042.model;
 
-import javafx.scene.paint.Color;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 public class Game {
 
-    private Color color = Color.web("feffe4");
     private int width;
     private int height;
     private int score;
     private int maxScore;
-    private double multiplier;
     private int scorePoints;
     private double speed;
     private boolean powerUp;
@@ -28,11 +24,6 @@ public class Game {
         width = x;
         height = y;
         maxScore = x * y - 2;
-        if (height > 50) {
-            multiplier = 10;
-        } else {
-            multiplier = 20;
-        }
     }
 
     public boolean gameWon() {
@@ -49,14 +40,6 @@ public class Game {
 
     public int getHeight() {
         return height;
-    }
-
-    public Color getColor() {
-        return color;
-    }
-
-    public double getMultiplier() {
-        return multiplier;
     }
 
     public int getScorePoints() {

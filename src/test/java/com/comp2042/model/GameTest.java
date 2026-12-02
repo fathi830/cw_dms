@@ -1,6 +1,5 @@
 package com.comp2042.model;
 
-import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -30,8 +29,6 @@ class GameTest {
         assertFalse(game.isNoBorder());
         assertTrue(game.isPowerUp());
         assertEquals(8.5, game.getSpeed());
-        assertEquals(20.0, game.getMultiplier());
-        assertEquals(Color.web("feffe4"), game.getColor());
     }
 
     @Test
@@ -51,12 +48,6 @@ class GameTest {
     void constructor_withNullDifficulty_throwsException() {
         assertThrows(NullPointerException.class,
                 () -> new Game(GRID_W, GRID_H, true, null));
-    }
-
-    @Test
-    void largeGridHeight_usesSmallerMultiplier() {
-        Game tallGame = new Game(60, 60, false, Difficulty.NORMAL);
-        assertEquals(10.0, tallGame.getMultiplier());
     }
 
     @Test

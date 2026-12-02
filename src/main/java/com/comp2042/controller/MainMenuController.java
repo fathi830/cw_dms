@@ -45,7 +45,10 @@ public class MainMenuController {
         GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage);
 
         StackPane gamePane = new StackPane();
-        gameScene = new Scene(gamePane, game.getWidth() * game.getMultiplier(), game.getHeight() * game.getMultiplier());
+        gameScene = new Scene(gamePane,
+                game.getWidth() * gameView.getCellSize(),
+                game.getHeight() * gameView.getCellSize()
+        );
 
         gameScene.setOnKeyPressed(controller.getInputHandler()::handle);
 
