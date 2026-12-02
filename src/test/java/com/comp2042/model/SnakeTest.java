@@ -197,6 +197,20 @@ class SnakeTest {
         assertEquals(oldHead, snake.getBody().get(0));
     }
 
+    @Test
+    void moveAcrossBorder_ontoObstacle_marksSnakeDead() {
+        Snake wrapSnake = new Snake(GRID_W, GRID_H, true, obstacle);
+        for (int i = 0; i < GRID_W / 2; i++) {
+            wrapSnake.move(Direction.LEFT);                 // head is now at x = 0
+        }
+        obstacle.getObstacles().add(new Point(GRID_W - 1, wrapSnake.getHead().y));
+
+        wrapSnake.move(Direction.LEFT);                     // would wrap onto the obstacle
+
+        assertTrue(wrapSnake.isDead());
+        assertEquals(0, wrapSnake.getHead().x);
+    }
+
     private void moveAndGrow(Direction dir) {
         snake.move(dir);
     }

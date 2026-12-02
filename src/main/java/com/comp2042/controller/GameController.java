@@ -46,7 +46,7 @@ public class GameController implements SpeedControl {
 
     /** One step of the game loop. */
     private void tick() {
-        if (snake.isDead()) {
+        if (snake.isDead() || game.gameWon()) {
             return;
         }
 
