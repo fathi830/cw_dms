@@ -58,28 +58,6 @@ class SnakeTest {
     }
 
     @Test
-    void ateCoin_whenNotOnCoin_keepsBodySizeSame() {
-        int initialBodySize = snake.getBody().size();
-
-        snake.move(Direction.UP);
-        boolean eaten = snake.ateCoin(coinAt(0, 0));
-
-        assertFalse(eaten);
-        assertEquals(initialBodySize, snake.getBody().size());
-    }
-
-    @Test
-    void ateCoin_whenOnCoin_growsBodyByOne() {
-        int bodySizeBeforeMove = snake.getBody().size();
-        snake.move(Direction.UP);
-
-        boolean eaten = snake.ateCoin(coinAt(snake.getHead().x, snake.getHead().y));
-
-        assertTrue(eaten);
-        assertEquals(bodySizeBeforeMove + 1, snake.getBody().size());
-    }
-
-    @Test
     void moveIntoWall_withBordersEnabled_marksSnakeDeadAndRevertsHead() {
         int stepsToEdge = snake.getHead().x;
 
@@ -174,9 +152,53 @@ class SnakeTest {
         assertEquals(new Point(GRID_W / 2, GRID_H / 2), snake.getHead());
     }
 
+    @Test
+    void isOnCoin_whenHeadIsOnCoin_returnsTrueAndDoesNotChangeBody() {
+        snake.move(Direction.UP);
+        int bodySize = snake.getBody().size();
+
+        assertTrue(snake.isOnCoin(coinAt(snake.getHead().x, snake.getHead().y)));
+        assertEquals(bodySize, snake.getBody().size());
+    }
+
+    @Test
+    void isOnCoin_whenHeadIsNotOnCoin_returnsFalse() {
+        snake.move(Direction.UP);
+
+        assertFalse(snake.isOnCoin(coinAt(0, 0)));
+    }
+
+    @Test
+    void move_withoutRemoveTail_growsBodyByOne() {
+        int sizeBefore = snake.getBody().size();
+
+        snake.move(Direction.UP);
+
+        assertEquals(sizeBefore + 1, snake.getBody().size());
+    }
+
+    @Test
+    void moveThenRemoveTail_keepsSameLength() {
+        int sizeBefore = snake.getBody().size();
+
+        snake.move(Direction.UP);
+        snake.removeTail();
+
+        assertEquals(sizeBefore, snake.getBody().size());
+    }
+
+    @Test
+    void removeTail_removesTheOldestSegment() {
+        Point oldHead = snake.getHead();
+        snake.move(Direction.UP);          // body is now: [first body segment, oldHead]
+
+        snake.removeTail();                // the first body segment goes away
+
+        assertEquals(oldHead, snake.getBody().get(0));
+    }
+
     private void moveAndGrow(Direction dir) {
         snake.move(dir);
-        snake.ateCoin(coinAt(snake.getHead().x, snake.getHead().y));
     }
 
     private Coin coinAt(int x, int y) {

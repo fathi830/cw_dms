@@ -45,16 +45,20 @@ public class GameController implements SpeedControl {
 
             snake.move(inputHandler.getDirection());
 
-            if (!snake.isDead() && snake.ateCoin(coin)) {
-                soundManager.playCoinEatenSound();
+            if (!snake.isDead()) {
+                if (snake.isOnCoin(coin)) {
+                    soundManager.playCoinEatenSound();
 
-                powerCoin();
-                game.incScore();
-                if (game.gameWon()) {
-                    gameView.drawGrid(coin, snake, obstacle);
-                    return;
+                    powerCoin();
+                    game.incScore();
+                    if (game.gameWon()) {
+                        gameView.drawGrid(coin, snake, obstacle);
+                        return;
+                    }
+                    newCoin();
+                } else {
+                    snake.removeTail();
                 }
-                newCoin();
             }
 
             inputHandler.unlockInput();

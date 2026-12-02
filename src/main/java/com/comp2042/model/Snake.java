@@ -51,11 +51,19 @@ public class Snake {
         }
     }
 
-    public boolean ateCoin(Coin coin) {
-        if (!head.equals(coin.getPos())) {
-            body.remove(0);
-        }
+    /**
+     * Checks if the head is on the coin. This does not change the snake.
+     *
+     * @param coin the coin to check
+     * @return true if the head is on the same cell as the coin
+     */
+    public boolean isOnCoin(Coin coin) {
         return head.equals(coin.getPos());
+    }
+
+    /** Removes the oldest body segment (the tail). Call it after a move when the snake did not eat. */
+    public void removeTail() {
+        body.remove(0);
     }
 
     private boolean borderControl() {
