@@ -1,7 +1,7 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coins.Coin;
-
+import java.util.Objects;
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -26,6 +26,7 @@ public class Snake {
     }
 
     public void move(Direction dir) {
+        Objects.requireNonNull(dir, "dir");
         body.add(new Point(head));
         direction = dir;
         head.translate(dir.getDx(), dir.getDy());

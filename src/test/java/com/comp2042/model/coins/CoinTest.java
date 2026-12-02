@@ -29,7 +29,7 @@ class CoinTest {
 
     @Test
     void coinSpawn_staysWithinBoundsAndAvoidsSnakeAndObstacles() {
-        obstacle.newObstacles(snake, new Point(0, 0) != null ? createDummyCoinAt(0, 0) : null, 5);
+        obstacle.newObstacles(snake, createDummyCoinAt(0, 0), 5);
 
         for (int i = 0; i < 25; i++) {
             Coin coin = new Coin(GRID_W, GRID_H, snake, obstacle);

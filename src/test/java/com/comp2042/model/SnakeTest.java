@@ -23,34 +23,46 @@ class SnakeTest {
     }
 
     @Test
-    void initialState_setsHeadAndBodyInCenter() {
+    void initialState_setsHeadAndBodyInCenterFacingLeft() {
         assertFalse(snake.isDead());
         assertEquals(new Point(GRID_W / 2, GRID_H / 2), snake.getHead());
         assertEquals(1, snake.getBody().size());
         assertEquals(new Point(GRID_W / 2 + 1, GRID_H / 2), snake.getBody().get(0));
+        assertEquals(Direction.LEFT, snake.getDirection());
     }
 
     @Test
-    void moveUp_updatesHeadAndDirection() {
-        Point startHead = snake.getHead();
-        snake.move(Direction.UP);
+    void move_updatesHeadAndDirectionForEachDirection() {
+        for (Direction dir : Direction.values()) {
+            Snake s = new Snake(GRID_W, GRID_H, false, obstacle);
+            Point start = s.getHead();
 
+            s.move(dir);
+
+            assertFalse(s.isDead());
+            assertEquals(new Point(start.x + dir.getDx(), start.y + dir.getDy()), s.getHead());
+            assertEquals(dir, s.getDirection());
+        }
+    }
+
+    @Test
+    void move_withNullDirection_throwsAndLeavesSnakeUnchanged() {
+        Point headBefore = snake.getHead();
+        int bodyBefore = snake.getBody().size();
+
+        assertThrows(NullPointerException.class, () -> snake.move(null));
+
+        assertEquals(headBefore, snake.getHead());
+        assertEquals(bodyBefore, snake.getBody().size());
         assertFalse(snake.isDead());
-        assertEquals(new Point(startHead.x, startHead.y - 1), snake.getHead());
     }
 
     @Test
     void ateCoin_whenNotOnCoin_keepsBodySizeSame() {
-        Coin farCoin = new Coin(GRID_W, GRID_H, snake, obstacle) {
-            @Override
-            public Point getPos() {
-                return new Point(0, 0);
-            }
-        };
         int initialBodySize = snake.getBody().size();
 
         snake.move(Direction.UP);
-        boolean eaten = snake.ateCoin(farCoin);
+        boolean eaten = snake.ateCoin(coinAt(0, 0));
 
         assertFalse(eaten);
         assertEquals(initialBodySize, snake.getBody().size());
@@ -60,15 +72,8 @@ class SnakeTest {
     void ateCoin_whenOnCoin_growsBodyByOne() {
         int bodySizeBeforeMove = snake.getBody().size();
         snake.move(Direction.UP);
-        Point nextPos = snake.getHead();
-        Coin coinAtHead = new Coin(GRID_W, GRID_H, snake, obstacle) {
-            @Override
-            public Point getPos() {
-                return nextPos;
-            }
-        };
 
-        boolean eaten = snake.ateCoin(coinAtHead);
+        boolean eaten = snake.ateCoin(coinAt(snake.getHead().x, snake.getHead().y));
 
         assertTrue(eaten);
         assertEquals(bodySizeBeforeMove + 1, snake.getBody().size());
@@ -76,50 +81,57 @@ class SnakeTest {
 
     @Test
     void moveIntoWall_withBordersEnabled_marksSnakeDeadAndRevertsHead() {
-        Point edgeHead = snake.getHead();
-        // Move left until hitting x = 0, then one more step out of bounds
-        for (int i = 0; i <= edgeHead.x; i++) {
-            if (!snake.isDead()) {
-                snake.move(Direction.LEFT);
-            }
+        int stepsToEdge = snake.getHead().x;
+
+        for (int i = 0; i < stepsToEdge; i++) {
+            snake.move(Direction.LEFT);
         }
+        assertFalse(snake.isDead());
+        assertEquals(0, snake.getHead().x);
+
+        snake.move(Direction.LEFT); // one step out of bounds
 
         assertTrue(snake.isDead());
         assertEquals(0, snake.getHead().x);
     }
 
     @Test
-    void moveAcrossBorder_withNoBorder_wrapsAroundWithoutDying() {
-        Snake wrapSnake = new Snake(GRID_W, GRID_H, true, obstacle);
-        int stepsToLeftEdge = GRID_W / 2;
+    void moveAcrossBorder_withNoBorder_wrapsAroundInAllDirections() {
+        Snake left = new Snake(GRID_W, GRID_H, true, obstacle);
+        for (int i = 0; i <= GRID_W / 2; i++) left.move(Direction.LEFT);
+        assertFalse(left.isDead());
+        assertEquals(GRID_W - 1, left.getHead().x);
 
-        for (int i = 0; i < stepsToLeftEdge; i++) {
-            wrapSnake.move(Direction.LEFT);
-        }
-        // Next step crosses x = 0 and should wrap to GRID_W - 1
-        wrapSnake.move(Direction.LEFT);
+        Snake up = new Snake(GRID_W, GRID_H, true, obstacle);
+        for (int i = 0; i <= GRID_H / 2; i++) up.move(Direction.UP);
+        assertFalse(up.isDead());
+        assertEquals(GRID_H - 1, up.getHead().y);
 
-        assertFalse(wrapSnake.isDead());
-        assertEquals(GRID_W - 1, wrapSnake.getHead().x);
+        Snake down = new Snake(GRID_W, GRID_H, true, obstacle);
+        int stepsToBottomEdge = GRID_H - 1 - GRID_H / 2;   // 9 steps: y = 10 -> 19
+        for (int i = 0; i < stepsToBottomEdge; i++) down.move(Direction.DOWN);
+        assertEquals(GRID_H - 1, down.getHead().y);
+        down.move(Direction.DOWN);                          // crosses y = 19, wraps to 0
+        assertFalse(down.isDead());
+        assertEquals(0, down.getHead().y);
     }
 
     @Test
-    void moveIntoObstacle_marksSnakeDead() {
-        Point target = new Point(snake.getHead().x - 1, snake.getHead().y);
-        obstacle.getObstacles().add(target);
+    void moveIntoObstacle_marksSnakeDeadAndRevertsHead() {
+        Point startHead = snake.getHead();
+        obstacle.getObstacles().add(new Point(startHead.x - 1, startHead.y));
 
         snake.move(Direction.LEFT);
 
         assertTrue(snake.isDead());
-        assertNotEquals(target, snake.getHead());
+        assertEquals(startHead, snake.getHead());
     }
 
     @Test
     void ignoreBorders_allowsPassingThroughWallTemporarily() {
         snake.ignoreBorders(true);
-        int stepsToLeftEdge = GRID_W / 2;
 
-        for (int i = 0; i <= stepsToLeftEdge; i++) {
+        for (int i = 0; i <= GRID_W / 2; i++) {
             snake.move(Direction.LEFT);
         }
 
@@ -128,10 +140,51 @@ class SnakeTest {
     }
 
     @Test
-    void invalidDirectionChar_doesNotCrashOrKillSnake() {
-        Point before = snake.getHead();
+    void movingIntoOwnBody_whenLongEnough_marksSnakeDead() {
+        // Grow on every step so the tail never moves out of the way
+        moveAndGrow(Direction.LEFT);
+        moveAndGrow(Direction.LEFT);
+        moveAndGrow(Direction.UP);
+        moveAndGrow(Direction.RIGHT);
+        assertFalse(snake.isDead());
+        assertTrue(snake.getBody().size() > 4);
+
+        snake.move(Direction.DOWN); // lands on a middle body segment
+
+        assertTrue(snake.isDead());
+        assertTrue(snake.hitSelf());
+    }
+
+    @Test
+    void shortSnake_turningBackOnItself_doesNotDie() {
+        // Body is only 4 long here, below the self-collision threshold
+        moveAndGrow(Direction.UP);
+        moveAndGrow(Direction.RIGHT);
+        snake.move(Direction.DOWN);
 
         assertFalse(snake.isDead());
-        assertEquals(before, snake.getHead());
+    }
+
+    @Test
+    void getBodyAndGetHead_returnDefensiveCopies() {
+        snake.getBody().clear();
+        snake.getHead().setLocation(0, 0);
+
+        assertEquals(1, snake.getBody().size());
+        assertEquals(new Point(GRID_W / 2, GRID_H / 2), snake.getHead());
+    }
+
+    private void moveAndGrow(Direction dir) {
+        snake.move(dir);
+        snake.ateCoin(coinAt(snake.getHead().x, snake.getHead().y));
+    }
+
+    private Coin coinAt(int x, int y) {
+        return new Coin(GRID_W, GRID_H, snake, obstacle) {
+            @Override
+            public Point getPos() {
+                return new Point(x, y);
+            }
+        };
     }
 }
