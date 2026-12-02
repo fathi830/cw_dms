@@ -1,46 +1,29 @@
 package com.comp2042.model;
 
-import javafx.scene.paint.Color;
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Game {
-    private static final double EASY_SPEED = 8.5;
-    private static final double HARD_SPEED = 13.0;
 
-    private Color color = Color.web("feffe4");
     private int width;
     private int height;
     private int score;
     private int maxScore;
-    private double multiplier;
     private int scorePoints;
     private double speed;
     private boolean powerUp;
     private boolean noBorder;
     private final List<GameObserver> observers = new ArrayList<>();
 
-    public Game(int x, int y, boolean powerUp, char difficulty) {
-        if (difficulty == 'E') {
-            speed = EASY_SPEED;
-            noBorder = true;
-        } else if (difficulty == 'N') {
-            speed = EASY_SPEED;
-            noBorder = false;
-        } else if (difficulty == 'H') {
-            speed = HARD_SPEED;
-            noBorder = false;
-        }
+    public Game(int x, int y, boolean powerUp, Difficulty difficulty) {
+        Objects.requireNonNull(difficulty, "difficulty");
+        this.speed = difficulty.getSpeed();
+        this.noBorder = difficulty.isNoBorder();
         this.powerUp = powerUp;
         width = x;
         height = y;
         maxScore = x * y - 2;
-        if (height > 50) {
-            multiplier = 10;
-        } else {
-            multiplier = 20;
-        }
     }
 
     public boolean gameWon() {
@@ -57,14 +40,6 @@ public class Game {
 
     public int getHeight() {
         return height;
-    }
-
-    public Color getColor() {
-        return color;
-    }
-
-    public double getMultiplier() {
-        return multiplier;
     }
 
     public int getScorePoints() {

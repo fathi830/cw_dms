@@ -1,103 +1,93 @@
 package com.comp2042.view;
 
-import com.comp2042.controller.InputHandler;
+import com.comp2042.model.Direction;
 import com.comp2042.model.Snake;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
-import java.awt.*;
+import java.awt.Point;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class SnakeRenderer {
-    private int width;
-    private int height;
-    private int[][] turnArray;
+    private final ImageView imageHead = new ImageView(new Image("resources/views/res/snakehead.png"));
+    private final ImageView imageBody = new ImageView(new Image("resources/views/res/snakebody.png"));
+    private final ImageView imageTurn = new ImageView(new Image("resources/views/res/snaketurnleft.png"));
+    private final ImageView imageTail = new ImageView(new Image("resources/views/res/snaketail.png"));
 
-    private Image imgInputHead = new Image("resources/views/res/snakehead.png");
-    private ImageView imageHead = new ImageView(imgInputHead);
-    private Image imgInputBody = new Image("resources/views/res/snakebody.png");
-    private ImageView imageBody = new ImageView(imgInputBody);
-    private Image imgInputTurn = new Image("resources/views/res/snaketurnleft.png");
-    private ImageView imageTurn = new ImageView(imgInputTurn);
-    private Image imgInputTail = new Image("resources/views/res/snaketail.png");
-    private ImageView imageTail = new ImageView(imgInputTail);
+    // Rotated sprites are rendered once and reused
+    private final Map<String, Image> spriteCache = new HashMap<>();
 
     public SnakeRenderer(int width, int height) {
-        this.width = width;
-        this.height = height;
-        turnArray = new int[width][height];
+        // size no longer needed; constructor kept so callers don't change
     }
 
-    public void turnDir(Snake snake) {
-        if ((InputHandler.getLastKey() == KeyCode.LEFT && InputHandler.getKey() == KeyCode.UP) || (InputHandler.getLastKey() == KeyCode.DOWN && InputHandler.getKey() == KeyCode.RIGHT)) {
-            turnArray[(int) snake.getHead().getX()][(int) snake.getHead().getY()] = 2;
-        } else if ((InputHandler.getLastKey() == KeyCode.LEFT && InputHandler.getKey() == KeyCode.DOWN) || (InputHandler.getLastKey() == KeyCode.UP && InputHandler.getKey() == KeyCode.RIGHT)) {
-            turnArray[(int) snake.getHead().getX()][(int) snake.getHead().getY()] = 3;
-        } else if ((InputHandler.getLastKey() == KeyCode.RIGHT && InputHandler.getKey() == KeyCode.UP) || (InputHandler.getLastKey() == KeyCode.DOWN && InputHandler.getKey() == KeyCode.LEFT)) {
-            turnArray[(int) snake.getHead().getX()][(int) snake.getHead().getY()] = 1;
-        } else if ((InputHandler.getLastKey() == KeyCode.UP && InputHandler.getKey() == KeyCode.LEFT) || (InputHandler.getLastKey() == KeyCode.RIGHT && InputHandler.getKey() == KeyCode.DOWN)) {
-            turnArray[(int) snake.getHead().getX()][(int) snake.getHead().getY()] = 4;
-        } else turnArray[(int) snake.getHead().getX()][(int) snake.getHead().getY()] = 0;
-    }
+    public void draw(GraphicsContext gc, Snake snake, double cellSize, double fullScale) {
+        double size = cellSize * fullScale;
+        List<Point> body = snake.getBody();   // copy once, not per segment
+        Point head = snake.getHead();
 
-    public void resetTurns(){
-        turnArray = new int[width][height];
-    }
-
-    private void drawBody(Snake snake, Point point, int index, GraphicsContext gc, double cellSize, double fullScale) {
-        Image rotatedImage;
-        if (snake.getBody().size() <= 1) {
-            imageTail.setRotate(snake.getSnakeDir());
-            rotatedImage = getRotatedImage(imageTail);
-        } else if (index == 0) {
-            int rotateTail;
-            if (snake.getBody().get(1).getX() == snake.getBody().get(0).getX() && snake.getBody().get(1).getY() == snake.getBody().get(0).getY() - 1) {
-                rotateTail = 0;
-            } else if (snake.getBody().get(1).getX() == snake.getBody().get(0).getX() && snake.getBody().get(1).getY() == snake.getBody().get(0).getY() + 1) {
-                rotateTail = 180;
-            } else if (snake.getBody().get(1).getX() == snake.getBody().get(0).getX() - 1 && snake.getBody().get(1).getY() == snake.getBody().get(0).getY()) {
-                rotateTail = 270;
-            } else {
-                rotateTail = 90;
-            }
-            imageTail.setRotate(rotateTail);
-            rotatedImage = getRotatedImage(imageTail);
-        } else if (index > 0 && (turnArray[(int) snake.getBody().get(index).getX()][(int) snake.getBody().get(index).getY()] != 0)) {
-            imageTurn.setRotate(90 * turnArray[(int) snake.getBody().get(index).getX()][(int) snake.getBody().get(index).getY()]);
-            rotatedImage = getRotatedImage(imageTurn);
-        } else {
-            imageBody.setRotate(snake.getBodyDir(index));
-            rotatedImage = getRotatedImage(imageBody);
+        for (int i = 0; i < body.size(); i++) {
+            Point p = body.get(i);
+            gc.drawImage(spriteForSegment(body, head, i), p.x * size, p.y * size, size, size);
         }
 
-        if (turnArray[(int) snake.getBody().get(0).getX()][(int) snake.getBody().get(0).getY()] != 0) {
-            turnArray[(int) snake.getBody().get(0).getX()][(int) snake.getBody().get(0).getY()] = 0;
+        Image headSprite = sprite("head", imageHead, snake.getDirection().getAngle());
+        gc.drawImage(headSprite, head.x * size, head.y * size, size, size);
+    }
+
+    private Image spriteForSegment(List<Point> body, Point head, int i) {
+        Point cur = body.get(i);
+        Point towardHead = (i == body.size() - 1) ? head : body.get(i + 1);
+        Direction toHead = dirTo(cur, towardHead);
+
+        // Tail: points at the segment in front of it
+        if (i == 0) {
+            return sprite("tail", imageTail, toHead == null ? 0 : toHead.getAngle());
         }
 
-        gc.drawImage(rotatedImage, (point.x * cellSize) * fullScale, (point.y * cellSize) * fullScale, cellSize * fullScale, cellSize * fullScale);
-    }
+        Direction toTail = dirTo(cur, body.get(i - 1));
 
-    private void drawHead(Snake snake, GraphicsContext gc, double cellSize, double fullScale) {
-        imageHead.setRotate(snake.getSnakeDir());
-        Image rotatedImage = getRotatedImage(imageHead);
-        gc.drawImage(rotatedImage, (snake.getHead().x * cellSize) * fullScale, (snake.getHead().y * cellSize) * fullScale, cellSize * fullScale, cellSize * fullScale);
-    }
-
-    private Image getRotatedImage(ImageView image) {
-        SnapshotParameters params = new SnapshotParameters();
-        params.setFill(Color.TRANSPARENT);
-        return image.snapshot(params, null);
-    }
-
-    public void draw(GraphicsContext gc, Snake snake, double cellSize, double fullScale){
-        int bodyIndex = 0;
-        for (Point point : snake.getBody()) {
-            drawBody(snake, point, bodyIndex, gc, cellSize, fullScale);
-            bodyIndex++;
+        // Straight piece (also the fallback if neighbours are unknown, e.g. right after a crash)
+        if (toTail == null || toHead == null || toTail.isOpposite(toHead)) {
+            boolean vertical = toTail == Direction.UP || toTail == Direction.DOWN;
+            return sprite("body", imageBody, vertical ? 0 : 270);
         }
-        drawHead(snake, gc, cellSize, fullScale);
+
+        return sprite("turn", imageTurn, bendAngle(toTail, toHead));
+    }
+
+    /** snaketurnleft.png at 0° connects DOWN + LEFT; rotate clockwise from there. */
+    private int bendAngle(Direction a, Direction b) {
+        boolean up = a == Direction.UP || b == Direction.UP;
+        boolean left = a == Direction.LEFT || b == Direction.LEFT;
+        boolean down = a == Direction.DOWN || b == Direction.DOWN;
+
+        if (down && left) return 0;
+        if (up && left) return 90;
+        if (up) return 180;   // up + right
+        return 270;           // down + right
+    }
+
+    /** Direction from one cell to an adjacent cell, handling border wrapping. */
+    private Direction dirTo(Point from, Point to) {
+        int dx = to.x - from.x;
+        int dy = to.y - from.y;
+        if (dx > 1) dx = -1; else if (dx < -1) dx = 1;
+        if (dy > 1) dy = -1; else if (dy < -1) dy = 1;
+        return Direction.fromDelta(dx, dy);
+    }
+
+    private Image sprite(String name, ImageView view, double angle) {
+        return spriteCache.computeIfAbsent(name + angle, k -> {
+            view.setRotate(angle);
+            SnapshotParameters params = new SnapshotParameters();
+            params.setFill(Color.TRANSPARENT);
+            return view.snapshot(params, null);
+        });
     }
 }

@@ -1,5 +1,6 @@
 package com.comp2042.model.coins;
 
+import com.comp2042.model.Difficulty;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
@@ -7,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.awt.Point;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -24,9 +26,57 @@ class CoinFactoryTest {
         snake = new Snake(GRID_W, GRID_H, false, obstacle);
     }
 
+    private static Random fixedRoll(int value) {
+        return new Random() {
+            @Override
+            public int nextInt(int bound) {
+                return value;
+            }
+        };
+    }
+
+    @Test
+    void createCoin_withEachPowerUpRoll_returnsMatchingCoin() {
+        Game game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
+
+        assertInstanceOf(GoldCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(1)));
+        assertInstanceOf(RainbowCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(2)));
+        assertInstanceOf(BlueCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(3)));
+        assertInstanceOf(SilverCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(4)));
+    }
+
+    @Test
+    void createCoin_withNonPowerUpRolls_returnsBaseCoin() {
+        Game game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
+
+        int[] baseRolls = {0, 5, 11};   // 0 and 11 are the edges of the range 0..11
+        for (int roll : baseRolls) {
+            Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(roll));
+            assertEquals(Coin.class, coin.getClass());
+        }
+    }
+
+    @Test
+    void createCoin_silverRollWithObstacles_fallsBackToBaseCoin() {
+        Game game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
+        obstacle.getObstacles().add(new Point(1, 1));
+
+        Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(4));
+
+        assertEquals(Coin.class, coin.getClass());
+    }
+
+    @Test
+    void createCoin_whenPowerUpDisabled_ignoresRoll() {
+        Game game = new Game(GRID_W, GRID_H, false, Difficulty.NORMAL);
+
+        Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(1));
+
+        assertEquals(Coin.class, coin.getClass());
+    }
     @Test
     void createCoin_whenPowerUpDisabled_alwaysReturnsBaseCoin() {
-        Game noPowerUpGame = new Game(GRID_W, GRID_H, false, 'N');
+        Game noPowerUpGame = new Game(GRID_W, GRID_H, false, Difficulty.NORMAL);
 
         for (int i = 0; i < 30; i++) {
             Coin coin = CoinFactory.createCoin(noPowerUpGame, snake, obstacle);
@@ -41,7 +91,7 @@ class CoinFactoryTest {
 
     @Test
     void createCoin_whenPowerUpEnabled_returnsValidCoinWithinBounds() {
-        Game powerUpGame = new Game(GRID_W, GRID_H, true, 'N');
+        Game powerUpGame = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
 
         for (int i = 0; i < 60; i++) {
             Coin coin = CoinFactory.createCoin(powerUpGame, snake, obstacle);
@@ -56,7 +106,7 @@ class CoinFactoryTest {
 
     @Test
     void createCoin_whenObstaclesExist_neverCreatesSilverCoin() {
-        Game powerUpGame = new Game(GRID_W, GRID_H, true, 'N');
+        Game powerUpGame = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
         obstacle.getObstacles().add(new Point(1, 1));
 
         for (int i = 0; i < 100; i++) {

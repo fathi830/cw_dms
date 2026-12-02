@@ -1,8 +1,6 @@
 package com.comp2042.model.coins;
 
-import com.comp2042.model.Game;
-import com.comp2042.model.Obstacle;
-import com.comp2042.model.Snake;
+import com.comp2042.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,12 +21,12 @@ class CoinTest {
     void setUp() {
         obstacle = new Obstacle(GRID_W, GRID_H);
         snake = new Snake(GRID_W, GRID_H, false, obstacle);
-        game = new Game(GRID_W, GRID_H, true, 'N');
+        game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
     }
 
     @Test
     void coinSpawn_staysWithinBoundsAndAvoidsSnakeAndObstacles() {
-        obstacle.newObstacles(snake, new Point(0, 0) != null ? createDummyCoinAt(0, 0) : null, 5);
+        obstacle.newObstacles(snake, createDummyCoinAt(0, 0), 5);
 
         for (int i = 0; i < 25; i++) {
             Coin coin = new Coin(GRID_W, GRID_H, snake, obstacle);
@@ -64,7 +62,7 @@ class CoinTest {
         // Verify snake can wrap across border after BlueCoin effect is applied
         int stepsToLeftEdge = GRID_W / 2;
         for (int i = 0; i <= stepsToLeftEdge; i++) {
-            snake.move('L');
+            snake.move(Direction.LEFT);
         }
         assertFalse(snake.isDead());
         assertEquals(GRID_W - 1, snake.getHead().x);
@@ -77,6 +75,16 @@ class CoinTest {
         assertEquals(5, rainbowCoin.getPoints());
         assertEquals(5.0, rainbowCoin.getSpeedBonus());
         assertEquals("resources/views/res/rainbowcoin.png", rainbowCoin.getImagePath());
+    }
+
+    @Test
+    void rainbowCoin_applyEffect_increasesSpeedByBonus() {
+        RainbowCoin coin = new RainbowCoin(GRID_W, GRID_H, snake, obstacle);
+        double[] captured = new double[1];
+
+        coin.applyEffect(game, snake, obstacle, speed -> captured[0] = speed);
+
+        assertEquals(game.getSpeed() + coin.getSpeedBonus(), captured[0]);
     }
 
     @Test

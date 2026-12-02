@@ -1,9 +1,9 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coins.Coin;
-import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 
 import java.awt.Point;
 
@@ -26,9 +26,8 @@ class ObstacleTest {
     }
 
     @Test
-    void initialState_isEmptyAndHasExpectedColor() {
+    void initialState_isEmpty() {
         assertTrue(obstacle.getObstacles().isEmpty());
-        assertEquals(Color.BLACK, obstacle.getColor());
     }
 
     @Test
@@ -69,5 +68,23 @@ class ObstacleTest {
 
         obstacle.reset();
         assertTrue(obstacle.getObstacles().isEmpty());
+    }
+
+    @Test
+    @Timeout(5)   // if the old infinite loop comes back, the test fails after 5 seconds
+    void newObstacles_whenBoardIsAlmostFull_stopsInsteadOfLoopingForever() {
+        Obstacle smallObstacle = new Obstacle(3, 3);
+        Snake smallSnake = new Snake(3, 3, false, smallObstacle);
+        Coin smallCoin = new Coin(3, 3, smallSnake, smallObstacle);
+
+        smallObstacle.newObstacles(smallSnake, smallCoin, 100);   // asks for far too many
+
+        // 9 cells - 1 head - 1 body - 1 coin = 6 free cells
+        assertEquals(6, smallObstacle.getObstacles().size());
+        for (Point p : smallObstacle.getObstacles()) {
+            assertNotEquals(smallSnake.getHead(), p);
+            assertFalse(smallSnake.getBody().contains(p));
+            assertNotEquals(smallCoin.getPos(), p);
+        }
     }
 }

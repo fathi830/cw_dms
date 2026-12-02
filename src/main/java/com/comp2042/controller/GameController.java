@@ -1,6 +1,7 @@
 package com.comp2042.controller;
 
 import com.comp2042.model.Game;
+import com.comp2042.model.SpeedControl;
 import com.comp2042.util.SoundManager;
 import com.comp2042.view.GameView;
 import com.comp2042.model.coins.*;
@@ -9,11 +10,10 @@ import com.comp2042.model.Snake;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class GameController {
+public class GameController implements SpeedControl {
     private Snake snake;
     private Coin coin;
     private GameView gameView;
@@ -43,15 +43,7 @@ public class GameController {
             return;
         } else {
 
-            if (InputHandler.getKey().equals(KeyCode.LEFT)) {
-                snake.move('L');
-            } else if (InputHandler.getKey().equals(KeyCode.RIGHT)) {
-                snake.move('R');
-            } else if (InputHandler.getKey().equals(KeyCode.UP)) {
-                snake.move('U');
-            } else if (InputHandler.getKey().equals(KeyCode.DOWN)) {
-                snake.move('D');
-            }
+            snake.move(inputHandler.getDirection());
 
             if (!snake.isDead() && snake.ateCoin(coin)) {
                 soundManager.playCoinEatenSound();
@@ -89,7 +81,6 @@ public class GameController {
         obstacle.reset();
 
         gameView.drawGrid(coin, snake, obstacle);
-        gameView.resetTurns();
     }
 
     private void powerCoin() {
@@ -111,10 +102,6 @@ public class GameController {
         animation.stop();
     }
 
-    public void onDirectionChanged(){
-        gameView.turnDir(snake);
-    }
-
     public void setFullscreen(boolean full){
         gameView.scaleToFullscreen(full, stage, obstacle, snake, coin);
     }
@@ -130,6 +117,7 @@ public class GameController {
         return inputHandler;
     }
 
+    @Override
     public void setGameSpeed(double speed) {
         animation.setRate(speed);
     }

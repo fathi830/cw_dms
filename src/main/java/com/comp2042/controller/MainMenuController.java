@@ -1,5 +1,6 @@
 package com.comp2042.controller;
 
+import com.comp2042.model.Difficulty;
 import com.comp2042.model.Game;
 import com.comp2042.view.GameView;
 import com.comp2042.Main;
@@ -18,7 +19,7 @@ public class MainMenuController {
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
     private static final boolean POWER_UP = true;
-    private static final char DIFFICULTY = 'N';
+    private static final Difficulty DIFFICULTY = Difficulty.NORMAL;
 
     private Scene gameScene;
 
@@ -44,7 +45,10 @@ public class MainMenuController {
         GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage);
 
         StackPane gamePane = new StackPane();
-        gameScene = new Scene(gamePane, game.getWidth() * game.getMultiplier(), game.getHeight() * game.getMultiplier());
+        gameScene = new Scene(gamePane,
+                game.getWidth() * gameView.getCellSize(),
+                game.getHeight() * gameView.getCellSize()
+        );
 
         gameScene.setOnKeyPressed(controller.getInputHandler()::handle);
 

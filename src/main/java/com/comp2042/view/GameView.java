@@ -13,6 +13,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 
 import java.awt.*;
 import java.util.HashMap;
@@ -20,6 +21,10 @@ import java.util.Map;
 
 public class GameView implements GameObserver {
 
+    private static final Color BACKGROUND_COLOR = Color.web("feffe4");
+    private static final Color OBSTACLE_COLOR = Color.BLACK;
+
+    private final double cellSize;
     private Canvas gridCanvas;
     private GraphicsContext gc;
     private Label gameOverLabel;
@@ -37,6 +42,7 @@ public class GameView implements GameObserver {
         this.game = game;
         this.game.addObserver(this);
         this.snakeRenderer = new SnakeRenderer(game.getWidth(), game.getHeight());
+        this.cellSize = cellSizeFor(game.getHeight());
     }
 
     public void makeScene(Scene scene, Snake snake, Coin coin) {
@@ -101,24 +107,30 @@ public class GameView implements GameObserver {
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
         drawGrid(coin, snake);
 
-        gc.setFill(obstacle.getColor());
+        gc.setFill(OBSTACLE_COLOR);
         for (Point point : obstacle.getObstacles()) {
             gc.fillRect(
-                    point.x * game.getMultiplier() * fullScale,
-                    point.y * game.getMultiplier() * fullScale,
-                    game.getMultiplier() * fullScale,
-                    game.getMultiplier() * fullScale
+                    point.x * cellSize * fullScale,
+                    point.y * cellSize * fullScale,
+                    cellSize * fullScale,
+                    cellSize * fullScale
             );
         }
     }
 
     private void drawGrid(Coin coin, Snake snake) {
-        gc.setFill(game.getColor());
+        gc.setFill(BACKGROUND_COLOR);
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
-        gc.drawImage(getCoinImage(coin), (coin.getPos().x * game.getMultiplier()) * fullScale, (coin.getPos().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale - 3 * fullScale, game.getMultiplier() * fullScale - 3 * fullScale);
+        gc.drawImage(
+                getCoinImage(coin),
+                (coin.getPos().x * cellSize) * fullScale,
+                (coin.getPos().y * cellSize) * fullScale,
+                cellSize * fullScale - 3 * fullScale,
+                cellSize * fullScale - 3 * fullScale
+        );
 
-        snakeRenderer.draw(gc, snake, game.getMultiplier(), fullScale);
+        snakeRenderer.draw(gc, snake, cellSize, fullScale);
     }
 
     public void onScoreChanged(int newScore){
@@ -139,20 +151,20 @@ public class GameView implements GameObserver {
         }
     }
 
-    public void turnDir(Snake snake) {
-        snakeRenderer.turnDir(snake);
+    /** Big grids use smaller cells so the window still fits on the screen. */
+    static double cellSizeFor(int gridHeight) {
+        if (gridHeight > 50) {
+            return 10;
+        }
+        return 20;
     }
 
-    public void resetTurns() {
-        snakeRenderer.resetTurns();
+    public double getCellSize() {
+        return cellSize;
     }
 
     public Canvas getGridCanvas() {
         return gridCanvas;
-    }
-
-    public GraphicsContext getGc() {
-        return gc;
     }
 
     public Label getGameOverLabel() {

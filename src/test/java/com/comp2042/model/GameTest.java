@@ -1,6 +1,5 @@
 package com.comp2042.model;
 
-import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +17,7 @@ class GameTest {
 
     @BeforeEach
     void setUp() {
-        game = new Game(GRID_W, GRID_H, true, 'N');
+        game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
     }
 
     @Test
@@ -30,14 +29,12 @@ class GameTest {
         assertFalse(game.isNoBorder());
         assertTrue(game.isPowerUp());
         assertEquals(8.5, game.getSpeed());
-        assertEquals(20.0, game.getMultiplier());
-        assertEquals(Color.web("feffe4"), game.getColor());
     }
 
     @Test
     void easyAndHardDifficulty_configureBordersAndSpeed() {
-        Game easyGame = new Game(GRID_W, GRID_H, false, 'E');
-        Game hardGame = new Game(GRID_W, GRID_H, true, 'H');
+        Game easyGame = new Game(GRID_W, GRID_H, false, Difficulty.EASY);
+        Game hardGame = new Game(GRID_W, GRID_H, true, Difficulty.HARD);
 
         assertTrue(easyGame.isNoBorder());
         assertEquals(8.5, easyGame.getSpeed());
@@ -48,9 +45,9 @@ class GameTest {
     }
 
     @Test
-    void largeGridHeight_usesSmallerMultiplier() {
-        Game tallGame = new Game(60, 60, false, 'N');
-        assertEquals(10.0, tallGame.getMultiplier());
+    void constructor_withNullDifficulty_throwsException() {
+        assertThrows(NullPointerException.class,
+                () -> new Game(GRID_W, GRID_H, true, null));
     }
 
     @Test
