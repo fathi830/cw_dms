@@ -20,9 +20,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GameView implements GameObserver {
+    private final CoinRenderer coinRenderer = new CoinRenderer();
+    private final ObstacleRenderer obstacleRenderer = new ObstacleRenderer();
+    private final Map<String, Image> coinImageCache = new HashMap<>();
 
     private static final Color BACKGROUND_COLOR = Color.web("feffe4");
-    private static final Color OBSTACLE_COLOR = Color.BLACK;
 
     private final double cellSize;
     private Canvas gridCanvas;
@@ -36,7 +38,6 @@ public class GameView implements GameObserver {
     private double fullScale = 1;
     private boolean fullsize = false;
     private SnakeRenderer snakeRenderer;
-    private final Map<String, Image> coinImageCache = new HashMap<>();
 
     public GameView(Game game) {
         this.game = game;
@@ -106,30 +107,14 @@ public class GameView implements GameObserver {
 
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
         drawGrid(coin, snake);
-
-        gc.setFill(OBSTACLE_COLOR);
-        for (Point point : obstacle.getObstacles()) {
-            gc.fillRect(
-                    point.x * cellSize * fullScale,
-                    point.y * cellSize * fullScale,
-                    cellSize * fullScale,
-                    cellSize * fullScale
-            );
-        }
+        obstacleRenderer.draw(gc, obstacle, cellSize, fullScale);
     }
 
     private void drawGrid(Coin coin, Snake snake) {
         gc.setFill(BACKGROUND_COLOR);
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
-        gc.drawImage(
-                getCoinImage(coin),
-                (coin.getPos().x * cellSize) * fullScale,
-                (coin.getPos().y * cellSize) * fullScale,
-                cellSize * fullScale - 3 * fullScale,
-                cellSize * fullScale - 3 * fullScale
-        );
-
+        coinRenderer.draw(gc, coin, cellSize, fullScale);
         snakeRenderer.draw(gc, snake, cellSize, fullScale);
     }
 
