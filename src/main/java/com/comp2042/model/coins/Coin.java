@@ -9,8 +9,10 @@ import java.awt.*;
 import java.util.Random;
 
 public class Coin {
+    private static final Random RANDOM = new Random();
+
     private Point pos;
-    protected String imagePath;;
+    protected String imagePath;
     private int points;
 
     public Coin(int x, int y, Snake snake, Obstacle obstacle, int points, String imagePath) {
@@ -18,10 +20,8 @@ public class Coin {
         this.imagePath = imagePath;
 
         do {
-            Random rnd = new Random();
-
-            int tx = rnd.nextInt(x);
-            int ty = rnd.nextInt(y);
+            int tx = RANDOM.nextInt(x);
+            int ty = RANDOM.nextInt(y);
             pos = new Point(tx, ty);
         } while (snake.getHead().equals(pos) || snake.getBody().contains(pos) || obstacle.getObstacles().contains(pos));
     }
