@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.awt.Point;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -24,6 +25,54 @@ class CoinFactoryTest {
         snake = new Snake(GRID_W, GRID_H, false, obstacle);
     }
 
+    private static Random fixedRoll(int value) {
+        return new Random() {
+            @Override
+            public int nextInt(int bound) {
+                return value;
+            }
+        };
+    }
+
+    @Test
+    void createCoin_withEachPowerUpRoll_returnsMatchingCoin() {
+        Game game = new Game(GRID_W, GRID_H, true, 'N');
+
+        assertInstanceOf(GoldCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(1)));
+        assertInstanceOf(RainbowCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(2)));
+        assertInstanceOf(BlueCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(3)));
+        assertInstanceOf(SilverCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(4)));
+    }
+
+    @Test
+    void createCoin_withNonPowerUpRolls_returnsBaseCoin() {
+        Game game = new Game(GRID_W, GRID_H, true, 'N');
+
+        int[] baseRolls = {0, 5, 11};   // 0 and 11 are the edges of the range 0..11
+        for (int roll : baseRolls) {
+            Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(roll));
+            assertEquals(Coin.class, coin.getClass());
+        }
+    }
+
+    @Test
+    void createCoin_silverRollWithObstacles_fallsBackToBaseCoin() {
+        Game game = new Game(GRID_W, GRID_H, true, 'N');
+        obstacle.getObstacles().add(new Point(1, 1));
+
+        Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(4));
+
+        assertEquals(Coin.class, coin.getClass());
+    }
+
+    @Test
+    void createCoin_whenPowerUpDisabled_ignoresRoll() {
+        Game game = new Game(GRID_W, GRID_H, false, 'N');
+
+        Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(1));
+
+        assertEquals(Coin.class, coin.getClass());
+    }
     @Test
     void createCoin_whenPowerUpDisabled_alwaysReturnsBaseCoin() {
         Game noPowerUpGame = new Game(GRID_W, GRID_H, false, 'N');

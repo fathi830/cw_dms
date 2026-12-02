@@ -9,7 +9,11 @@ import java.util.Random;
 public class CoinFactory {
     private static final Random rnd = new Random();
 
-    public static Coin createCoin(Game game, Snake snake, Obstacle obstacle){
+    public static Coin createCoin(Game game, Snake snake, Obstacle obstacle) {
+        return createCoin(game, snake, obstacle, rnd);
+    }
+
+    public static Coin createCoin(Game game, Snake snake, Obstacle obstacle, Random rnd){
         if (game.isPowerUp()) {
             int ran = rnd.nextInt(12);
             if (ran == 1) {
