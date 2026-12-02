@@ -1,6 +1,6 @@
 package com.comp2042.model.coins;
 
-import com.comp2042.controller.Direction;
+import com.comp2042.model.Direction;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;

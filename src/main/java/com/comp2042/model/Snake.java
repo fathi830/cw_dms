@@ -1,6 +1,5 @@
 package com.comp2042.model;
 
-import com.comp2042.controller.Direction;
 import com.comp2042.model.coins.Coin;
 
 import java.awt.Point;

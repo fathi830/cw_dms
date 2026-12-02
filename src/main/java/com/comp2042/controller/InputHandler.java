@@ -1,5 +1,6 @@
 package com.comp2042.controller;
 
+import com.comp2042.model.Direction;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 

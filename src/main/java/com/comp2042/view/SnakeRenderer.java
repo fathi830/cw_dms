@@ -1,6 +1,6 @@
 package com.comp2042.view;
 
-import com.comp2042.controller.Direction;
+import com.comp2042.model.Direction;
 import com.comp2042.model.Snake;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.canvas.GraphicsContext;

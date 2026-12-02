@@ -1,4 +1,4 @@
-package com.comp2042.controller;
+package com.comp2042.model;
 
 public enum Direction {
     UP(0, -1, 0),
