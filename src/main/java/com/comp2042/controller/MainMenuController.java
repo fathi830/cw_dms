@@ -42,7 +42,7 @@ public class MainMenuController {
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
 
         GameView gameView = new GameView(game);
-        GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage);
+        GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage, viewManager);
 
         StackPane gamePane = new StackPane();
         gameScene = new Scene(gamePane,
