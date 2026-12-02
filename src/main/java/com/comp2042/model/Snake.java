@@ -27,20 +27,32 @@ public class Snake {
 
     public void move(Direction dir) {
         Objects.requireNonNull(dir, "dir");
+        Point previous = new Point(head);      // remember where we were
         body.add(new Point(head));
         direction = dir;
         head.translate(dir.getDx(), dir.getDy());
 
-        if (hasCrashed()) {
-            head.translate(-dir.getDx(), -dir.getDy());
-            dead = true;
-        } else if (shouldWrapBorder()) {
-            wrap(dir);
+        if (borderControl()) {
+            if (ignoreBorders || noBorder) {
+                wrap(dir);
+            } else {
+                crash(previous);
+            }
+        }
+
+        // check the obstacle AFTER the wrap, so the new cell is checked too
+        if (!dead && obstacle.getObstacles().contains(head)) {
+            crash(previous);
         }
 
         if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
             dead = true;
         }
+    }
+
+    private void crash(Point previous) {
+        head.setLocation(previous);   // go back to the old cell
+        dead = true;
     }
 
     private void wrap(Direction dir) {
@@ -68,14 +80,6 @@ public class Snake {
 
     private boolean borderControl() {
         return head.getX() < 0 || head.getY() < 0 || head.getX() >= gx || head.getY() >= gy;
-    }
-
-    private boolean hasCrashed() {
-        return (borderControl() && !ignoreBorders && !noBorder) || obstacle.getObstacles().contains(head);
-    }
-
-    private boolean shouldWrapBorder() {
-        return borderControl() && (ignoreBorders || noBorder);
     }
 
     public boolean hitSelf() {
