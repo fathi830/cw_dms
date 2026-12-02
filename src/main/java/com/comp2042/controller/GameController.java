@@ -1,12 +1,14 @@
 package com.comp2042.controller;
 
 import com.comp2042.model.Game;
-import com.comp2042.model.SpeedControl;
-import com.comp2042.util.SoundManager;
-import com.comp2042.view.GameView;
-import com.comp2042.model.coins.*;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
+import com.comp2042.model.SpeedControl;
+import com.comp2042.model.coins.Coin;
+import com.comp2042.model.coins.CoinFactory;
+import com.comp2042.util.SoundManager;
+import com.comp2042.view.GameView;
+import com.comp2042.view.ViewManager;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -16,63 +18,69 @@ import javafx.util.Duration;
 public class GameController implements SpeedControl {
     private Snake snake;
     private Coin coin;
-    private GameView gameView;
-    private Game game;
-    private Stage stage;
-    private Obstacle obstacle;
-    private SoundManager soundManager;
-    private InputHandler inputHandler;
+    private final GameView gameView;
+    private final Game game;
+    private final Stage stage;
+    private final Obstacle obstacle;
+    private final ViewManager viewManager;
+    private final SoundManager soundManager;
+    private final InputHandler inputHandler;
+    private final Timeline animation;
 
-
-    public GameController(Snake snake, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
+    public GameController(Snake snake, Coin coin, Game game, GameView gameView,
+                          Obstacle obstacle, Stage stage, ViewManager viewManager) {
         this.snake = snake;
         this.coin = coin;
         this.gameView = gameView;
         this.game = game;
         this.stage = stage;
         this.obstacle = obstacle;
+        this.viewManager = viewManager;
         this.soundManager = new SoundManager();
         this.inputHandler = new InputHandler(this);
 
+        this.animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> tick()));
         animation.setCycleCount(Animation.INDEFINITE);
         animation.setRate(game.getSpeed());
     }
 
-    private final Timeline animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+    /** One step of the game loop. */
+    private void tick() {
         if (snake.isDead()) {
             return;
-        } else {
-
-            snake.move(inputHandler.getDirection());
-
-            if (!snake.isDead()) {
-                if (snake.isOnCoin(coin)) {
-                    soundManager.playCoinEatenSound();
-
-                    powerCoin();
-                    game.incScore();
-                    if (game.gameWon()) {
-                        gameView.drawGrid(coin, snake, obstacle);
-                        return;
-                    }
-                    newCoin();
-                } else {
-                    snake.removeTail();
-                }
-            }
-
-            inputHandler.unlockInput();
-
-            if (!snake.isDead() || snake.hitSelf()) {
-                gameView.drawGrid(coin, snake, obstacle);
-            }
-
-            game.notifyGameOver(snake.isDead());
         }
-    }));
+
+        snake.move(inputHandler.getDirection());
+
+        if (!snake.isDead()) {
+            if (snake.isOnCoin(coin)) {
+                handleCoinEaten();
+                if (game.gameWon()) {
+                    gameView.drawGrid(coin, snake, obstacle);
+                    return;
+                }
+                newCoin();
+            } else {
+                snake.removeTail();
+            }
+        }
+
+        inputHandler.unlockInput();
+
+        if (!snake.isDead() || snake.hitSelf()) {
+            gameView.drawGrid(coin, snake, obstacle);
+        }
+
+        game.notifyGameOver(snake.isDead());
+    }
+
+    private void handleCoinEaten() {
+        soundManager.playCoinEatenSound();
+        powerCoin();
+        game.incScore();
+    }
 
     public void reset() {
-
         animation.jumpTo(Duration.ZERO);
         animation.stop();
 
@@ -106,15 +114,14 @@ public class GameController implements SpeedControl {
         animation.stop();
     }
 
-    public void setFullscreen(boolean full){
+    public void setFullscreen(boolean full) {
         gameView.scaleToFullscreen(full, stage, obstacle, snake, coin);
     }
 
-    public void exitToMenu(){
-        MainMenuController mainMenuController = new MainMenuController();
-        mainMenuController.getViewManager().getPrimaryStage().show();
-        mainMenuController.getViewManager().getGameStage().close();
+    public void exitToMenu() {
         animation.stop();
+        viewManager.getPrimaryStage().show();
+        viewManager.getGameStage().close();
     }
 
     public InputHandler getInputHandler() {
@@ -125,5 +132,4 @@ public class GameController implements SpeedControl {
     public void setGameSpeed(double speed) {
         animation.setRate(speed);
     }
-
 }
