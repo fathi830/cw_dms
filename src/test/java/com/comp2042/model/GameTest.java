@@ -117,4 +117,19 @@ class GameTest {
         game.incScore(); // 95th increment reaches updated maxScore
         assertTrue(game.gameWon());
     }
+
+    @Test
+    void resetScore_restoresMaxScoreAfterObstaclesWereAdded() {
+        int maxScore = GRID_W * GRID_H - 2;
+        game.decMaxScore(4);          // like a silver coin
+        game.resetScore();
+
+        for (int i = 0; i < maxScore - 1; i++) {
+            game.incScore();
+        }
+        assertFalse(game.gameWon());  // before the fix, the game was already won here
+
+        game.incScore();
+        assertTrue(game.gameWon());
+    }
 }

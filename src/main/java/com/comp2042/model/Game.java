@@ -6,6 +6,7 @@ import java.util.Objects;
 
 public class Game {
 
+    private final int startMaxScore;
     private int width;
     private int height;
     private int score;
@@ -24,6 +25,7 @@ public class Game {
         width = x;
         height = y;
         maxScore = x * y - 2;
+        startMaxScore = maxScore;
     }
 
     public boolean gameWon() {
@@ -65,6 +67,7 @@ public class Game {
     public void resetScore() {
         score = 0;
         scorePoints = 0;
+        maxScore = startMaxScore;
         notifyScoreChanged();
         notifyGameWon();
         notifyGameOver(false);
