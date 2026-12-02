@@ -9,7 +9,6 @@ import com.comp2042.model.Snake;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -43,15 +42,7 @@ public class GameController {
             return;
         } else {
 
-            if (InputHandler.getKey().equals(KeyCode.LEFT)) {
-                snake.move('L');
-            } else if (InputHandler.getKey().equals(KeyCode.RIGHT)) {
-                snake.move('R');
-            } else if (InputHandler.getKey().equals(KeyCode.UP)) {
-                snake.move('U');
-            } else if (InputHandler.getKey().equals(KeyCode.DOWN)) {
-                snake.move('D');
-            }
+            snake.move(inputHandler.getDirection());
 
             if (!snake.isDead() && snake.ateCoin(coin)) {
                 soundManager.playCoinEatenSound();
@@ -89,7 +80,6 @@ public class GameController {
         obstacle.reset();
 
         gameView.drawGrid(coin, snake, obstacle);
-        gameView.resetTurns();
     }
 
     private void powerCoin() {
@@ -109,10 +99,6 @@ public class GameController {
 
     public void pauseGame() {
         animation.stop();
-    }
-
-    public void onDirectionChanged(){
-        gameView.turnDir(snake);
     }
 
     public void setFullscreen(boolean full){

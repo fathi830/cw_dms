@@ -1,5 +1,6 @@
 package com.comp2042.model.coins;
 
+import com.comp2042.controller.Direction;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
@@ -64,7 +65,7 @@ class CoinTest {
         // Verify snake can wrap across border after BlueCoin effect is applied
         int stepsToLeftEdge = GRID_W / 2;
         for (int i = 0; i <= stepsToLeftEdge; i++) {
-            snake.move('L');
+            snake.move(Direction.LEFT);
         }
         assertFalse(snake.isDead());
         assertEquals(GRID_W - 1, snake.getHead().x);

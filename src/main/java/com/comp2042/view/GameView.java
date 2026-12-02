@@ -139,20 +139,8 @@ public class GameView implements GameObserver {
         }
     }
 
-    public void turnDir(Snake snake) {
-        snakeRenderer.turnDir(snake);
-    }
-
-    public void resetTurns() {
-        snakeRenderer.resetTurns();
-    }
-
     public Canvas getGridCanvas() {
         return gridCanvas;
-    }
-
-    public GraphicsContext getGc() {
-        return gc;
     }
 
     public Label getGameOverLabel() {

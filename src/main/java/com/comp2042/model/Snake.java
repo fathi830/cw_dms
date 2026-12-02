@@ -1,8 +1,9 @@
 package com.comp2042.model;
 
+import com.comp2042.controller.Direction;
 import com.comp2042.model.coins.Coin;
 
-import java.awt.*;
+import java.awt.Point;
 import java.util.ArrayList;
 
 public class Snake {
@@ -12,9 +13,9 @@ public class Snake {
     private final int gx;
     private final int gy;
     private boolean ignoreBorders = false;
-    private boolean noBorder;
-    private Obstacle obstacle;
-    private int snakeDir = 270;
+    private final boolean noBorder;
+    private final Obstacle obstacle;
+    private Direction direction = Direction.LEFT;
 
     public Snake(int x, int y, boolean noBorder, Obstacle obstacle) {
         this.obstacle = obstacle;
@@ -25,52 +26,16 @@ public class Snake {
         this.gy = y;
     }
 
-    public void move(char dir) {
+    public void move(Direction dir) {
         body.add(new Point(head));
-        switch (dir) {
-            case 'U':
-                snakeDir = 0;
-                head.translate(0, -1);
-                if (hasCrashed()) {
-                    head.translate(0, 1);
-                    dead = true;
-                } else if (shouldWrapBorder()) {
-                    head.setLocation(head.getX(), gy - 1);
-                }
-                break;
+        direction = dir;
+        head.translate(dir.getDx(), dir.getDy());
 
-            case 'D':
-                snakeDir = 180;
-                head.translate(0, 1);
-                if (hasCrashed()) {
-                    head.translate(0, -1);
-                    dead = true;
-                } else if (shouldWrapBorder()) {
-                    head.setLocation(head.getX(), 0);
-                }
-                break;
-
-            case 'L':
-                snakeDir = 270;
-                head.translate(-1, 0);
-                if (hasCrashed()) {
-                    head.translate(1, 0);
-                    dead = true;
-                } else if (shouldWrapBorder()) {
-                    head.setLocation(gx - 1, head.getY());
-                }
-                break;
-
-            case 'R':
-                snakeDir = 90;
-                head.translate(1, 0);
-                if (hasCrashed()) {
-                    head.translate(-1, 0);
-                    dead = true;
-                } else if (shouldWrapBorder()) {
-                    head.setLocation(0, head.getY());
-                }
-                break;
+        if (hasCrashed()) {
+            head.translate(-dir.getDx(), -dir.getDy());
+            dead = true;
+        } else if (shouldWrapBorder()) {
+            wrap(dir);
         }
 
         if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
@@ -78,13 +43,11 @@ public class Snake {
         }
     }
 
-    public int getBodyDir(int bodyCount) {
-        if (bodyCount == 0) {
-            return 0;
-        } else if (body.get(bodyCount).getY() == body.get(bodyCount - 1).getY()) {
-            return 270;
+    private void wrap(Direction dir) {
+        if (dir.getDx() != 0) {
+            head.setLocation(dir.getDx() > 0 ? 0 : gx - 1, head.getY());
         } else {
-            return 0;
+            head.setLocation(head.getX(), dir.getDy() > 0 ? 0 : gy - 1);
         }
     }
 
@@ -100,13 +63,12 @@ public class Snake {
     }
 
     private boolean hasCrashed() {
-        return (borderControl() && (!ignoreBorders && !noBorder)) || obstacle.getObstacles().contains(head);
+        return (borderControl() && !ignoreBorders && !noBorder) || obstacle.getObstacles().contains(head);
     }
 
     private boolean shouldWrapBorder() {
         return borderControl() && (ignoreBorders || noBorder);
     }
-
 
     public boolean hitSelf() {
         return body.contains(head);
@@ -128,8 +90,7 @@ public class Snake {
         ignoreBorders = ign;
     }
 
-    public int getSnakeDir() {
-        return snakeDir;
+    public Direction getDirection() {
+        return direction;
     }
-
 }
