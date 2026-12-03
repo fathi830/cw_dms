@@ -1,11 +1,13 @@
 package com.comp2042.model.coins;
 
 import com.comp2042.model.Obstacle;
+import com.comp2042.model.PoisonRule;
 import com.comp2042.model.Snake;
 
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 /** Keeps the poison coins that lie on the board. They disappear together after a while. */
@@ -20,24 +22,37 @@ public class PoisonField {
     private final List<PoisonCoin> poisonCoins = new ArrayList<>();
     private final int width;
     private final int height;
+    private final PoisonRule rule;
     private int ticksLeft = 0;
 
-    public PoisonField(int width, int height) {
+    public PoisonField(int width, int height, PoisonRule rule) {
         this.width = width;
         this.height = height;
+        this.rule = Objects.requireNonNull(rule, "rule");
     }
 
     /**
-     * Sometimes puts new poison on the board, but only when obstacles exist.
+     * Sometimes puts new poison on the board (1 chance in SPAWN_CHANCE), if the level allows it.
      *
      * @param random the random source (tests can use a fixed one)
      */
     public void maybeSpawn(Snake snake, Coin currentCoin, Obstacle obstacle, Random random) {
-        if (!poisonCoins.isEmpty() || random.nextInt(SPAWN_CHANCE) != 0) {
+        if (!isAllowed(obstacle) || !poisonCoins.isEmpty() || random.nextInt(SPAWN_CHANCE) != 0) {
             return;
         }
         int amount = MIN_AMOUNT + random.nextInt(MAX_AMOUNT - MIN_AMOUNT + 1);
         spawn(snake, currentCoin, obstacle, amount);
+    }
+
+    /** Checks the rule of the level. */
+    private boolean isAllowed(Obstacle obstacle) {
+        if (rule == PoisonRule.NONE) {
+            return false;
+        }
+        if (rule == PoisonRule.WITH_OBSTACLES) {
+            return !obstacle.isEmpty();
+        }
+        return true;   // ALWAYS
     }
 
     /** Puts the given number of poison coins on free cells and restarts the timer. */

@@ -15,6 +15,7 @@ public class Game {
     private double speed;
     private boolean powerUp;
     private boolean noBorder;
+    private Difficulty difficulty;
     private final List<GameObserver> observers = new ArrayList<>();
 
     public Game(int x, int y, boolean powerUp, Difficulty difficulty) {
@@ -22,6 +23,7 @@ public class Game {
         this.speed = difficulty.getSpeed();
         this.noBorder = difficulty.isNoBorder();
         this.powerUp = powerUp;
+        this.difficulty = difficulty;
         width = x;
         height = y;
         maxScore = x * y - 2;
@@ -99,5 +101,9 @@ public class Game {
         for (GameObserver o : observers) {
             o.onGameOver(isOver);
         }
+    }
+
+    public PoisonRule getPoisonRule() {
+        return difficulty.getPoisonRule();
     }
 }
