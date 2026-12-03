@@ -33,7 +33,7 @@ public class PoisonField {
      * @param random the random source (tests can use a fixed one)
      */
     public void maybeSpawn(Snake snake, Coin currentCoin, Obstacle obstacle, Random random) {
-        if (obstacle.isEmpty() || random.nextInt(SPAWN_CHANCE) != 0) {
+        if (!poisonCoins.isEmpty() || random.nextInt(SPAWN_CHANCE) != 0) {
             return;
         }
         int amount = MIN_AMOUNT + random.nextInt(MAX_AMOUNT - MIN_AMOUNT + 1);

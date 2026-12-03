@@ -87,28 +87,27 @@ class PoisonFieldTest {
     }
 
     @Test
-    void maybeSpawn_withoutObstacles_spawnsNothing() {
-        field.maybeSpawn(snake, coin, obstacle, fixedRoll(0));
-
-        assertEquals(0, field.getCount());
-    }
-
-    @Test
-    void maybeSpawn_withObstaclesAndLuckyRoll_spawnsMinimumAmount() {
-        obstacle.add(new Point(1, 1));
-
+    void maybeSpawn_withLuckyRoll_spawnsEvenWithoutObstacles() {
         field.maybeSpawn(snake, coin, obstacle, fixedRoll(0));
 
         assertEquals(PoisonField.MIN_AMOUNT, field.getCount());
     }
 
     @Test
-    void maybeSpawn_withObstaclesButUnluckyRoll_spawnsNothing() {
-        obstacle.add(new Point(1, 1));
-
+    void maybeSpawn_withUnluckyRoll_spawnsNothing() {
         field.maybeSpawn(snake, coin, obstacle, fixedRoll(1));
 
         assertEquals(0, field.getCount());
+    }
+
+    @Test
+    void maybeSpawn_whenPoisonAlreadyOnBoard_doesNotAddMore() {
+        obstacle.add(new Point(1, 1));
+        field.spawn(snake, coin, obstacle, 3);
+
+        field.maybeSpawn(snake, coin, obstacle, fixedRoll(0));
+
+        assertEquals(3, field.getCount());
     }
 
     @Test
