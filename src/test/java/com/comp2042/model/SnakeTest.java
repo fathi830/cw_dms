@@ -223,4 +223,32 @@ class SnakeTest {
             }
         };
     }
+
+    @Test
+    void shrink_removesOldestPiecesFromTail() {
+        moveAndGrow(Direction.UP);
+        moveAndGrow(Direction.UP);          // body has 3 pieces now
+
+        snake.shrink(2);
+
+        assertEquals(1, snake.getBody().size());
+    }
+
+    @Test
+    void shrink_neverRemovesTheLastBodyPiece() {
+        snake.shrink(10);
+
+        assertEquals(1, snake.getBody().size());
+    }
+
+    @Test
+    void shrink_withZeroOrNegativeAmount_changesNothing() {
+        moveAndGrow(Direction.UP);
+        int size = snake.getBody().size();
+
+        snake.shrink(0);
+        snake.shrink(-3);
+
+        assertEquals(size, snake.getBody().size());
+    }
 }

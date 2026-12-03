@@ -6,28 +6,33 @@ import com.comp2042.model.Snake;
 
 import java.util.Random;
 
+/** Creates coins, sometimes a special coin when power-ups are on. */
 public class CoinFactory {
-    private static final Random rnd = new Random();
+    private static final Random DEFAULT_RANDOM = new Random();
+    private static final int ROLL_RANGE = 13;   // the roll is a number from 0 to 15
 
     public static Coin createCoin(Game game, Snake snake, Obstacle obstacle) {
-        return createCoin(game, snake, obstacle, rnd);
+        return createCoin(game, snake, obstacle, DEFAULT_RANDOM);
     }
 
-    public static Coin createCoin(Game game, Snake snake, Obstacle obstacle, Random rnd){
+    public static Coin createCoin(Game game, Snake snake, Obstacle obstacle, Random random) {
+        int w = game.getWidth();
+        int h = game.getHeight();
+
         if (game.isPowerUp()) {
-            int ran = rnd.nextInt(12);
+            int ran = random.nextInt(ROLL_RANGE);
             if (ran == 1) {
-                return new GoldCoin(game.getWidth(), game.getHeight(), snake, obstacle);
+                return new GoldCoin(w, h, snake, obstacle);
             } else if (ran == 2) {
-                return new RainbowCoin(game.getWidth(), game.getHeight(), snake, obstacle);
+                return new RainbowCoin(w, h, snake, obstacle);
             } else if (ran == 3) {
-                return new BlueCoin(game.getWidth(), game.getHeight(), snake, obstacle);
-            } else if (ran == 4 && obstacle.getObstacles().isEmpty()) {
-                return new SilverCoin(game.getWidth(), game.getHeight(), snake, obstacle);
-            } else {
-                return new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
+                return new BlueCoin(w, h, snake, obstacle);
+            } else if (ran == 4 && obstacle.isEmpty()) {
+                return new SilverCoin(w, h, snake, obstacle);
+            } else if (ran == 5) {
+                return new PoisonCoin(w, h, snake, obstacle);
             }
         }
-        return new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
+        return new Coin(w, h, snake, obstacle);
     }
 }
