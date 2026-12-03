@@ -6,6 +6,8 @@ import com.comp2042.model.Snake;
 import com.comp2042.model.SpeedControl;
 import com.comp2042.model.coins.Coin;
 import com.comp2042.model.coins.CoinFactory;
+import com.comp2042.model.coins.PoisonCoin;
+import com.comp2042.model.coins.PoisonField;
 import com.comp2042.util.SoundManager;
 import com.comp2042.view.GameView;
 import com.comp2042.view.ViewManager;
@@ -14,6 +16,8 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
+import java.util.Random;
 
 public class GameController implements SpeedControl {
     private Snake snake;
@@ -26,9 +30,11 @@ public class GameController implements SpeedControl {
     private final SoundManager soundManager;
     private final InputHandler inputHandler;
     private final Timeline animation;
+    private final PoisonField poisonField;
+    private final Random random = new Random();
 
     public GameController(Snake snake, Coin coin, Game game, GameView gameView,
-                          Obstacle obstacle, Stage stage, ViewManager viewManager) {
+                          Obstacle obstacle, PoisonField poisonField, Stage stage, ViewManager viewManager) {
         this.snake = snake;
         this.coin = coin;
         this.gameView = gameView;
@@ -36,6 +42,7 @@ public class GameController implements SpeedControl {
         this.stage = stage;
         this.obstacle = obstacle;
         this.viewManager = viewManager;
+        this.poisonField = poisonField;
         this.soundManager = new SoundManager();
         this.inputHandler = new InputHandler(this);
 
@@ -60,10 +67,17 @@ public class GameController implements SpeedControl {
                     return;
                 }
                 newCoin();
+                poisonField.maybeSpawn(snake, coin, obstacle, random);
             } else {
-                snake.removeTail();
-                ageCoin();
+                PoisonCoin poison = poisonField.take(snake.getHead());
+                if (poison != null) {
+                    poison.applyEffect(game, snake, obstacle, this);
+                } else {
+                    snake.removeTail();
+                    ageCoin();
+                }
             }
+            poisonField.tick();
         }
 
         inputHandler.unlockInput();
@@ -92,6 +106,7 @@ public class GameController implements SpeedControl {
         inputHandler.resetInput();
         game.resetScore();
         obstacle.reset();
+        poisonField.clear();
 
         gameView.drawGrid(coin, snake, obstacle);
     }

@@ -5,6 +5,8 @@ import com.comp2042.model.GameObserver;
 import com.comp2042.model.coins.Coin;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
+import com.comp2042.model.coins.PoisonCoin;
+import com.comp2042.model.coins.PoisonField;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -38,10 +40,12 @@ public class GameView implements GameObserver {
     private double fullScale = 1;
     private boolean fullsize = false;
     private SnakeRenderer snakeRenderer;
+    private PoisonField poisonField;
 
-    public GameView(Game game) {
+    public GameView(Game game, PoisonField poisonField) {
         this.game = game;
         this.game.addObserver(this);
+        this.poisonField = poisonField;
         this.snakeRenderer = new SnakeRenderer();
         this.cellSize = cellSizeFor(game.getHeight());
     }
@@ -113,6 +117,10 @@ public class GameView implements GameObserver {
     private void drawGrid(Coin coin, Snake snake) {
         gc.setFill(BACKGROUND_COLOR);
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
+
+        for (PoisonCoin poison : poisonField.getCoins()) {
+            coinRenderer.draw(gc, poison, cellSize, fullScale);
+        }
 
         coinRenderer.draw(gc, coin, cellSize, fullScale);
         snakeRenderer.draw(gc, snake, cellSize, fullScale);
