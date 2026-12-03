@@ -28,6 +28,7 @@ public class InputHandler {
         if (code == KeyCode.PLUS || code == KeyCode.EQUALS) gameController.setFullscreen(true);
         if (code == KeyCode.MINUS) gameController.setFullscreen(false);
         if (code == KeyCode.ESCAPE) gameController.exitToMenu();
+        if (code == KeyCode.M) gameController.toggleMute();
     }
 
     private Direction toDirection(KeyCode code) {
