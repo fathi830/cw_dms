@@ -8,6 +8,7 @@ import java.util.Objects;
 
 public class Snake {
     private static final int MIN_BODY_FOR_SELF_HIT = 4;
+    private static final int MIN_BODY_LENGTH = 1;
 
     private boolean dead = false;
     private final Point head = new Point();
@@ -63,6 +64,18 @@ public class Snake {
             head.setLocation(dir.getDx() > 0 ? 0 : gx - 1, head.getY());
         } else {
             head.setLocation(head.getX(), dir.getDy() > 0 ? 0 : gy - 1);
+        }
+    }
+
+    /**
+     * Removes pieces from the tail. The snake always keeps at least one body piece.
+     *
+     * @param amount how many pieces to remove (zero or less changes nothing)
+     */
+    public void shrink(int amount) {
+        int toRemove = Math.min(amount, body.size() - MIN_BODY_LENGTH);
+        for (int i = 0; i < toRemove; i++) {
+            body.remove(0);
         }
     }
 

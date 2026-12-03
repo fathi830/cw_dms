@@ -132,4 +132,13 @@ class GameTest {
         game.incScore();
         assertTrue(game.gameWon());
     }
+
+    @Test
+    void addPoints_withNegativeAmount_neverGoesBelowZero() {
+        game.addPoints(5);
+
+        game.addPoints(-10);
+
+        assertEquals(0, game.getScorePoints());
+    }
 }

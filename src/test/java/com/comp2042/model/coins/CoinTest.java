@@ -109,4 +109,36 @@ class CoinTest {
             }
         };
     }
+
+    @Test
+    void poisonCoin_applyEffect_removesPointsAndShrinksSnake() {
+        PoisonCoin poison = new PoisonCoin(GRID_W, GRID_H, snake, obstacle);
+        game.addPoints(30);
+        for (int i = 0; i < 5; i++) {
+            snake.move(Direction.UP);          // no removeTail, so the snake grows each move
+        }
+        int lengthBefore = snake.getBody().size();
+
+        poison.applyEffect(game, snake, obstacle, null);
+
+        assertEquals(lengthBefore - 3, snake.getBody().size());
+        assertEquals(20, game.getScorePoints());
+    }
+
+    @Test
+    void poisonCoin_hasNoPointsAndPoisonImage() {
+        PoisonCoin poison = new PoisonCoin(GRID_W, GRID_H, snake, obstacle);
+
+        assertEquals(0, poison.getPoints());
+        assertEquals("resources/views/res/poisoncoin.png", poison.getImagePath());
+    }
+
+    @Test
+    void poisonCoin_atZeroScore_keepsScoreAtZero() {
+        PoisonCoin poison = new PoisonCoin(GRID_W, GRID_H, snake, obstacle);
+
+        poison.applyEffect(game, snake, obstacle, null);
+
+        assertEquals(0, game.getScorePoints());
+    }
 }

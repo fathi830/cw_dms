@@ -79,7 +79,7 @@ public class Game {
     }
 
     public void addPoints(int n) {
-        scorePoints += n;
+        scorePoints = Math.max(0, scorePoints + n);
         notifyScoreChanged();
     }
 
