@@ -8,7 +8,7 @@ class DifficultyTest {
 
     @Test
     void eachLevel_hasExpectedSpeedAndBorderRule() {
-        assertEquals(8.5, Difficulty.EASY.getSpeed());
+        assertEquals(7.0, Difficulty.EASY.getSpeed());
         assertTrue(Difficulty.EASY.isNoBorder());
 
         assertEquals(8.5, Difficulty.NORMAL.getSpeed());
@@ -21,5 +21,12 @@ class DifficultyTest {
     @Test
     void hardIsFasterThanNormal() {
         assertTrue(Difficulty.HARD.getSpeed() > Difficulty.NORMAL.getSpeed());
+    }
+
+    @Test
+    void eachLevel_hasExpectedPoisonRule() {
+        assertEquals(PoisonRule.NONE, Difficulty.EASY.getPoisonRule());
+        assertEquals(PoisonRule.WITH_OBSTACLES, Difficulty.NORMAL.getPoisonRule());
+        assertEquals(PoisonRule.ALWAYS, Difficulty.HARD.getPoisonRule());
     }
 }

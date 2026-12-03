@@ -37,7 +37,7 @@ class GameTest {
         Game hardGame = new Game(GRID_W, GRID_H, true, Difficulty.HARD);
 
         assertTrue(easyGame.isNoBorder());
-        assertEquals(8.5, easyGame.getSpeed());
+        assertEquals(7.0, easyGame.getSpeed());
         assertFalse(easyGame.isPowerUp());
 
         assertFalse(hardGame.isNoBorder());
@@ -140,5 +140,13 @@ class GameTest {
         game.addPoints(-10);
 
         assertEquals(0, game.getScorePoints());
+    }
+
+    @Test
+    void getPoisonRule_comesFromTheLevel() {
+        Game hardGame = new Game(GRID_W, GRID_H, true, Difficulty.HARD);
+
+        assertEquals(PoisonRule.ALWAYS, hardGame.getPoisonRule());
+        assertEquals(PoisonRule.WITH_OBSTACLES, game.getPoisonRule());   // setUp uses NORMAL
     }
 }

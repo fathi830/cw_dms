@@ -42,7 +42,7 @@ public class MainMenuController {
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
 
-        PoisonField poisonField = new PoisonField(game.getWidth(), game.getHeight());
+        PoisonField poisonField = new PoisonField(game.getWidth(), game.getHeight(), game.getPoisonRule());
 
         GameView gameView = new GameView(game, poisonField);
         GameController controller = new GameController(snake, coin, game, gameView, obstacle, poisonField, gameStage, viewManager);

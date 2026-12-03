@@ -1,6 +1,7 @@
 package com.comp2042.model.coins;
 
 import com.comp2042.model.Obstacle;
+import com.comp2042.model.PoisonRule;
 import com.comp2042.model.Snake;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,7 +28,7 @@ class PoisonFieldTest {
         obstacle = new Obstacle(GRID_W, GRID_H);
         snake = new Snake(GRID_W, GRID_H, false, obstacle);
         coin = new Coin(GRID_W, GRID_H, snake, obstacle);
-        field = new PoisonField(GRID_W, GRID_H);
+        field = new PoisonField(GRID_W, GRID_H, PoisonRule.WITH_OBSTACLES);
     }
 
     private static Random fixedRoll(int value) {
@@ -87,13 +88,6 @@ class PoisonFieldTest {
     }
 
     @Test
-    void maybeSpawn_withLuckyRoll_spawnsEvenWithoutObstacles() {
-        field.maybeSpawn(snake, coin, obstacle, fixedRoll(0));
-
-        assertEquals(PoisonField.MIN_AMOUNT, field.getCount());
-    }
-
-    @Test
     void maybeSpawn_withUnluckyRoll_spawnsNothing() {
         field.maybeSpawn(snake, coin, obstacle, fixedRoll(1));
 
@@ -126,5 +120,29 @@ class PoisonFieldTest {
         field.getCoins().clear();
 
         assertEquals(3, field.getCount());
+    }
+
+    @Test
+    void maybeSpawn_withRuleNone_neverSpawns() {
+        PoisonField none = new PoisonField(GRID_W, GRID_H, PoisonRule.NONE);
+        obstacle.add(new Point(1, 1));
+
+        none.maybeSpawn(snake, coin, obstacle, fixedRoll(0));
+
+        assertEquals(0, none.getCount());
+    }
+
+    @Test
+    void maybeSpawn_withRuleAlways_spawnsEvenWithoutObstacles() {
+        PoisonField always = new PoisonField(GRID_W, GRID_H, PoisonRule.ALWAYS);
+
+        always.maybeSpawn(snake, coin, obstacle, fixedRoll(0));
+
+        assertEquals(PoisonField.MIN_AMOUNT, always.getCount());
+    }
+
+    @Test
+    void constructor_withNullRule_throwsException() {
+        assertThrows(NullPointerException.class, () -> new PoisonField(GRID_W, GRID_H, null));
     }
 }
