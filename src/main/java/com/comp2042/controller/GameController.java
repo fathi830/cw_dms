@@ -33,7 +33,6 @@ public class GameController implements SpeedControl {
     private final Timeline animation;
     private final PoisonField poisonField;
     private final Random random = new Random();
-    private boolean startSoundPlayed = false;
 
     public GameController(Snake snake, Coin coin, Game game, GameView gameView,
                           Obstacle obstacle, PoisonField poisonField, Stage stage, ViewManager viewManager) {
@@ -164,14 +163,15 @@ public class GameController implements SpeedControl {
     }
 
     public void startGame() {
-        if (!startSoundPlayed) {
-            soundManager.play(GameSound.GAME_START);
-            startSoundPlayed = true;
-        }
         animation.play();
     }
 
     public void toggleMute() {
         soundManager.toggleMute();
+    }
+
+    /** Plays the start sound. It is called once, when the game window opens. */
+    public void playStartSound() {
+        soundManager.play(GameSound.GAME_START);
     }
 }

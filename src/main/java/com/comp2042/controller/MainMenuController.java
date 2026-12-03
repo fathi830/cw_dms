@@ -135,6 +135,7 @@ public class MainMenuController {
 
         GameView gameView = new GameView(game, poisonField);
         GameController controller = new GameController(snake, coin, game, gameView, obstacle, poisonField, gameStage, viewManager);
+        gameStage.setOnShown(event -> controller.playStartSound());
 
         StackPane gamePane = new StackPane();
         gameScene = new Scene(gamePane,
