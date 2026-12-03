@@ -106,6 +106,7 @@ public class GameController implements SpeedControl {
         inputHandler.resetInput();
         game.resetScore();
         obstacle.reset();
+        poisonField.clear();
 
         gameView.drawGrid(coin, snake, obstacle);
     }
