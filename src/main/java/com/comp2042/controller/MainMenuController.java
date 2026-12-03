@@ -5,6 +5,7 @@ import com.comp2042.model.Game;
 import com.comp2042.model.coins.PoisonField;
 import com.comp2042.view.GameView;
 import com.comp2042.Main;
+import com.comp2042.view.MenuSnakeAnimation;
 import com.comp2042.view.ViewManager;
 import com.comp2042.model.coins.Coin;
 import com.comp2042.model.Obstacle;
@@ -12,6 +13,7 @@ import com.comp2042.model.Snake;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.application.Platform;
@@ -22,11 +24,20 @@ public class MainMenuController {
 
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
+    private static final double MENU_SNAKE_X = 470.0;
     private static final boolean POWER_UP = true;
-
     private Scene gameScene;
-
     private ViewManager viewManager = Main.getViewManager();
+    @FXML
+    private AnchorPane rootPane;
+    private MenuSnakeAnimation menuSnake;
+
+    @FXML
+    private void initialize() {
+        menuSnake = new MenuSnakeAnimation(rootPane.getPrefHeight(), MENU_SNAKE_X);
+        rootPane.getChildren().add(menuSnake.getNode());
+        menuSnake.start();
+    }
 
     @FXML
     private Label easyDescLabel;
@@ -41,39 +52,55 @@ public class MainMenuController {
     @FXML
     private void showEasyDesc() {
         easyDescLabel.setVisible(true);
+        menuSnake.pause();
     }
 
     @FXML
     private void hideEasyDesc() {
         easyDescLabel.setVisible(false);
+        menuSnake.resume();
     }
 
     // Hover events for Medium
     @FXML
     private void showMediumDesc() {
         mediumDescLabel.setVisible(true);
+        menuSnake.pause();
     }
 
     @FXML
     private void hideMediumDesc() {
         mediumDescLabel.setVisible(false);
+        menuSnake.resume();
     }
 
     // Hover events for Hard
     @FXML
     private void showHardDesc() {
         hardDescLabel.setVisible(true);
+        menuSnake.pause();
     }
 
     @FXML
     private void hideHardDesc() {
         hardDescLabel.setVisible(false);
+        menuSnake.resume();
     }
 
     // Exit button event
     @FXML
     private void handleExit() {
         Platform.exit();
+    }
+
+    @FXML
+    private void pauseMenuSnake() {
+        menuSnake.pause();
+    }
+
+    @FXML
+    private void resumeMenuSnake() {
+        menuSnake.resume();
     }
 
     public void handleStartEasy() {
