@@ -62,6 +62,7 @@ public class GameController implements SpeedControl {
                 newCoin();
             } else {
                 snake.removeTail();
+                ageCoin();
             }
         }
 
@@ -122,6 +123,14 @@ public class GameController implements SpeedControl {
         animation.stop();
         viewManager.getPrimaryStage().show();
         viewManager.getGameStage().close();
+    }
+
+    /** A coin that is not eaten gets older. If it is too old, a new coin replaces it. */
+    private void ageCoin() {
+        coin.tick();
+        if (coin.isExpired()) {
+            newCoin();
+        }
     }
 
     public InputHandler getInputHandler() {

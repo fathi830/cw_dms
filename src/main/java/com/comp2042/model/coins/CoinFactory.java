@@ -31,7 +31,10 @@ public class CoinFactory {
                 return new SilverCoin(w, h, snake, obstacle);
             } else if (ran == 5) {
                 return new PoisonCoin(w, h, snake, obstacle);
-            }
+            } else if (ran == 6) {
+                return new BonusCoin(w, h, snake, obstacle);
+        }
+
         }
         return new Coin(w, h, snake, obstacle);
     }

@@ -141,4 +141,50 @@ class CoinTest {
 
         assertEquals(0, game.getScorePoints());
     }
+
+    @Test
+    void bonusCoin_hasHighPointsAndBonusImage() {
+        BonusCoin bonus = new BonusCoin(GRID_W, GRID_H, snake, obstacle);
+
+        assertEquals(25, bonus.getPoints());
+        assertEquals("resources/views/res/bonuscoin.png", bonus.getImagePath());
+        assertFalse(bonus.isExpired());
+    }
+
+    @Test
+    void bonusCoin_expiresExactlyWhenLifetimeEnds() {
+        BonusCoin bonus = new BonusCoin(GRID_W, GRID_H, snake, obstacle);
+        int lifetime = bonus.getTicksLeft();
+
+        for (int i = 0; i < lifetime - 1; i++) {
+            bonus.tick();
+        }
+        assertFalse(bonus.isExpired());     // one step is still left
+
+        bonus.tick();
+        assertTrue(bonus.isExpired());
+    }
+
+    @Test
+    void bonusCoin_afterExpiry_staysExpiredAndNeverGoesNegative() {
+        BonusCoin bonus = new BonusCoin(GRID_W, GRID_H, snake, obstacle);
+
+        for (int i = 0; i < 500; i++) {
+            bonus.tick();
+        }
+
+        assertTrue(bonus.isExpired());
+        assertEquals(0, bonus.getTicksLeft());
+    }
+
+    @Test
+    void normalCoin_neverExpires() {
+        Coin coin = new Coin(GRID_W, GRID_H, snake, obstacle);
+
+        for (int i = 0; i < 1000; i++) {
+            coin.tick();
+        }
+
+        assertFalse(coin.isExpired());
+    }
 }

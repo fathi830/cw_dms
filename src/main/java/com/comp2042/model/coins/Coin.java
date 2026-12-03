@@ -30,9 +30,21 @@ public class Coin {
         this(x, y, snake, obstacle, 5, "resources/views/res/redcoin.png");
     }
 
-    public void applyEffect(Game game, Snake snake, Obstacle obstacle, SpeedControl speedControl) {
-        // Default coin has no special effect
+    /** Default coin has no special effect */
+    public void applyEffect(Game game, Snake snake, Obstacle obstacle, SpeedControl speedControl) {}
+
+    /** Called once for every game step while the coin is on the board. Normal coins do nothing. */
+    public void tick() {}
+
+    /**
+     * Tells if the coin should disappear.
+     *
+     * @return true if the coin is too old. Normal coins never expire.
+     */
+    public boolean isExpired() {
+        return false;
     }
+
 
     public int getPoints() {
         return points;
