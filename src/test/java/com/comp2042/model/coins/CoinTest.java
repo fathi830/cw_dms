@@ -187,4 +187,54 @@ class CoinTest {
 
         assertFalse(coin.isExpired());
     }
+
+    @Test
+    void bonusCoin_blinksOnlyDuringLastTicks() {
+        BonusCoin bonus = new BonusCoin(GRID_W, GRID_H, snake, obstacle);
+        boolean hiddenEarly = false;
+        boolean hiddenLate = false;
+        boolean visibleLate = false;
+
+        while (!bonus.isExpired()) {
+            boolean late = bonus.getTicksLeft() <= BonusCoin.BLINK_START_TICKS;
+            if (!late && !bonus.isVisible()) hiddenEarly = true;
+            if (late && !bonus.isVisible()) hiddenLate = true;
+            if (late && bonus.isVisible()) visibleLate = true;
+            bonus.tick();
+        }
+
+        assertFalse(hiddenEarly);   // never hidden at the start of its life
+        assertTrue(hiddenLate);     // hidden sometimes at the end
+        assertTrue(visibleLate);    // and visible sometimes at the end
+    }
+
+    @Test
+    void poisonCoin_blinksOnlyDuringLastTicks() {
+        PoisonCoin bonus = new PoisonCoin(GRID_W, GRID_H, snake, obstacle);
+        boolean hiddenEarly = false;
+        boolean hiddenLate = false;
+        boolean visibleLate = false;
+
+        while (!bonus.isExpired()) {
+            boolean late = bonus.getTicksLeft() <= BonusCoin.BLINK_START_TICKS;
+            if (!late && !bonus.isVisible()) hiddenEarly = true;
+            if (late && !bonus.isVisible()) hiddenLate = true;
+            if (late && bonus.isVisible()) visibleLate = true;
+            bonus.tick();
+        }
+
+        assertFalse(hiddenEarly);   // never hidden at the start of its life
+        assertTrue(hiddenLate);     // hidden sometimes at the end
+        assertTrue(visibleLate);    // and visible sometimes at the end
+    }
+
+    @Test
+    void normalCoin_isAlwaysVisible() {
+        Coin coin = new Coin(GRID_W, GRID_H, snake, obstacle);
+
+        for (int i = 0; i < 100; i++) {
+            coin.tick();
+            assertTrue(coin.isVisible());
+        }
+    }
 }

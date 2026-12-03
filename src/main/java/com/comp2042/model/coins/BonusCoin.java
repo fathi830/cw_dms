@@ -7,6 +7,7 @@ import com.comp2042.model.Snake;
 public class BonusCoin extends Coin {
     private static final int POINTS = 25;
     private static final int LIFETIME_TICKS = 40;
+    public static final int BLINK_START_TICKS = 15;
 
     private int ticksLeft = LIFETIME_TICKS;
 
@@ -24,6 +25,14 @@ public class BonusCoin extends Coin {
     @Override
     public boolean isExpired() {
         return ticksLeft <= 0;
+    }
+
+    @Override
+    public boolean isVisible() {
+        if (ticksLeft > BLINK_START_TICKS) {
+            return true;                       // not near the end: always visible
+        }
+        return (ticksLeft / 2) % 2 == 0;       // near the end: visible 2 steps, hidden 2 steps
     }
 
     public int getTicksLeft() {

@@ -45,6 +45,14 @@ public class Coin {
         return false;
     }
 
+    /**
+     * Tells if the coin should be drawn now.
+     *
+     * @return true if visible. Most coins are always visible.
+     */
+    public boolean isVisible() {
+        return true;
+    }
 
     public int getPoints() {
         return points;
