@@ -10,7 +10,21 @@
         <URL value="@styling.css" />
     </stylesheets>
     <children>
-        <Label id="title" alignment="CENTER" contentDisplay="CENTER" layoutY="110.0" prefHeight="35.0" prefWidth="550.0" text="Snake Game" textAlignment="CENTER" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
-        <Button fx:id="btn_start" layoutY="180.0" minHeight="40.0" minWidth="115.0" mnemonicParsing="false" onAction="#handleStart" prefHeight="40.0" prefWidth="115.0" styleClass="startAndQuitBtn" text="Start" textFill="WHITE" AnchorPane.leftAnchor="217.5" />
+        <Label id="title" alignment="CENTER" contentDisplay="CENTER" layoutY="22.0" prefHeight="35.0" prefWidth="550.0" text="Snake Game" textAlignment="CENTER" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+
+        <!-- Easy -->
+        <Button layoutX="56.0" layoutY="110.0" onAction="#handleStartEasy" onMouseEntered="#showEasyDesc" onMouseExited="#hideEasyDesc" prefHeight="39.0" prefWidth="115.0" text="Easy" />
+        <Label fx:id="easyDescLabel" layoutX="202.0" layoutY="93.0" prefHeight="73.0" prefWidth="205.0" style="-fx-font-size: 13px;" text="Slow.&#10;No walls.&#10;No poison." visible="false" />
+
+        <!-- Medium -->
+        <Button layoutX="56.0" layoutY="168.0" onAction="#handleStartMedium" onMouseEntered="#showMediumDesc" onMouseExited="#hideMediumDesc" prefHeight="39.0" prefWidth="115.0" text="Medium" />
+        <Label fx:id="mediumDescLabel" layoutX="202.0" layoutY="151.0" prefHeight="73.0" prefWidth="273.0" style="-fx-font-size: 13px;" text="Normal speed.&#10;Walls.&#10;Poison after obstacles appear." visible="false" />
+
+        <!-- Hard -->
+        <Button layoutX="56.0" layoutY="226.0" onAction="#handleStartHard" onMouseEntered="#showHardDesc" onMouseExited="#hideHardDesc" prefHeight="39.0" prefWidth="115.0" text="Hard" />
+        <Label fx:id="hardDescLabel" layoutX="202.0" layoutY="215.0" prefHeight="57.0" prefWidth="205.0" style="-fx-font-size: 13px;" text="Fast.&#10;Walls.&#10;Poison at any time." visible="false" />
+
+        <!-- Exit -->
+        <Button id="exitButton" layoutX="56.0" layoutY="295.0" onAction="#handleExit" prefHeight="39.0" prefWidth="115.0" text="Exit" />
     </children>
 </AnchorPane>
