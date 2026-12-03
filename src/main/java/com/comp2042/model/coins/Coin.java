@@ -54,6 +54,15 @@ public class Coin {
         return true;
     }
 
+    /**
+     * Tells if eating this coin is bad for the player.
+     *
+     * @return true for bad coins. Most coins are not harmful.
+     */
+    public boolean isHarmful() {
+        return false;
+    }
+
     public int getPoints() {
         return points;
     }
