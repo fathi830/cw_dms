@@ -2,6 +2,7 @@ package com.comp2042.controller;
 
 import com.comp2042.model.Difficulty;
 import com.comp2042.model.Game;
+import com.comp2042.model.coins.PoisonField;
 import com.comp2042.view.GameView;
 import com.comp2042.Main;
 import com.comp2042.view.ViewManager;
@@ -41,8 +42,10 @@ public class MainMenuController {
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
 
-        GameView gameView = new GameView(game);
-        GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage, viewManager);
+        PoisonField poisonField = new PoisonField(game.getWidth(), game.getHeight());
+
+        GameView gameView = new GameView(game, poisonField);
+        GameController controller = new GameController(snake, coin, game, gameView, obstacle, poisonField, gameStage, viewManager);
 
         StackPane gamePane = new StackPane();
         gameScene = new Scene(gamePane,
