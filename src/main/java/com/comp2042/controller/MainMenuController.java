@@ -14,30 +14,92 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 
 public class MainMenuController {
 
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
     private static final boolean POWER_UP = true;
-    private static final Difficulty DIFFICULTY = Difficulty.NORMAL;
 
     private Scene gameScene;
 
     private ViewManager viewManager = Main.getViewManager();
 
-    public void handleStart() {
+    @FXML
+    private Label easyDescLabel;
+
+    @FXML
+    private Label mediumDescLabel;
+
+    @FXML
+    private Label hardDescLabel;
+
+    // Hover events for Easy
+    @FXML
+    private void showEasyDesc() {
+        easyDescLabel.setVisible(true);
+    }
+
+    @FXML
+    private void hideEasyDesc() {
+        easyDescLabel.setVisible(false);
+    }
+
+    // Hover events for Medium
+    @FXML
+    private void showMediumDesc() {
+        mediumDescLabel.setVisible(true);
+    }
+
+    @FXML
+    private void hideMediumDesc() {
+        mediumDescLabel.setVisible(false);
+    }
+
+    // Hover events for Hard
+    @FXML
+    private void showHardDesc() {
+        hardDescLabel.setVisible(true);
+    }
+
+    @FXML
+    private void hideHardDesc() {
+        hardDescLabel.setVisible(false);
+    }
+
+    // Exit button event
+    @FXML
+    private void handleExit() {
+        Platform.exit();
+    }
+
+    public void handleStartEasy() {
+        startGame(Difficulty.EASY);
+    }
+
+    public void handleStartMedium() {
+        startGame(Difficulty.NORMAL);
+    }
+
+    public void handleStartHard() {
+        startGame(Difficulty.HARD);
+    }
+
+    private void startGame(Difficulty difficulty) {
         viewManager.initGameStage();
 
         Stage gameStage = viewManager.getGameStage();
-        launchSnake(gameStage);
+        launchSnake(gameStage, difficulty);
         gameStage.setScene(gameScene);
         viewManager.getPrimaryStage().close();
         gameStage.show();
     }
 
-    private void launchSnake(Stage gameStage) {
-        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, DIFFICULTY);
+    private void launchSnake(Stage gameStage, Difficulty difficulty) {
+        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, difficulty);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);

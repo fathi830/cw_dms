@@ -64,3 +64,29 @@
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 20;
 }
+
+/* Default state for Exit button */
+#exitButton {
+    -fx-background-image: null;
+    -fx-background-color: #3a3a3a; /* Dark neutral background (adjust to match your theme) */
+    -fx-text-fill: #ff6b6b;        /* Soft red text */
+    -fx-border-color: #ff6b6b;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+/* Hover state (when mouse moves over it) */
+#exitButton:hover {
+    -fx-background-color: #e63946; /* Vibrant red fill */
+    -fx-text-fill: white;
+    -fx-border-color: #e63946;
+    -fx-cursor: hand;
+}
+
+/* Pressed state (when clicked) */
+#exitButton:pressed {
+    -fx-background-color: #b71c1c; /* Darker red when clicked */
+    -fx-border-color: #b71c1c;
+}
+
