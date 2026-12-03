@@ -43,13 +43,14 @@ class CoinFactoryTest {
         assertInstanceOf(RainbowCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(2)));
         assertInstanceOf(BlueCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(3)));
         assertInstanceOf(SilverCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(4)));
+        assertInstanceOf(PoisonCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(5)));
     }
 
     @Test
     void createCoin_withNonPowerUpRolls_returnsBaseCoin() {
         Game game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
 
-        int[] baseRolls = {0, 5, 11};   // 0 and 11 are the edges of the range 0..11
+        int[] baseRolls = {0, 7, 12};   // 0 and 11 are the edges of the range 0..11
         for (int roll : baseRolls) {
             Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(roll));
             assertEquals(Coin.class, coin.getClass());
@@ -97,7 +98,7 @@ class CoinFactoryTest {
             Coin coin = CoinFactory.createCoin(powerUpGame, snake, obstacle);
 
             assertNotNull(coin);
-            assertTrue(coin.getPoints() > 0);
+            assertTrue(coin.getPoints() >= 0);
             assertNotNull(coin.getImagePath());
             assertFalse(coin.getImagePath().isBlank());
             assertValidPosition(coin);
