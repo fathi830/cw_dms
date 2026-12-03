@@ -20,9 +20,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GameView implements GameObserver {
+    private final CoinRenderer coinRenderer = new CoinRenderer();
+    private final ObstacleRenderer obstacleRenderer = new ObstacleRenderer();
+    private final Map<String, Image> coinImageCache = new HashMap<>();
 
     private static final Color BACKGROUND_COLOR = Color.web("feffe4");
-    private static final Color OBSTACLE_COLOR = Color.BLACK;
 
     private final double cellSize;
     private Canvas gridCanvas;
@@ -36,12 +38,11 @@ public class GameView implements GameObserver {
     private double fullScale = 1;
     private boolean fullsize = false;
     private SnakeRenderer snakeRenderer;
-    private final Map<String, Image> coinImageCache = new HashMap<>();
 
     public GameView(Game game) {
         this.game = game;
         this.game.addObserver(this);
-        this.snakeRenderer = new SnakeRenderer(game.getWidth(), game.getHeight());
+        this.snakeRenderer = new SnakeRenderer();
         this.cellSize = cellSizeFor(game.getHeight());
     }
 
@@ -74,14 +75,14 @@ public class GameView implements GameObserver {
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snake, Coin coin) {
         primaryStage.setFullScreen(fullScreen);
 
-        double xScaling = Screen.getPrimary().getVisualBounds().getHeight() / initY;
-        double yScaling = Screen.getPrimary().getVisualBounds().getWidth() / initX;
+        double heightScaling = Screen.getPrimary().getVisualBounds().getHeight() / initY;
+        double widthScaling = Screen.getPrimary().getVisualBounds().getWidth() / initX;
 
         if (fullScreen && !fullsize) {
-            if (xScaling < yScaling) {
-                fullScale = xScaling;
+            if (heightScaling < widthScaling) {
+                fullScale = heightScaling;
             } else {
-                fullScale = yScaling;
+                fullScale = widthScaling;
             }
             gridCanvas.setWidth(gridCanvas.getWidth() * fullScale);
             gridCanvas.setHeight(gridCanvas.getHeight() * fullScale);
@@ -106,30 +107,14 @@ public class GameView implements GameObserver {
 
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
         drawGrid(coin, snake);
-
-        gc.setFill(OBSTACLE_COLOR);
-        for (Point point : obstacle.getObstacles()) {
-            gc.fillRect(
-                    point.x * cellSize * fullScale,
-                    point.y * cellSize * fullScale,
-                    cellSize * fullScale,
-                    cellSize * fullScale
-            );
-        }
+        obstacleRenderer.draw(gc, obstacle, cellSize, fullScale);
     }
 
     private void drawGrid(Coin coin, Snake snake) {
         gc.setFill(BACKGROUND_COLOR);
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
-        gc.drawImage(
-                getCoinImage(coin),
-                (coin.getPos().x * cellSize) * fullScale,
-                (coin.getPos().y * cellSize) * fullScale,
-                cellSize * fullScale - 3 * fullScale,
-                cellSize * fullScale - 3 * fullScale
-        );
-
+        coinRenderer.draw(gc, coin, cellSize, fullScale);
         snakeRenderer.draw(gc, snake, cellSize, fullScale);
     }
 

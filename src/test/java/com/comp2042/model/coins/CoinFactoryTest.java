@@ -59,7 +59,7 @@ class CoinFactoryTest {
     @Test
     void createCoin_silverRollWithObstacles_fallsBackToBaseCoin() {
         Game game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
-        obstacle.getObstacles().add(new Point(1, 1));
+        obstacle.add(new Point(1, 1));
 
         Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(4));
 
@@ -107,7 +107,7 @@ class CoinFactoryTest {
     @Test
     void createCoin_whenObstaclesExist_neverCreatesSilverCoin() {
         Game powerUpGame = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
-        obstacle.getObstacles().add(new Point(1, 1));
+        obstacle.add(new Point(1, 1));
 
         for (int i = 0; i < 100; i++) {
             Coin coin = CoinFactory.createCoin(powerUpGame, snake, obstacle);
@@ -129,6 +129,6 @@ class CoinFactoryTest {
         assertTrue(pos.y >= 0 && pos.y < GRID_H);
         assertNotEquals(snake.getHead(), pos);
         assertFalse(snake.getBody().contains(pos));
-        assertFalse(obstacle.getObstacles().contains(pos));
+        assertFalse(obstacle.contains(pos));
     }
 }
