@@ -51,7 +51,7 @@ class CoinFactoryTest {
     void createCoin_withNonPowerUpRolls_returnsBaseCoin() {
         Game game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
 
-        int[] baseRolls = {0, 7, 12};   // 0 and 11 are the edges of the range 0..11
+        int[] baseRolls = {0, 7, 12};   // 0 and 12 are the edges of the range 0..12
         for (int roll : baseRolls) {
             Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(roll));
             assertEquals(Coin.class, coin.getClass());
@@ -76,6 +76,7 @@ class CoinFactoryTest {
 
         assertEquals(Coin.class, coin.getClass());
     }
+
     @Test
     void createCoin_whenPowerUpDisabled_alwaysReturnsBaseCoin() {
         Game noPowerUpGame = new Game(GRID_W, GRID_H, false, Difficulty.NORMAL);

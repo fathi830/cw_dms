@@ -7,7 +7,6 @@ import java.util.Objects;
 /** The state and the rules of one game: score, coins eaten and the level. */
 public class Game {
     private static final int COINS_PER_SPEED_UP = 5;
-    private static final double MAX_SPEED = 25.0;
 
     private final int width;
     private final int height;
@@ -36,12 +35,11 @@ public class Game {
     /**
      * Returns the current speed. In levels with a speed step it grows with the coins eaten.
      *
-     * @return the speed, never more than MAX_SPEED
+     * @return the speed
      */
     public double getSpeed() {
         int speedUps = coinsEaten / COINS_PER_SPEED_UP;      // whole number: 7 / 5 = 1
-        double current = level.getSpeed() + speedUps * level.getSpeedStep();
-        return Math.min(current, MAX_SPEED);
+        return level.getSpeed() + speedUps * level.getSpeedStep();
     }
 
     public int getWidth() {

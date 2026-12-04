@@ -45,7 +45,7 @@ class GameTest {
     }
 
     @Test
-    void constructor_withNullDifficulty_throwsException() {
+    void constructor_withNullLevel_throwsException() {
         assertThrows(NullPointerException.class,
                 () -> new Game(GRID_W, GRID_H, true, null));
     }
@@ -88,7 +88,7 @@ class GameTest {
     }
 
     @Test
-    void gameWon_triggersWhenScoreReachesMaxScore() {
+    void gameWon_triggersWhenCoinsReachTheGoal() {
         int goal = Difficulty.NORMAL.getCoinsToWin();
         AtomicBoolean wonFlag = new AtomicBoolean(false);
         game.addObserver(new GameObserver() {
@@ -250,12 +250,12 @@ class GameTest {
     }
 
     @Test
-    void getSpeed_isCappedAtMaxSpeed() {
+    void getSpeed_onExtreme_stopsGrowingWhenTheGoalIsReached() {
         Game extreme = new Game(20, 20, true, Difficulty.EXTREME);
 
-        for (int i = 0; i < 400; i++) extreme.incCoinsEaten();
+        for (int i = 0; i < 400; i++) extreme.incCoinsEaten();      // far more than the goal
 
-        assertEquals(22.0, extreme.getSpeed(), 0.0001);
+        assertEquals(22.0, extreme.getSpeed(), 0.0001);             // 16 + 8 speed-ups * 0.75
     }
 
     @Test
