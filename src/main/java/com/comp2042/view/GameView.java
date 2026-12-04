@@ -213,8 +213,13 @@ public class GameView implements GameObserver {
         }
     }
 
+
     private String coinsText(int coinsEaten) {
-        return "Coins: " + coinsEaten + "/" + game.getCoinsToWin();
+        int goal = game.getCoinsToWin();
+        if (goal <= 0) {
+            return "Coins: " + coinsEaten;          // no win goal in this level
+        }
+        return "Coins: " + coinsEaten + "/" + goal;
     }
 
     public VBox getStatsBox() {

@@ -43,4 +43,18 @@ class HighScoreTest {
 
         assertEquals(0, highScore.get(Difficulty.HARD));
     }
+
+    @Test
+    void customLevels_haveOneRecordForEachSetting() {
+        HighScore highScore = new HighScore();
+        CustomLevel slow = new CustomLevel(6, PoisonRule.NONE, false);
+        CustomLevel slowAgain = new CustomLevel(6, PoisonRule.NONE, false);
+        CustomLevel fast = new CustomLevel(20, PoisonRule.NONE, false);
+
+        highScore.submit(slow, 40);
+
+        assertEquals(40, highScore.get(slowAgain));
+        assertEquals(0, highScore.get(fast));
+        assertEquals(0, highScore.get(Difficulty.EASY));
+    }
 }

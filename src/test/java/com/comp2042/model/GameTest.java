@@ -267,4 +267,18 @@ class GameTest {
 
         assertEquals(Difficulty.EXTREME.getSpeed(), extreme.getSpeed(), 0.0001);
     }
+
+    @Test
+    void customLevel_hasNoWinAndUsesChosenSettings() {
+        Game custom = new Game(GRID_W, GRID_H, true, new CustomLevel(12, PoisonRule.ALWAYS, true));
+
+        for (int i = 0; i < 1000; i++) {
+            custom.incCoinsEaten();
+        }
+
+        assertFalse(custom.gameWon());
+        assertEquals(12.0, custom.getSpeed(), 0.0001);
+        assertEquals(PoisonRule.ALWAYS, custom.getPoisonRule());
+        assertEquals(ObstacleRule.MEMORY, custom.getObstacleRule());
+    }
 }

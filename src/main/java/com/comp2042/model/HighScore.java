@@ -1,15 +1,15 @@
 package com.comp2042.model;
 
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
 
 /** Remembers the best score of each level. It lives only as long as the program runs. */
 public class HighScore {
-    private final Map<Difficulty, Integer> best = new EnumMap<>(Difficulty.class);
+    private final Map<String, Integer> best = new HashMap<>();
 
     /** @return the best score of this level, or 0 if nobody played it yet */
-    public int get(Difficulty difficulty) {
-        Integer value = best.get(difficulty);
+    public int get(LevelSettings level) {
+        Integer value = best.get(level.getName());
         if (value == null) {
             return 0;
         }
@@ -21,9 +21,9 @@ public class HighScore {
      *
      * @return true if it is a new record
      */
-    public boolean submit(Difficulty difficulty, int score) {
-        if (score > get(difficulty)) {
-            best.put(difficulty, score);
+    public boolean submit(LevelSettings level, int score) {
+        if (score > get(level)) {
+            best.put(level.getName(), score);
             return true;
         }
         return false;

@@ -1,7 +1,7 @@
 package com.comp2042.model;
 
 /** The levels of the game. Each level has its own speed, border, goal and rules. */
-public enum Difficulty {
+public enum Difficulty implements LevelSettings {
     EASY(7.0, true, 0.0, 15, PoisonRule.NONE, ObstacleRule.NONE),
     NORMAL(8.5, false, 0.0, 25, PoisonRule.WITH_OBSTACLES, ObstacleRule.NONE),   // "Medium" in the menu
     HARD(13.0, false, 0.0, 35, PoisonRule.ALWAYS, ObstacleRule.NONE),
@@ -46,5 +46,9 @@ public enum Difficulty {
 
     public ObstacleRule getObstacleRule() {
         return obstacleRule;
+    }
+
+    public String getName() {
+        return name();
     }
 }
