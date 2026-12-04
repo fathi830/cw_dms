@@ -13,6 +13,7 @@ import com.comp2042.model.Snake;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
@@ -119,6 +120,8 @@ public class MainMenuController {
         viewManager.initGameStage();
 
         Stage gameStage = viewManager.getGameStage();
+        gameStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
+        gameStage.setFullScreenExitHint("Press - to leave fullscreen");
         launchSnake(gameStage, difficulty);
         gameStage.setScene(gameScene);
         viewManager.getPrimaryStage().close();

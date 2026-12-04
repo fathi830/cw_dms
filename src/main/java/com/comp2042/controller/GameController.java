@@ -236,8 +236,12 @@ public class GameController implements SpeedControl, PauseActions {
     public void onQuitToMenu() {
         animation.stop();
         countdownTimer.stop();
+
+        Stage gameStage = viewManager.getGameStage();
+        gameStage.setFullScreen(false);                        // leave fullscreen first
+        viewManager.getPrimaryStage().setFullScreen(false);    // the menu must never be fullscreen
         viewManager.getPrimaryStage().show();
-        viewManager.getGameStage().close();
+        gameStage.close();
     }
 
     @Override
