@@ -16,5 +16,5 @@ public class SilverCoin extends Coin {
     public void applyEffect(Game game, Snake snake, Obstacle obstacle, SpeedControl speedControl) {
         Random rnd = new Random();
         obstacle.newObstacles(snake, this, rnd.nextInt(game.getWidth() * game.getHeight()/ 20) +3);
-        game.decMaxScore(obstacle.getObstacles().size());    }
+    }
 }

@@ -29,4 +29,11 @@ class DifficultyTest {
         assertEquals(PoisonRule.WITH_OBSTACLES, Difficulty.NORMAL.getPoisonRule());
         assertEquals(PoisonRule.ALWAYS, Difficulty.HARD.getPoisonRule());
     }
+
+    @Test
+    void eachLevel_hasGrowingCoinGoal() {
+        assertEquals(15, Difficulty.EASY.getCoinsToWin());
+        assertEquals(25, Difficulty.NORMAL.getCoinsToWin());
+        assertEquals(35, Difficulty.HARD.getCoinsToWin());
+    }
 }

@@ -6,11 +6,9 @@ import java.util.Objects;
 
 public class Game {
 
-    private final int startMaxScore;
     private int width;
     private int height;
-    private int score;
-    private int maxScore;
+    private int coinsEaten;
     private int scorePoints;
     private double speed;
     private boolean powerUp;
@@ -26,16 +24,6 @@ public class Game {
         this.difficulty = difficulty;
         width = x;
         height = y;
-        maxScore = x * y - 2;
-        startMaxScore = maxScore;
-    }
-
-    public boolean gameWon() {
-        return score == maxScore;
-    }
-
-    public void decMaxScore(int num) {
-        this.maxScore -= (num - 1);
     }
 
     public int getWidth() {
@@ -66,17 +54,28 @@ public class Game {
         observers.add(observer);
     }
 
+    public boolean gameWon() {
+        return coinsEaten >= difficulty.getCoinsToWin();
+    }
+
+    public int getCoinsEaten() {
+        return coinsEaten;
+    }
+
+    public int getCoinsToWin() {
+        return difficulty.getCoinsToWin();
+    }
+
     public void resetScore() {
-        score = 0;
+        coinsEaten = 0;
         scorePoints = 0;
-        maxScore = startMaxScore;
         notifyScoreChanged();
         notifyGameWon();
         notifyGameOver(false);
     }
 
-    public void incScore() {
-        score++;
+    public void incCoinsEaten() {
+        coinsEaten++;
         notifyGameWon();
     }
 
