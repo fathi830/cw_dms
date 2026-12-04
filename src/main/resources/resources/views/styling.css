@@ -47,6 +47,11 @@
     -fx-font-size: 35;
 }
 
+.choice-box .label,
+.menu-item .label {
+    -fx-font-size: 12px;
+}
+
 #title {
     -fx-font-family: "SF Pixelate Shaded", bold;
     -fx-font-size: 40;

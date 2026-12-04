@@ -22,7 +22,7 @@ public class MainMenuController implements CustomLevelActions {
     private static final int Y_VALUE = 20;
     private static final double MENU_SNAKE_X = 470.0;
     private static final double CUSTOM_MENU_X = 200.0;
-    private static final double CUSTOM_MENU_Y = 70.0;
+    private static final double CUSTOM_MENU_Y = 120.0;
     private static final boolean POWER_UP = true;
 
     private CustomLevelMenu customMenu;
@@ -31,25 +31,22 @@ public class MainMenuController implements CustomLevelActions {
     private final HighScore highScore = new HighScore();
 
     @FXML
+    private Label easyDescLabel;
+
+    @FXML
+    private Label mediumDescLabel;
+
+    @FXML
+    private Label hardDescLabel;
+
+    @FXML
     private Label extremeDescLabel;
+
     @FXML
     private Label customDescLabel;
 
     @FXML
-    private void showExtremeDesc() {
-        extremeDescLabel.setVisible(true);
-        menuSnake.pause();
-    }
-
-    @FXML
-    private void hideExtremeDesc() {
-        extremeDescLabel.setVisible(false);
-        menuSnake.resume();
-    }
-
-    public void handleStartExtreme() {
-        startGame(Difficulty.EXTREME);
-    }
+    private Label exitDescLabel;
 
     @FXML
     private AnchorPane rootPane;
@@ -65,15 +62,6 @@ public class MainMenuController implements CustomLevelActions {
         customMenu.setLayoutY(CUSTOM_MENU_Y);
         rootPane.getChildren().add(customMenu);
     }
-
-    @FXML
-    private Label easyDescLabel;
-
-    @FXML
-    private Label mediumDescLabel;
-
-    @FXML
-    private Label hardDescLabel;
 
     // Hover events for Easy
     @FXML
@@ -114,6 +102,20 @@ public class MainMenuController implements CustomLevelActions {
         menuSnake.resume();
     }
 
+    // Hover events for Extreme
+    @FXML
+    private void showExtremeDesc() {
+        extremeDescLabel.setVisible(true);
+        menuSnake.pause();
+    }
+
+    @FXML
+    private void hideExtremeDesc() {
+        extremeDescLabel.setVisible(false);
+        menuSnake.resume();
+    }
+
+    // Hover events for Custom
     @FXML
     private void showCustomDesc() {
         customDescLabel.setVisible(true);
@@ -126,34 +128,16 @@ public class MainMenuController implements CustomLevelActions {
         menuSnake.resume();
     }
 
-    public void handleStartCustom() {
-        customMenu.setVisible(true);
-    }
-
-    @Override
-    public void onStartCustom(CustomLevel level) {
-        customMenu.setVisible(false);
-        startGame(level);
-    }
-
-    @Override
-    public void onBack() {
-        customMenu.setVisible(false);
-    }
-
-    // Exit button event
+    // Hover events for Exit
     @FXML
-    private void handleExit() {
-        Platform.exit();
-    }
-
-    @FXML
-    private void pauseMenuSnake() {
+    private void showExitDesc() {
+        exitDescLabel.setVisible(true);
         menuSnake.pause();
     }
 
     @FXML
-    private void resumeMenuSnake() {
+    private void hideExitDesc() {
+        exitDescLabel.setVisible(false);
         menuSnake.resume();
     }
 
@@ -167,6 +151,42 @@ public class MainMenuController implements CustomLevelActions {
 
     public void handleStartHard() {
         startGame(Difficulty.HARD);
+    }
+
+    public void handleStartExtreme() {
+        startGame(Difficulty.EXTREME);
+    }
+
+    public void handleStartCustom() {
+        customMenu.setVisible(true);
+    }
+
+    @FXML
+    private void handleExit() {
+        Platform.exit();
+    }
+
+    // Handle button in custom menu
+    @Override
+    public void onStartCustom(CustomLevel level) {
+        customMenu.setVisible(false);
+        startGame(level);
+    }
+
+    @Override
+    public void onBack() {
+        customMenu.setVisible(false);
+    }
+
+    // Handle snake movement
+    @FXML
+    private void pauseMenuSnake() {
+        menuSnake.pause();
+    }
+
+    @FXML
+    private void resumeMenuSnake() {
+        menuSnake.resume();
     }
 
     private void startGame(LevelSettings level) {
