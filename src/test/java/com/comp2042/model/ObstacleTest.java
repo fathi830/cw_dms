@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 import java.awt.Point;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,12 +18,19 @@ class ObstacleTest {
     private Obstacle obstacle;
     private Snake snake;
     private Coin coin;
+    private Obstacle memory;
+    private Snake memorySnake;
+    private Coin memoryCoin;
 
     @BeforeEach
     void setUp() {
         obstacle = new Obstacle(GRID_W, GRID_H);
         snake = new Snake(GRID_W, GRID_H, false, obstacle);
         coin = new Coin(GRID_W, GRID_H, snake, obstacle);
+
+        memory = new Obstacle(GRID_W, GRID_H, ObstacleRule.MEMORY);
+        memorySnake = new Snake(GRID_W, GRID_H, false, memory);
+        memoryCoin = new Coin(GRID_W, GRID_H, memorySnake, memory);
     }
 
     @Test
@@ -122,5 +130,80 @@ class ObstacleTest {
 
         assertFalse(obstacle.isEmpty());
         assertTrue(obstacle.contains(new Point(3, 3)));
+    }
+
+    @Test
+    void placeStartObstacles_withMemoryRule_placesTheStartAmountAwayFromHead() {
+        memory.placeStartObstacles(memorySnake, memoryCoin);
+
+        assertEquals(ObstacleRule.MEMORY.getStartAmount(), memory.getCount());
+        Point head = memorySnake.getHead();
+        for (Point p : memory.getObstacles()) {
+            int distance = Math.abs(p.x - head.x) + Math.abs(p.y - head.y);
+            assertTrue(distance >= Obstacle.SAFE_DISTANCE_FROM_HEAD);
+            assertNotEquals(memoryCoin.getPos(), p);
+            assertFalse(memorySnake.getBody().contains(p));
+        }
+    }
+
+    @Test
+    void placeStartObstacles_withNoneRule_placesNothing() {
+        obstacle.placeStartObstacles(snake, coin);     // uses the NONE rule
+
+        assertTrue(obstacle.isEmpty());
+    }
+
+    @Test
+    void tick_hidesObstaclesAfterVisibleTime_butTheyStillBlock() {
+        memory.placeStartObstacles(memorySnake, memoryCoin);
+        Point first = memory.getObstacles().get(0);
+        assertTrue(memory.isVisible());
+
+        for (int i = 0; i < ObstacleRule.MEMORY.getVisibleTicks(); i++) {
+            memory.tick(memorySnake, memoryCoin);
+        }
+
+        assertFalse(memory.isVisible());
+        assertTrue(memory.contains(first));            // hidden, but still there
+
+        for (int i = 0; i < ObstacleRule.MEMORY.getHiddenTicks(); i++) {
+            memory.tick(memorySnake, memoryCoin);
+        }
+        assertTrue(memory.isVisible());                // the pattern starts again
+    }
+
+    @Test
+    void tick_afterMoveInterval_movesObstaclesAndKeepsTheCount() {
+        memory.placeStartObstacles(memorySnake, memoryCoin);
+        List<Point> before = memory.getObstacles();
+
+        for (int i = 0; i < ObstacleRule.MEMORY.getMoveEveryTicks(); i++) {
+            memory.tick(memorySnake, memoryCoin);
+        }
+
+        assertEquals(before.size(), memory.getCount());
+        assertNotEquals(before, memory.getObstacles());
+        assertTrue(memory.isVisible());                // the new places are shown at once
+    }
+
+    @Test
+    void reveal_showsHiddenObstaclesUntilReset() {
+        memory.placeStartObstacles(memorySnake, memoryCoin);
+        for (int i = 0; i < ObstacleRule.MEMORY.getVisibleTicks(); i++) {
+            memory.tick(memorySnake, memoryCoin);
+        }
+        assertFalse(memory.isVisible());
+
+        memory.reveal();
+        assertTrue(memory.isVisible());
+
+        memory.reset();
+        assertTrue(memory.isEmpty());
+        assertTrue(memory.isVisible());                // a new game starts with the visible part
+    }
+
+    @Test
+    void constructor_withNullRule_throwsException() {
+        assertThrows(NullPointerException.class, () -> new Obstacle(GRID_W, GRID_H, null));
     }
 }
