@@ -37,6 +37,7 @@ public class GameController implements SpeedControl, PauseActions {
     private final Countdown countdown = new Countdown(COUNTDOWN_SECONDS);
     private final Timeline countdownTimer;
     private boolean paused = false;
+    private boolean gameOver = false;
 
     public GameController(Snake snake, Coin coin, Game game, GameView gameView,
                           Obstacle obstacle, PoisonField poisonField, Stage stage, ViewManager viewManager) {
@@ -68,7 +69,10 @@ public class GameController implements SpeedControl, PauseActions {
 
         snake.move(inputHandler.getDirection());
 
-        if (!snake.isDead()) {
+        if (snake.isDead()) {
+            soundManager.play(GameSound.GAME_OVER);
+            obstacle.reveal();                      // show what killed the snake
+        } else {
             if (snake.isOnCoin(coin)) {
                 handleCoinEaten();
                 if (game.gameWon()) {
@@ -90,19 +94,11 @@ public class GameController implements SpeedControl, PauseActions {
             }
             poisonField.tick();
             obstacle.tick(snake, coin);
-        } else {
-            soundManager.play(GameSound.GAME_OVER);
-            obstacle.reveal();                                // show what killed the snake
-            gameView.drawGrid(coin, snake, obstacle);
         }
 
         inputHandler.unlockInput();
-
-        if (!snake.isDead() || snake.hitSelf()) {
-            gameView.drawGrid(coin, snake, obstacle);
-        }
-
-        game.notifyGameOver(snake.isDead());
+        gameView.drawGrid(coin, snake, obstacle);
+        game.setGameOver(snake.isDead());
     }
 
     private void handleCoinEaten() {

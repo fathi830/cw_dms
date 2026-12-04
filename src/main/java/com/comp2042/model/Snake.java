@@ -56,6 +56,7 @@ public class Snake {
 
     private void crash(Point previous) {
         head.setLocation(previous);   // go back to the old cell
+        body.remove(body.size() - 1);               // the snake did not move, so remove the piece that move() added
         dead = true;
     }
 
