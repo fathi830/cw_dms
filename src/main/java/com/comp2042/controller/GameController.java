@@ -172,14 +172,10 @@ public class GameController implements SpeedControl, PauseActions {
         soundManager.toggleMute();
     }
 
-    /** Plays the start sound. It is called once, when the game window opens. */
-    public void playStartSound() {
-        soundManager.play(GameSound.GAME_START);
-    }
-
     /** Called when the game window opens: plays the start sound and starts the countdown. */
     public void beginGame() {
         soundManager.play(GameSound.GAME_START);
+        gameView.drawGrid(coin, snake, obstacle);
         beginCountdown();
     }
 
