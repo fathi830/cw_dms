@@ -96,7 +96,24 @@ public class Game {
     }
 
     public void incCoinsEaten() {
-        coinsEaten++;
+        addCoinsEaten(1);
+    }
+
+    /**
+     * Adds eaten coins. In a level with a goal, the number never goes above the goal.
+     *
+     * @param amount how many coins to add (not negative)
+     * @throws IllegalArgumentException if the amount is negative
+     */
+    public void addCoinsEaten(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("amount cannot be negative");
+        }
+        coinsEaten += amount;
+        int goal = level.getCoinsToWin();
+        if (goal > 0 && coinsEaten > goal) {
+            coinsEaten = goal;          // so the screen never shows 26/25
+        }
         notifyCoinsEatenChanged();
         notifyGameWon();
     }

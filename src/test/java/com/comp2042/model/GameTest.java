@@ -255,7 +255,7 @@ class GameTest {
 
         for (int i = 0; i < 400; i++) extreme.incCoinsEaten();
 
-        assertEquals(25.0, extreme.getSpeed(), 0.0001);
+        assertEquals(22.0, extreme.getSpeed(), 0.0001);
     }
 
     @Test
@@ -280,5 +280,39 @@ class GameTest {
         assertEquals(12.0, custom.getSpeed(), 0.0001);
         assertEquals(PoisonRule.ALWAYS, custom.getPoisonRule());
         assertEquals(ObstacleRule.MEMORY, custom.getObstacleRule());
+    }
+
+    @Test
+    void addCoinsEaten_addsTheAmount() {
+        game.addCoinsEaten(2);
+
+        assertEquals(2, game.getCoinsEaten());
+    }
+
+    @Test
+    void addCoinsEaten_neverGoesAboveTheGoalAndWinsOnTheGoal() {
+        int goal = game.getCoinsToWin();
+        game.addCoinsEaten(goal - 1);
+        assertFalse(game.gameWon());
+
+        game.addCoinsEaten(2);                  // like a bonus coin when only one coin is missing
+
+        assertEquals(goal, game.getCoinsEaten());
+        assertTrue(game.gameWon());
+    }
+
+    @Test
+    void addCoinsEaten_onLevelWithoutGoal_hasNoLimit() {
+        Game custom = new Game(GRID_W, GRID_H, true, new CustomLevel(10, PoisonRule.NONE, false));
+
+        custom.addCoinsEaten(1000);
+
+        assertEquals(1000, custom.getCoinsEaten());
+        assertFalse(custom.gameWon());
+    }
+
+    @Test
+    void addCoinsEaten_withNegativeAmount_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> game.addCoinsEaten(-1));
     }
 }

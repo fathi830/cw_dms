@@ -52,4 +52,9 @@ public class PoisonCoin extends Coin {
     public boolean isHarmful() {
         return true;
     }
+
+    @Override
+    public int getCoinCount() {
+        return 0;
+    }
 }

@@ -143,12 +143,32 @@ class CoinTest {
     }
 
     @Test
-    void bonusCoin_hasHighPointsAndBonusImage() {
+    void bonusCoin_countsAsTwoCoinsAndHasBonusImage() {
         BonusCoin bonus = new BonusCoin(GRID_W, GRID_H, snake, obstacle);
 
-        assertEquals(25, bonus.getPoints());
+        assertEquals(2, bonus.getCoinCount());
+        assertEquals(5, bonus.getPoints());
         assertEquals("resources/views/res/bonuscoin.png", bonus.getImagePath());
         assertFalse(bonus.isExpired());
+    }
+
+    @Test
+    void poisonCoin_countsAsZeroCoinsAndHasPoisonImage() {
+        PoisonCoin poison = new PoisonCoin(GRID_W, GRID_H, snake, obstacle);
+
+        assertEquals(0, poison.getCoinCount());
+        assertEquals(0, poison.getPoints());
+        assertEquals("resources/views/res/poisoncoin.png", poison.getImagePath());
+        assertFalse(poison.isExpired());
+    }
+
+    @Test
+    void otherCoins_countAsOneCoin() {
+        assertEquals(1, new Coin(GRID_W, GRID_H, snake, obstacle).getCoinCount());
+        assertEquals(1, new GoldCoin(GRID_W, GRID_H, snake, obstacle).getCoinCount());
+        assertEquals(1, new BlueCoin(GRID_W, GRID_H, snake, obstacle).getCoinCount());
+        assertEquals(1, new RainbowCoin(GRID_W, GRID_H, snake, obstacle).getCoinCount());
+        assertEquals(1, new SilverCoin(GRID_W, GRID_H, snake, obstacle).getCoinCount());
     }
 
     @Test
