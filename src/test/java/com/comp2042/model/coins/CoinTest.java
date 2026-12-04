@@ -237,4 +237,16 @@ class CoinTest {
             assertTrue(coin.isVisible());
         }
     }
+
+    @Test
+    void onlyPoisonCoin_isHarmful() {
+        assertTrue(new PoisonCoin(GRID_W, GRID_H, snake, obstacle).isHarmful());
+
+        assertFalse(new Coin(GRID_W, GRID_H, snake, obstacle).isHarmful());
+        assertFalse(new GoldCoin(GRID_W, GRID_H, snake, obstacle).isHarmful());
+        assertFalse(new BlueCoin(GRID_W, GRID_H, snake, obstacle).isHarmful());
+        assertFalse(new RainbowCoin(GRID_W, GRID_H, snake, obstacle).isHarmful());
+        assertFalse(new SilverCoin(GRID_W, GRID_H, snake, obstacle).isHarmful());
+        assertFalse(new BonusCoin(GRID_W, GRID_H, snake, obstacle).isHarmful());
+    }
 }

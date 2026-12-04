@@ -8,6 +8,7 @@ import com.comp2042.model.coins.Coin;
 import com.comp2042.model.coins.CoinFactory;
 import com.comp2042.model.coins.PoisonCoin;
 import com.comp2042.model.coins.PoisonField;
+import com.comp2042.util.GameSound;
 import com.comp2042.util.SoundManager;
 import com.comp2042.view.GameView;
 import com.comp2042.view.ViewManager;
@@ -63,6 +64,7 @@ public class GameController implements SpeedControl {
             if (snake.isOnCoin(coin)) {
                 handleCoinEaten();
                 if (game.gameWon()) {
+                    soundManager.play(GameSound.GAME_WON);
                     gameView.drawGrid(coin, snake, obstacle);
                     return;
                 }
@@ -72,12 +74,15 @@ public class GameController implements SpeedControl {
                 PoisonCoin poison = poisonField.take(snake.getHead());
                 if (poison != null) {
                     poison.applyEffect(game, snake, obstacle, this);
+                    soundManager.play(GameSound.POISON_EATEN);
                 } else {
                     snake.removeTail();
                     ageCoin();
                 }
             }
             poisonField.tick();
+        } else {
+            soundManager.play(GameSound.GAME_OVER);
         }
 
         inputHandler.unlockInput();
@@ -90,7 +95,11 @@ public class GameController implements SpeedControl {
     }
 
     private void handleCoinEaten() {
-        soundManager.playCoinEatenSound();
+        if (coin.isHarmful()) {
+            soundManager.play(GameSound.POISON_EATEN);
+        } else {
+            soundManager.play(GameSound.COIN_EATEN);
+        }
         powerCoin();
         game.incScore();
     }
@@ -122,10 +131,6 @@ public class GameController implements SpeedControl {
         coin = CoinFactory.createCoin(game, snake, obstacle);
     }
 
-    public void startGame() {
-        animation.play();
-    }
-
     public void pauseGame() {
         animation.stop();
     }
@@ -155,5 +160,18 @@ public class GameController implements SpeedControl {
     @Override
     public void setGameSpeed(double speed) {
         animation.setRate(speed);
+    }
+
+    public void startGame() {
+        animation.play();
+    }
+
+    public void toggleMute() {
+        soundManager.toggleMute();
+    }
+
+    /** Plays the start sound. It is called once, when the game window opens. */
+    public void playStartSound() {
+        soundManager.play(GameSound.GAME_START);
     }
 }
