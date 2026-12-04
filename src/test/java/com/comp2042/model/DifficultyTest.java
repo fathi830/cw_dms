@@ -36,4 +36,22 @@ class DifficultyTest {
         assertEquals(25, Difficulty.NORMAL.getCoinsToWin());
         assertEquals(35, Difficulty.HARD.getCoinsToWin());
     }
+
+    @Test
+    void extreme_isFasterThanHardAndSpeedsUp() {
+        assertTrue(Difficulty.EXTREME.getSpeed() > Difficulty.HARD.getSpeed());
+        assertTrue(Difficulty.EXTREME.getSpeedStep() > 0);
+        assertEquals(0.0, Difficulty.EASY.getSpeedStep());
+        assertEquals(0.0, Difficulty.NORMAL.getSpeedStep());
+        assertEquals(0.0, Difficulty.HARD.getSpeedStep());
+        assertEquals(40, Difficulty.EXTREME.getCoinsToWin());
+    }
+
+    @Test
+    void onlyExtreme_hasObstaclesFromTheStart() {
+        assertEquals(ObstacleRule.MEMORY, Difficulty.EXTREME.getObstacleRule());
+        assertEquals(ObstacleRule.NONE, Difficulty.EASY.getObstacleRule());
+        assertEquals(ObstacleRule.NONE, Difficulty.NORMAL.getObstacleRule());
+        assertEquals(ObstacleRule.NONE, Difficulty.HARD.getObstacleRule());
+    }
 }

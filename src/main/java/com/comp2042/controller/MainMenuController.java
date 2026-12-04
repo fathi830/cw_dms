@@ -30,6 +30,25 @@ public class MainMenuController {
     private final HighScore highScore = new HighScore();
 
     @FXML
+    private Label extremeDescLabel;
+
+    @FXML
+    private void showExtremeDesc() {
+        extremeDescLabel.setVisible(true);
+        menuSnake.pause();
+    }
+
+    @FXML
+    private void hideExtremeDesc() {
+        extremeDescLabel.setVisible(false);
+        menuSnake.resume();
+    }
+
+    public void handleStartExtreme() {
+        startGame(Difficulty.EXTREME);
+    }
+
+    @FXML
     private AnchorPane rootPane;
     private MenuSnakeAnimation menuSnake;
 
@@ -130,9 +149,10 @@ public class MainMenuController {
 
     private void launchSnake(Stage gameStage, Difficulty difficulty) {
         Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, difficulty, highScore);
-        Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
+        Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight(), game.getObstacleRule());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
+        obstacle.placeStartObstacles(snake, coin);     // new line, after the coin exists
 
         PoisonField poisonField = new PoisonField(game.getWidth(), game.getHeight(), game.getPoisonRule());
 

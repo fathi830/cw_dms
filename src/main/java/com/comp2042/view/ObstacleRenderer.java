@@ -11,6 +11,8 @@ public class ObstacleRenderer {
     private static final Color COLOR = Color.BLACK;
 
     public void draw(GraphicsContext gc, Obstacle obstacle, double cellSize, double fullScale) {
+        if (!obstacle.isVisible()) return;
+
         double size = cellSize * fullScale;
 
         gc.setFill(COLOR);

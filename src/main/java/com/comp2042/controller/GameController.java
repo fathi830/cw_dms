@@ -89,8 +89,11 @@ public class GameController implements SpeedControl, PauseActions {
                 }
             }
             poisonField.tick();
+            obstacle.tick(snake, coin);
         } else {
             soundManager.play(GameSound.GAME_OVER);
+            obstacle.reveal();                                // show what killed the snake
+            gameView.drawGrid(coin, snake, obstacle);
         }
 
         inputHandler.unlockInput();
@@ -108,8 +111,8 @@ public class GameController implements SpeedControl, PauseActions {
         } else {
             soundManager.play(GameSound.COIN_EATEN);
         }
-        powerCoin();
         game.incCoinsEaten();
+        powerCoin();
     }
 
     public void reset() {
@@ -119,10 +122,11 @@ public class GameController implements SpeedControl, PauseActions {
         snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
 
+        game.resetScore();
         animation.setRate(game.getSpeed());
         inputHandler.resetInput();
-        game.resetScore();
         obstacle.reset();
+        obstacle.placeStartObstacles(snake, coin);
         poisonField.clear();
 
         gameView.drawGrid(coin, snake, obstacle);
