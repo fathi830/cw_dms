@@ -5,12 +5,13 @@ import java.util.List;
 import java.util.Objects;
 
 public class Game {
+    private static final int COINS_PER_SPEED_UP = 5;
+    private static final double MAX_SPEED = 25.0;
 
     private int width;
     private int height;
     private int coinsEaten;
     private int scorePoints;
-    private double speed;
     private boolean powerUp;
     private boolean noBorder;
     private Difficulty difficulty;
@@ -25,10 +26,20 @@ public class Game {
         this.difficulty = Objects.requireNonNull(difficulty, "difficulty");
         this.highScore = Objects.requireNonNull(highScore, "highScore");
         this.noBorder = difficulty.isNoBorder();
-        this.speed = difficulty.getSpeed();
         this.powerUp = powerUp;
         this.width = x;
         this.height = y;
+    }
+
+    /**
+     * Returns the current speed. In levels with a speed step it grows with the coins eaten.
+     *
+     * @return the speed, never more than MAX_SPEED
+     */
+    public double getSpeed() {
+        int speedUps = coinsEaten / COINS_PER_SPEED_UP;      // whole number: 7 / 5 = 1
+        double current = difficulty.getSpeed() + speedUps * difficulty.getSpeedStep();
+        return Math.min(current, MAX_SPEED);
     }
 
     public int getWidth() {
@@ -45,10 +56,6 @@ public class Game {
 
     public boolean isPowerUp() {
         return powerUp;
-    }
-
-    public double getSpeed() {
-        return speed;
     }
 
     public boolean isNoBorder() {
@@ -129,5 +136,9 @@ public class Game {
 
     public PoisonRule getPoisonRule() {
         return difficulty.getPoisonRule();
+    }
+
+    public ObstacleRule getObstacleRule() {
+        return difficulty.getObstacleRule();
     }
 }

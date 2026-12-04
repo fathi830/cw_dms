@@ -24,8 +24,12 @@
         <Button layoutX="56.0" layoutY="226.0" onAction="#handleStartHard" onMouseEntered="#showHardDesc" onMouseExited="#hideHardDesc" prefHeight="39.0" prefWidth="115.0" text="Hard" />
         <Label fx:id="hardDescLabel" layoutX="202.0" layoutY="215.0" prefHeight="57.0" prefWidth="205.0" style="-fx-font-size: 13px;" text="Fast.&#10;Walls.&#10;Poison at any time." visible="false" />
 
+        <!-- Extreme -->
+        <Button layoutX="56.0" layoutY="284.0" onAction="#handleStartExtreme" onMouseEntered="#showExtremeDesc" onMouseExited="#hideExtremeDesc" prefHeight="39.0" prefWidth="115.0" text="Extreme" />
+        <Label fx:id="extremeDescLabel" layoutX="202.0" layoutY="270.0" prefHeight="73.0" prefWidth="205.0" style="-fx-font-size: 13px;" text="Very fast. Speeds up.&#10;Walls. Poison any time.&#10;Hidden moving obstacles." visible="false" />
+
         <!-- Exit -->
-        <Button id="exitButton" layoutX="56.0" layoutY="295.0" onAction="#handleExit"
+        <Button id="exitButton" layoutX="56.0" layoutY="350.0" onAction="#handleExit"
                 onMouseEntered="#pauseMenuSnake" onMouseExited="#resumeMenuSnake"
                 prefHeight="39.0" prefWidth="115.0" text="Exit" />
     </children>

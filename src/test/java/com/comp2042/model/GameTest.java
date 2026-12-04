@@ -226,4 +226,45 @@ class GameTest {
 
         assertEquals(2, latestCoins.get());
     }
+
+    @Test
+    void getSpeed_onExtreme_growsAfterEveryFiveCoins() {
+        Game extreme = new Game(20, 20, true, Difficulty.EXTREME);
+        double base = Difficulty.EXTREME.getSpeed();
+        double step = Difficulty.EXTREME.getSpeedStep();
+
+        for (int i = 0; i < 4; i++) extreme.incCoinsEaten();
+        assertEquals(base, extreme.getSpeed(), 0.0001);          // 4 coins: no speed up yet
+
+        extreme.incCoinsEaten();                                  // 5th coin
+        assertEquals(base + step, extreme.getSpeed(), 0.0001);
+    }
+
+    @Test
+    void getSpeed_onHard_neverChanges() {
+        Game hard = new Game(20, 20, true, Difficulty.HARD);
+
+        for (int i = 0; i < 30; i++) hard.incCoinsEaten();
+
+        assertEquals(Difficulty.HARD.getSpeed(), hard.getSpeed(), 0.0001);
+    }
+
+    @Test
+    void getSpeed_isCappedAtMaxSpeed() {
+        Game extreme = new Game(20, 20, true, Difficulty.EXTREME);
+
+        for (int i = 0; i < 400; i++) extreme.incCoinsEaten();
+
+        assertEquals(25.0, extreme.getSpeed(), 0.0001);
+    }
+
+    @Test
+    void resetScore_putsSpeedBackToStartSpeed() {
+        Game extreme = new Game(20, 20, true, Difficulty.EXTREME);
+        for (int i = 0; i < 10; i++) extreme.incCoinsEaten();
+
+        extreme.resetScore();
+
+        assertEquals(Difficulty.EXTREME.getSpeed(), extreme.getSpeed(), 0.0001);
+    }
 }
