@@ -22,11 +22,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GameView implements GameObserver {
+    private static final double GAME_OVER_FONT_SIZE = 30;
+    private static final double GAME_WON_FONT_SIZE = 30;
+    private static final double SCORE_FONT_SIZE = 20;
+    private static final double COUNTDOWN_FONT_SIZE = 60;
+    private static final Color BACKGROUND_COLOR = Color.web("feffe4");
+
     private final CoinRenderer coinRenderer = new CoinRenderer();
     private final ObstacleRenderer obstacleRenderer = new ObstacleRenderer();
     private final Map<String, Image> coinImageCache = new HashMap<>();
-
-    private static final Color BACKGROUND_COLOR = Color.web("feffe4");
 
     private final double cellSize;
     private Canvas gridCanvas;
@@ -74,7 +78,6 @@ public class GameView implements GameObserver {
         scoreLabel = new Label("Score: " + game.getScorePoints());
         scoreLabel.setId("scoreLabel");
         scoreLabel.getStylesheets().add(css);
-        scoreLabel.setFont(new Font("Arial", 20));
         scoreLabel.setVisible(true);
 
         countdownLabel = new Label();
@@ -101,28 +104,19 @@ public class GameView implements GameObserver {
             gridCanvas.setWidth(gridCanvas.getWidth() * fullScale);
             gridCanvas.setHeight(gridCanvas.getHeight() * fullScale);
             fullsize = true;
-            gameOverLabel.setStyle("-fx-font-size: 50;");
-            gameWonLabel.setStyle("-fx-font-size: 50;");
-            scoreLabel.setStyle("-fx-font-size: 35;");
         } else if (!fullScreen) {
             fullScale = 1;
             gridCanvas.setWidth(initX);
             gridCanvas.setHeight(initY);
             fullsize = false;
-            gameOverLabel.setStyle("-fx-font-size: 15;");
-            gameWonLabel.setStyle("-fx-font-size: 15;");
-            scoreLabel.setStyle("-fx-font-size: 15;");
         }
 
         gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
         gameWonLabel.setFont(new Font("Arial", 25 * fullScale));
+        scaleLabels();
         drawGrid(coin, snake, obstacle);
 
-        // in the "fullScreen && !fullsize" block:
-        countdownLabel.setStyle("-fx-font-size: 120;");
 
-        // in the "else if (!fullScreen)" block:
-        countdownLabel.setStyle("-fx-font-size: 60;");
     }
 
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
@@ -168,17 +162,28 @@ public class GameView implements GameObserver {
         return 20;
     }
 
+    public void showCountdown(int seconds) {
+        countdownLabel.setText(String.valueOf(seconds));
+        countdownLabel.setVisible(true);
+    }
+
+    private void scaleLabels() {
+        gameOverLabel.setStyle(fontSize(GAME_OVER_FONT_SIZE));
+        gameWonLabel.setStyle(fontSize(GAME_WON_FONT_SIZE));
+        scoreLabel.setStyle(fontSize(SCORE_FONT_SIZE));
+        countdownLabel.setStyle(fontSize(COUNTDOWN_FONT_SIZE));
+    }
+
+    private String fontSize(double baseSize) {
+        return "-fx-font-size: " + (baseSize * fullScale) + ";";
+    }
+
     public void showPauseMenu() {
         pauseMenu.setVisible(true);
     }
 
     public void hidePauseMenu() {
         pauseMenu.setVisible(false);
-    }
-
-    public void showCountdown(int seconds) {
-        countdownLabel.setText(String.valueOf(seconds));
-        countdownLabel.setVisible(true);
     }
 
     public void hideCountdown() {
