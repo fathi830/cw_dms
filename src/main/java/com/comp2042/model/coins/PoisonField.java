@@ -37,22 +37,11 @@ public class PoisonField {
      * @param random the random source (tests can use a fixed one)
      */
     public void maybeSpawn(Snake snake, Coin currentCoin, Obstacle obstacle, Random random) {
-        if (!isAllowed(obstacle) || !poisonCoins.isEmpty() || random.nextInt(SPAWN_CHANCE) != 0) {
+        if (!rule.allows(!obstacle.isEmpty()) || !poisonCoins.isEmpty() || random.nextInt(SPAWN_CHANCE) != 0) {
             return;
         }
         int amount = MIN_AMOUNT + random.nextInt(MAX_AMOUNT - MIN_AMOUNT + 1);
         spawn(snake, currentCoin, obstacle, amount);
-    }
-
-    /** Checks the rule of the level. */
-    private boolean isAllowed(Obstacle obstacle) {
-        if (rule == PoisonRule.NONE) {
-            return false;
-        }
-        if (rule == PoisonRule.WITH_OBSTACLES) {
-            return !obstacle.isEmpty();
-        }
-        return true;   // ALWAYS
     }
 
     /** Puts the given number of poison coins on free cells and restarts the timer. */
