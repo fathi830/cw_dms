@@ -31,8 +31,8 @@ public class MainMenuController implements CustomLevelActions {
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
     private static final double MENU_SNAKE_X = 470.0;
-    private static final double CUSTOM_MENU_X = 240.0;
-    private static final double CUSTOM_MENU_Y = 40.0;
+    private static final double CUSTOM_MENU_X = 185.0;
+    private static final double CUSTOM_MENU_Y = 110.0;
     private static final boolean POWER_UP = true;
 
     private CustomLevelMenu customMenu;
