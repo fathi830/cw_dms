@@ -5,7 +5,7 @@ import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
 import com.comp2042.model.SpeedControl;
 
-import java.awt.Point;
+import java.awt.*;
 import java.util.Random;
 
 /** A coin on the board. The base coin gives points. Other coins change this with their own rules. */

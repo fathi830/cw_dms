@@ -8,7 +8,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 
-import java.awt.Point;
+import java.awt.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

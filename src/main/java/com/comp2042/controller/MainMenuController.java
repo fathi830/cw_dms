@@ -1,20 +1,30 @@
 package com.comp2042.controller;
 
-import com.comp2042.model.*;
-import com.comp2042.model.coins.PoisonField;
-import com.comp2042.view.*;
 import com.comp2042.Main;
+import com.comp2042.model.CustomLevel;
+import com.comp2042.model.Difficulty;
+import com.comp2042.model.Game;
+import com.comp2042.model.HighScore;
+import com.comp2042.model.LevelSettings;
+import com.comp2042.model.Obstacle;
+import com.comp2042.model.Snake;
 import com.comp2042.model.coins.Coin;
+import com.comp2042.model.coins.PoisonField;
+import com.comp2042.view.CustomLevelActions;
+import com.comp2042.view.CustomLevelMenu;
+import com.comp2042.view.GameView;
+import com.comp2042.view.MenuSnakeAnimation;
+import com.comp2042.view.ViewManager;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import javafx.application.Platform;
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 
 public class MainMenuController implements CustomLevelActions {
 
@@ -26,7 +36,7 @@ public class MainMenuController implements CustomLevelActions {
     private static final boolean POWER_UP = true;
 
     private CustomLevelMenu customMenu;
-    private ViewManager viewManager = Main.getViewManager();
+    private final ViewManager viewManager = Main.getViewManager();
     private final HighScore highScore = new HighScore();
 
     @FXML

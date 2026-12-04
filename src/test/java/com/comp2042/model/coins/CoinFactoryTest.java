@@ -43,7 +43,7 @@ class CoinFactoryTest {
         assertInstanceOf(RainbowCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(2)));
         assertInstanceOf(BlueCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(3)));
         assertInstanceOf(SilverCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(4)));
-        assertInstanceOf(PoisonCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(5)));
+        assertInstanceOf(PoisonCoin.class, CoinFactory.createCoin(new Game(GRID_W, GRID_H, true, Difficulty.HARD), snake, obstacle, fixedRoll(5)));
         assertInstanceOf(BonusCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(6)));
     }
 

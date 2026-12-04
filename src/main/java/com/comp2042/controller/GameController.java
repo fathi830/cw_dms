@@ -1,6 +1,10 @@
 package com.comp2042.controller;
 
-import com.comp2042.model.*;
+import com.comp2042.model.Countdown;
+import com.comp2042.model.Game;
+import com.comp2042.model.Obstacle;
+import com.comp2042.model.Snake;
+import com.comp2042.model.SpeedControl;
 import com.comp2042.model.coins.Coin;
 import com.comp2042.model.coins.CoinFactory;
 import com.comp2042.model.coins.PoisonCoin;
@@ -13,9 +17,9 @@ import com.comp2042.view.ViewManager;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.application.Platform;
 
 import java.util.Random;
 
