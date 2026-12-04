@@ -14,18 +14,18 @@ public class Game {
     private int scorePoints;
     private boolean powerUp;
     private boolean noBorder;
-    private Difficulty difficulty;
+    private final LevelSettings level;
     private final HighScore highScore;
     private final List<GameObserver> observers = new ArrayList<>();
 
-    public Game(int x, int y, boolean powerUp, Difficulty difficulty) {
-        this(x, y, powerUp, difficulty, new HighScore());
+    public Game(int x, int y, boolean powerUp, LevelSettings level) {
+        this(x, y, powerUp, level, new HighScore());
     }
 
-    public Game(int x, int y, boolean powerUp, Difficulty difficulty, HighScore highScore) {
-        this.difficulty = Objects.requireNonNull(difficulty, "difficulty");
+    public Game(int x, int y, boolean powerUp, LevelSettings level, HighScore highScore) {
+        this.level = Objects.requireNonNull(level, "level");
         this.highScore = Objects.requireNonNull(highScore, "highScore");
-        this.noBorder = difficulty.isNoBorder();
+        this.noBorder = level.isNoBorder();
         this.powerUp = powerUp;
         this.width = x;
         this.height = y;
@@ -38,7 +38,7 @@ public class Game {
      */
     public double getSpeed() {
         int speedUps = coinsEaten / COINS_PER_SPEED_UP;      // whole number: 7 / 5 = 1
-        double current = difficulty.getSpeed() + speedUps * difficulty.getSpeedStep();
+        double current = level.getSpeed() + speedUps * level.getSpeedStep();
         return Math.min(current, MAX_SPEED);
     }
 
@@ -67,7 +67,8 @@ public class Game {
     }
 
     public boolean gameWon() {
-        return coinsEaten >= difficulty.getCoinsToWin();
+        int goal = level.getCoinsToWin();
+        return goal > 0 && coinsEaten >= goal;     // goal 0 means: this level can never be won
     }
 
     public int getCoinsEaten() {
@@ -75,7 +76,7 @@ public class Game {
     }
 
     public int getCoinsToWin() {
-        return difficulty.getCoinsToWin();
+        return level.getCoinsToWin();
     }
 
     public void resetScore() {
@@ -89,7 +90,7 @@ public class Game {
     public void addPoints(int n) {
         scorePoints = Math.max(0, scorePoints + n);
         notifyScoreChanged();
-        if (highScore.submit(difficulty, scorePoints)) {
+        if (highScore.submit(level, scorePoints)) {
             notifyHighScoreChanged();
         }
     }
@@ -119,7 +120,7 @@ public class Game {
     }
 
     public int getHighScore() {
-        return highScore.get(difficulty);
+        return highScore.get(level);
     }
 
     private void notifyCoinsEatenChanged() {
@@ -135,10 +136,10 @@ public class Game {
     }
 
     public PoisonRule getPoisonRule() {
-        return difficulty.getPoisonRule();
+        return level.getPoisonRule();
     }
 
     public ObstacleRule getObstacleRule() {
-        return difficulty.getObstacleRule();
+        return level.getObstacleRule();
     }
 }

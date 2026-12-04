@@ -54,4 +54,10 @@ class DifficultyTest {
         assertEquals(ObstacleRule.NONE, Difficulty.NORMAL.getObstacleRule());
         assertEquals(ObstacleRule.NONE, Difficulty.HARD.getObstacleRule());
     }
+
+    @Test
+    void eachLevel_hasItsNameAsKey() {
+        assertEquals("EASY", Difficulty.EASY.getName());
+        assertEquals("EXTREME", Difficulty.EXTREME.getName());
+    }
 }
