@@ -24,24 +24,6 @@
     -fx-background-size: 115 40;
 }
 
-.startAndQuitBtn {
-    -fx-font-family: "SF Pixelate";
-    -fx-font-size: 18;
-    -fx-text-fill: #ffffff;
-    -fx-background-image: url("res/btn.png");
-    -fx-background-repeat: no-repeat;
-    -fx-background-size: 115 40;
-}
-
-.startAndQuitBtn:pressed {
-    -fx-font-family: "SF Pixelate";
-    -fx-font-size: 18;
-    -fx-text-fill: #000000;
-    -fx-background-image: url("res/btn_StartAndQuit_pressed.png");
-    -fx-background-repeat: no-repeat;
-    -fx-background-size: 115 40;
-}
-
 .label {
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 35;
@@ -55,15 +37,6 @@
 #title {
     -fx-font-family: "SF Pixelate Shaded", bold;
     -fx-font-size: 40;
-}
-
-#gameOverLabel {
-    -fx-font-family: "SF Pixelate";
-    -fx-font-size: 30;
-}
-#gameWonLabel {
-    -fx-font-family: "SF Pixelate";
-    -fx-font-size: 30;
 }
 
 #scoreLabel, #coinsEatenLabel, #highScoreLabel {
@@ -102,7 +75,7 @@
     -fx-font-size: 60;
 }
 
-#pauseTitle {
+#gameOverLabel, #gameWonLabel, #pauseTitle {
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 30;
 }
