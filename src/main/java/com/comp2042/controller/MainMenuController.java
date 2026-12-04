@@ -2,10 +2,8 @@ package com.comp2042.controller;
 
 import com.comp2042.model.*;
 import com.comp2042.model.coins.PoisonField;
-import com.comp2042.view.GameView;
+import com.comp2042.view.*;
 import com.comp2042.Main;
-import com.comp2042.view.MenuSnakeAnimation;
-import com.comp2042.view.ViewManager;
 import com.comp2042.model.coins.Coin;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -18,19 +16,24 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class MainMenuController {
+public class MainMenuController implements CustomLevelActions {
 
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
     private static final double MENU_SNAKE_X = 470.0;
+    private static final double CUSTOM_MENU_X = 200.0;
+    private static final double CUSTOM_MENU_Y = 70.0;
     private static final boolean POWER_UP = true;
 
+    private CustomLevelMenu customMenu;
     private Scene gameScene;
     private ViewManager viewManager = Main.getViewManager();
     private final HighScore highScore = new HighScore();
 
     @FXML
     private Label extremeDescLabel;
+    @FXML
+    private Label customDescLabel;
 
     @FXML
     private void showExtremeDesc() {
@@ -57,6 +60,10 @@ public class MainMenuController {
         menuSnake = new MenuSnakeAnimation(rootPane.getPrefHeight(), MENU_SNAKE_X);
         rootPane.getChildren().add(menuSnake.getNode());
         menuSnake.start();
+        customMenu = new CustomLevelMenu(this);
+        customMenu.setLayoutX(CUSTOM_MENU_X);
+        customMenu.setLayoutY(CUSTOM_MENU_Y);
+        rootPane.getChildren().add(customMenu);
     }
 
     @FXML
@@ -107,6 +114,33 @@ public class MainMenuController {
         menuSnake.resume();
     }
 
+    @FXML
+    private void showCustomDesc() {
+        customDescLabel.setVisible(true);
+        menuSnake.pause();
+    }
+
+    @FXML
+    private void hideCustomDesc() {
+        customDescLabel.setVisible(false);
+        menuSnake.resume();
+    }
+
+    public void handleStartCustom() {
+        customMenu.setVisible(true);
+    }
+
+    @Override
+    public void onStartCustom(CustomLevel level) {
+        customMenu.setVisible(false);
+        startGame(level);
+    }
+
+    @Override
+    public void onBack() {
+        customMenu.setVisible(false);
+    }
+
     // Exit button event
     @FXML
     private void handleExit() {
@@ -135,20 +169,20 @@ public class MainMenuController {
         startGame(Difficulty.HARD);
     }
 
-    private void startGame(Difficulty difficulty) {
+    private void startGame(LevelSettings level) {
         viewManager.initGameStage();
 
         Stage gameStage = viewManager.getGameStage();
         gameStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         gameStage.setFullScreenExitHint("Press - to leave fullscreen");
-        launchSnake(gameStage, difficulty);
+        launchSnake(gameStage, level);
         gameStage.setScene(gameScene);
         viewManager.getPrimaryStage().close();
         gameStage.show();
     }
 
-    private void launchSnake(Stage gameStage, Difficulty difficulty) {
-        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, difficulty, highScore);
+    private void launchSnake(Stage gameStage, LevelSettings level) {
+        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, level, highScore);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight(), game.getObstacleRule());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);

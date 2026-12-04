@@ -1,0 +1,84 @@
+package com.comp2042.view;
+
+import com.comp2042.model.CustomLevel;
+import com.comp2042.model.PoisonRule;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.Spinner;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+
+/** The box where the player chooses the settings of the custom level. */
+public class CustomLevelMenu extends VBox {
+    private static final int DEFAULT_SPEED = 10;
+    private static final String TEXT_STYLE = "-fx-font-size: 12px;";
+
+    // The order is the same as the texts in the choice box below
+    private static final PoisonRule[] POISON_CHOICES =
+            {PoisonRule.NONE, PoisonRule.WITH_OBSTACLES, PoisonRule.ALWAYS};
+
+    private final Spinner<Integer> speedSpinner =
+            new Spinner<>(CustomLevel.MIN_SPEED, CustomLevel.MAX_SPEED, DEFAULT_SPEED);
+    private final ChoiceBox<String> poisonChoice = new ChoiceBox<>();
+    private final CheckBox blinkingBox = new CheckBox("Blinking obstacles");
+
+    public CustomLevelMenu(CustomLevelActions actions) {
+        setAlignment(Pos.CENTER);
+        setSpacing(12);
+        setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);   // only as big as its content
+        setStyle("-fx-background-color: white; -fx-border-color: #3a3a3a;"
+                + " -fx-border-width: 3; -fx-padding: 16;");
+        setVisible(false);
+
+        Label title = new Label("CUSTOM LEVEL");
+        title.setStyle("-fx-font-size: 18px;");
+
+        speedSpinner.setEditable(false);
+        speedSpinner.setPrefWidth(90);
+
+        poisonChoice.getItems().addAll("Never", "When obstacles exist", "Always");
+        poisonChoice.getSelectionModel().select(0);
+
+        blinkingBox.setStyle(TEXT_STYLE);
+
+        Button startButton = createButton("Start");
+        startButton.setOnAction(event -> actions.onStartCustom(readChoices()));
+
+        Button backButton = createButton("Back");
+        backButton.setOnAction(event -> actions.onBack());
+
+        HBox buttons = new HBox(10, startButton, backButton);
+        buttons.setAlignment(Pos.CENTER);
+
+        getChildren().addAll(title,
+                createRow("Speed", speedSpinner),
+                createRow("Poison", poisonChoice),
+                blinkingBox,
+                buttons);
+    }
+
+    /** Makes the level from what the player chose. */
+    private CustomLevel readChoices() {
+        PoisonRule poison = POISON_CHOICES[poisonChoice.getSelectionModel().getSelectedIndex()];
+        return new CustomLevel(speedSpinner.getValue(), poison, blinkingBox.isSelected());
+    }
+
+    private HBox createRow(String text, Region control) {
+        Label label = new Label(text);
+        label.setStyle(TEXT_STYLE);
+        label.setPrefWidth(60);
+        HBox row = new HBox(10, label, control);
+        row.setAlignment(Pos.CENTER_LEFT);
+        return row;
+    }
+
+    private Button createButton(String text) {
+        Button button = new Button(text);
+        button.setPrefSize(115, 39);          // same size as the other menu buttons
+        return button;
+    }
+}
