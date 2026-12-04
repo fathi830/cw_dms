@@ -1,0 +1,68 @@
+package com.comp2042.model;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class CustomLevelTest {
+
+    @Test
+    void getters_returnWhatThePlayerChose() {
+        CustomLevel level = new CustomLevel(12, PoisonRule.ALWAYS, true);
+
+        assertEquals(12.0, level.getSpeed());
+        assertEquals(PoisonRule.ALWAYS, level.getPoisonRule());
+        assertEquals(ObstacleRule.MEMORY, level.getObstacleRule());
+    }
+
+    @Test
+    void withoutBlinkingObstacles_hasNoObstacleRule() {
+        CustomLevel level = new CustomLevel(10, PoisonRule.NONE, false);
+
+        assertEquals(ObstacleRule.NONE, level.getObstacleRule());
+    }
+
+    @Test
+    void customLevel_hasNoWinNoSpeedStepAndHasWalls() {
+        CustomLevel level = new CustomLevel(10, PoisonRule.NONE, false);
+
+        assertEquals(0, level.getCoinsToWin());
+        assertEquals(0.0, level.getSpeedStep());
+        assertFalse(level.isNoBorder());
+    }
+
+    @Test
+    void speedLimits_areAccepted() {
+        assertEquals(CustomLevel.MIN_SPEED,
+                new CustomLevel(CustomLevel.MIN_SPEED, PoisonRule.NONE, false).getSpeed());
+        assertEquals(CustomLevel.MAX_SPEED,
+                new CustomLevel(CustomLevel.MAX_SPEED, PoisonRule.NONE, false).getSpeed());
+    }
+
+    @Test
+    void speedOutsideLimits_throwsException() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new CustomLevel(CustomLevel.MIN_SPEED - 1, PoisonRule.NONE, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CustomLevel(CustomLevel.MAX_SPEED + 1, PoisonRule.NONE, false));
+    }
+
+    @Test
+    void nullPoisonRule_throwsException() {
+        assertThrows(NullPointerException.class, () -> new CustomLevel(10, null, false));
+    }
+
+    @Test
+    void name_isTheSameOnlyForTheSameSettings() {
+        CustomLevel first = new CustomLevel(10, PoisonRule.NONE, false);
+        CustomLevel same = new CustomLevel(10, PoisonRule.NONE, false);
+        CustomLevel otherSpeed = new CustomLevel(11, PoisonRule.NONE, false);
+        CustomLevel otherPoison = new CustomLevel(10, PoisonRule.ALWAYS, false);
+        CustomLevel otherBlinking = new CustomLevel(10, PoisonRule.NONE, true);
+
+        assertEquals(first.getName(), same.getName());
+        assertNotEquals(first.getName(), otherSpeed.getName());
+        assertNotEquals(first.getName(), otherPoison.getName());
+        assertNotEquals(first.getName(), otherBlinking.getName());
+    }
+}
