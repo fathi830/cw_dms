@@ -23,7 +23,7 @@ public class Coin {
             int tx = RANDOM.nextInt(x);
             int ty = RANDOM.nextInt(y);
             pos = new Point(tx, ty);
-        } while (snake.getHead().equals(pos) || snake.getBody().contains(pos) || obstacle.getObstacles().contains(pos));
+        } while (snake.getHead().equals(pos) || snake.getBody().contains(pos) || obstacle.contains(pos));
     }
 
     public Coin(int x, int y, Snake snake, Obstacle obstacle) {

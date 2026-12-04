@@ -45,7 +45,7 @@ public class Snake {
         }
 
         // check the obstacle AFTER the wrap, so the new cell is checked too
-        if (!dead && obstacle.getObstacles().contains(head)) {
+        if (!dead && obstacle.contains(head)) {
             crash(previous);
         }
 
