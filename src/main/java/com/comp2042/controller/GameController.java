@@ -1,9 +1,6 @@
 package com.comp2042.controller;
 
-import com.comp2042.model.Game;
-import com.comp2042.model.Obstacle;
-import com.comp2042.model.Snake;
-import com.comp2042.model.SpeedControl;
+import com.comp2042.model.*;
 import com.comp2042.model.coins.Coin;
 import com.comp2042.model.coins.CoinFactory;
 import com.comp2042.model.coins.PoisonCoin;
@@ -11,16 +8,20 @@ import com.comp2042.model.coins.PoisonField;
 import com.comp2042.util.GameSound;
 import com.comp2042.util.SoundManager;
 import com.comp2042.view.GameView;
+import com.comp2042.view.PauseActions;
 import com.comp2042.view.ViewManager;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import javafx.application.Platform;
 
 import java.util.Random;
 
-public class GameController implements SpeedControl {
+public class GameController implements SpeedControl, PauseActions {
+    private static final int COUNTDOWN_SECONDS = 3;
+
     private Snake snake;
     private Coin coin;
     private final GameView gameView;
@@ -33,6 +34,9 @@ public class GameController implements SpeedControl {
     private final Timeline animation;
     private final PoisonField poisonField;
     private final Random random = new Random();
+    private final Countdown countdown = new Countdown(COUNTDOWN_SECONDS);
+    private final Timeline countdownTimer;
+    private boolean paused = false;
 
     public GameController(Snake snake, Coin coin, Game game, GameView gameView,
                           Obstacle obstacle, PoisonField poisonField, Stage stage, ViewManager viewManager) {
@@ -50,6 +54,10 @@ public class GameController implements SpeedControl {
         this.animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> tick()));
         animation.setCycleCount(Animation.INDEFINITE);
         animation.setRate(game.getSpeed());
+
+        this.countdownTimer = new Timeline(new KeyFrame(Duration.seconds(1), event -> countdownStep()));
+        countdownTimer.setCycleCount(COUNTDOWN_SECONDS);
+        countdownTimer.setOnFinished(event -> finishCountdown());
     }
 
     /** One step of the game loop. */
@@ -118,6 +126,10 @@ public class GameController implements SpeedControl {
         poisonField.clear();
 
         gameView.drawGrid(coin, snake, obstacle);
+
+        paused = false;
+        gameView.hidePauseMenu();
+        beginCountdown();
     }
 
     private void powerCoin() {
@@ -131,18 +143,8 @@ public class GameController implements SpeedControl {
         coin = CoinFactory.createCoin(game, snake, obstacle);
     }
 
-    public void pauseGame() {
-        animation.stop();
-    }
-
     public void setFullscreen(boolean full) {
         gameView.scaleToFullscreen(full, stage, obstacle, snake, coin);
-    }
-
-    public void exitToMenu() {
-        animation.stop();
-        viewManager.getPrimaryStage().show();
-        viewManager.getGameStage().close();
     }
 
     /** A coin that is not eaten gets older. If it is too old, a new coin replaces it. */
@@ -162,10 +164,6 @@ public class GameController implements SpeedControl {
         animation.setRate(speed);
     }
 
-    public void startGame() {
-        animation.play();
-    }
-
     public void toggleMute() {
         soundManager.toggleMute();
     }
@@ -173,5 +171,77 @@ public class GameController implements SpeedControl {
     /** Plays the start sound. It is called once, when the game window opens. */
     public void playStartSound() {
         soundManager.play(GameSound.GAME_START);
+    }
+
+    /** Called when the game window opens: plays the start sound and starts the countdown. */
+    public void beginGame() {
+        soundManager.play(GameSound.GAME_START);
+        beginCountdown();
+    }
+
+    /** Shows 3, 2, 1. After that the snake starts to move. */
+    private void beginCountdown() {
+        countdownTimer.stop();
+        countdown.restart();
+        gameView.showCountdown(countdown.getSecondsLeft());
+        countdownTimer.playFromStart();
+    }
+
+    private void countdownStep() {
+        countdown.tick();
+        if (!countdown.isFinished()) {
+            gameView.showCountdown(countdown.getSecondsLeft());
+        }
+    }
+
+    private void finishCountdown() {
+        gameView.hideCountdown();
+        animation.play();
+    }
+
+    /** Opens the pause box, or closes it if it is already open. */
+    public void togglePause() {
+        if (paused) {
+            onResume();
+        } else {
+            openPauseMenu();
+        }
+    }
+
+    private void openPauseMenu() {
+        animation.stop();
+        countdownTimer.stop();      // pausing during the countdown stops the countdown too
+        gameView.hideCountdown();
+        paused = true;
+        gameView.showPauseMenu();
+    }
+
+    public boolean isPaused() {
+        return paused;
+    }
+
+    @Override
+    public void onResume() {
+        paused = false;
+        gameView.hidePauseMenu();
+        beginCountdown();
+    }
+
+    @Override
+    public void onRestart() {
+        reset();
+    }
+
+    @Override
+    public void onQuitToMenu() {
+        animation.stop();
+        countdownTimer.stop();
+        viewManager.getPrimaryStage().show();
+        viewManager.getGameStage().close();
+    }
+
+    @Override
+    public void onExit() {
+        Platform.exit();
     }
 }

@@ -90,3 +90,13 @@
     -fx-border-color: #b71c1c;
 }
 
+#countdownLabel {
+    -fx-font-family: "SF Pixelate";
+    -fx-font-size: 60;
+}
+
+#pauseTitle {
+    -fx-font-family: "SF Pixelate";
+    -fx-font-size: 30;
+}
+

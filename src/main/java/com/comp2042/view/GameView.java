@@ -41,6 +41,8 @@ public class GameView implements GameObserver {
     private boolean fullsize = false;
     private SnakeRenderer snakeRenderer;
     private PoisonField poisonField;
+    private PauseMenu pauseMenu;
+    private Label countdownLabel;
 
     public GameView(Game game, PoisonField poisonField) {
         this.game = game;
@@ -50,7 +52,7 @@ public class GameView implements GameObserver {
         this.cellSize = cellSizeFor(game.getHeight());
     }
 
-    public void makeScene(Scene scene, Snake snake, Coin coin) {
+    public void makeScene(Scene scene, Snake snake, Coin coin, PauseActions pauseActions) {
         Scene gameScene = scene;
         gridCanvas = new Canvas(gameScene.getWidth(), gameScene.getHeight());
         initX = scene.getWidth();
@@ -74,6 +76,14 @@ public class GameView implements GameObserver {
         scoreLabel.getStylesheets().add(css);
         scoreLabel.setFont(new Font("Arial", 20));
         scoreLabel.setVisible(true);
+
+        countdownLabel = new Label();
+        countdownLabel.setId("countdownLabel");
+        countdownLabel.getStylesheets().add(css);
+        countdownLabel.setVisible(false);
+        countdownLabel.setMouseTransparent(true);   // it never blocks the mouse
+
+        pauseMenu = new PauseMenu(pauseActions);
     }
 
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snake, Coin coin) {
@@ -107,6 +117,12 @@ public class GameView implements GameObserver {
         gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
         gameWonLabel.setFont(new Font("Arial", 25 * fullScale));
         drawGrid(coin, snake, obstacle);
+
+        // in the "fullScreen && !fullsize" block:
+        countdownLabel.setStyle("-fx-font-size: 120;");
+
+        // in the "else if (!fullScreen)" block:
+        countdownLabel.setStyle("-fx-font-size: 60;");
     }
 
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
@@ -150,6 +166,31 @@ public class GameView implements GameObserver {
             return 10;
         }
         return 20;
+    }
+
+    public void showPauseMenu() {
+        pauseMenu.setVisible(true);
+    }
+
+    public void hidePauseMenu() {
+        pauseMenu.setVisible(false);
+    }
+
+    public void showCountdown(int seconds) {
+        countdownLabel.setText(String.valueOf(seconds));
+        countdownLabel.setVisible(true);
+    }
+
+    public void hideCountdown() {
+        countdownLabel.setVisible(false);
+    }
+
+    public PauseMenu getPauseMenu() {
+        return pauseMenu;
+    }
+
+    public Label getCountdownLabel() {
+        return countdownLabel;
     }
 
     public double getCellSize() {
