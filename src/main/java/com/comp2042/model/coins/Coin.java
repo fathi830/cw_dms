@@ -63,6 +63,15 @@ public class Coin {
         return false;
     }
 
+    /**
+     * Tells how many coins this coin counts as for the win goal.
+     *
+     * @return 1 for most coins
+     */
+    public int getCoinCount() {
+        return 1;
+    }
+
     public int getPoints() {
         return points;
     }
