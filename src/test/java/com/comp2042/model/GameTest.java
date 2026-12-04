@@ -66,6 +66,16 @@ class GameTest {
             @Override
             public void onGameOver(boolean isOver) {
             }
+
+            @Override
+            public void onCoinsEatenChanged(int coinsEaten) {
+
+            }
+
+            @Override
+            public void onHighScoreChanged(int highScore) {
+
+            }
         });
 
         game.addPoints(15);
@@ -79,7 +89,7 @@ class GameTest {
 
     @Test
     void gameWon_triggersWhenScoreReachesMaxScore() {
-        int maxScore = GRID_W * GRID_H - 2;
+        int goal = Difficulty.NORMAL.getCoinsToWin();
         AtomicBoolean wonFlag = new AtomicBoolean(false);
         game.addObserver(new GameObserver() {
             @Override
@@ -94,43 +104,24 @@ class GameTest {
             @Override
             public void onGameOver(boolean isOver) {
             }
+
+            @Override
+            public void onCoinsEatenChanged(int coinsEaten) {
+
+            }
+
+            @Override
+            public void onHighScoreChanged(int highScore) {
+
+            }
         });
 
-        for (int i = 0; i < maxScore; i++) {
-            game.incScore();
+        for (int i = 0; i < goal; i++) {
+            game.incCoinsEaten();
         }
 
         assertTrue(game.gameWon());
         assertTrue(wonFlag.get());
-    }
-
-    @Test
-    void decMaxScore_preventsPrematureWinWhenObstaclesIncrease() {
-        int maxScore = GRID_W * GRID_H - 2; // 98
-        game.decMaxScore(4); // maxScore becomes 98 - (4 - 1) = 95
-
-        for (int i = 0; i < maxScore - 4; i++) { // 94 increments (< 95)
-            game.incScore();
-        }
-        assertFalse(game.gameWon());
-
-        game.incScore(); // 95th increment reaches updated maxScore
-        assertTrue(game.gameWon());
-    }
-
-    @Test
-    void resetScore_restoresMaxScoreAfterObstaclesWereAdded() {
-        int maxScore = GRID_W * GRID_H - 2;
-        game.decMaxScore(4);          // like a silver coin
-        game.resetScore();
-
-        for (int i = 0; i < maxScore - 1; i++) {
-            game.incScore();
-        }
-        assertFalse(game.gameWon());  // before the fix, the game was already won here
-
-        game.incScore();
-        assertTrue(game.gameWon());
     }
 
     @Test
@@ -148,5 +139,91 @@ class GameTest {
 
         assertEquals(PoisonRule.ALWAYS, hardGame.getPoisonRule());
         assertEquals(PoisonRule.WITH_OBSTACLES, game.getPoisonRule());   // setUp uses NORMAL
+    }
+
+    @Test
+    void gameWon_onlyWhenCoinsEatenReachTheGoal() {
+        int goal = Difficulty.NORMAL.getCoinsToWin();     // setUp uses NORMAL
+        for (int i = 0; i < goal - 1; i++) {
+            game.incCoinsEaten();
+        }
+        assertFalse(game.gameWon());
+
+        game.incCoinsEaten();
+        assertTrue(game.gameWon());
+    }
+
+    @Test
+    void gameWon_doesNotDependOnPoints() {
+        game.addPoints(100000);
+
+        assertFalse(game.gameWon());
+    }
+
+    @Test
+    void resetScore_clearsCoinsEatenAndWin() {
+        for (int i = 0; i < game.getCoinsToWin(); i++) {
+            game.incCoinsEaten();
+        }
+        assertTrue(game.gameWon());
+
+        game.resetScore();
+
+        assertEquals(0, game.getCoinsEaten());
+        assertFalse(game.gameWon());
+    }
+
+    @Test
+    void highScore_growsWithPointsAndSurvivesReset() {
+        game.addPoints(15);
+        assertEquals(15, game.getHighScore());
+
+        game.resetScore();
+
+        assertEquals(0, game.getScorePoints());
+        assertEquals(15, game.getHighScore());
+    }
+
+    @Test
+    void highScore_doesNotGoDownWhenPointsDrop() {
+        game.addPoints(30);
+
+        game.addPoints(-10);
+
+        assertEquals(20, game.getScorePoints());
+        assertEquals(30, game.getHighScore());
+    }
+
+    @Test
+    void highScore_isSharedBetweenGamesOfTheSameLevelOnly() {
+        HighScore shared = new HighScore();
+        Game first = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL, shared);
+        first.addPoints(40);
+
+        Game second = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL, shared);
+        Game hardGame = new Game(GRID_W, GRID_H, true, Difficulty.HARD, shared);
+
+        assertEquals(40, second.getHighScore());
+        assertEquals(0, hardGame.getHighScore());
+    }
+
+    @Test
+    void incCoinsEaten_notifiesObserver() {
+        AtomicInteger latestCoins = new AtomicInteger(-1);
+        game.addObserver(new GameObserver() {
+            @Override public void onScoreChanged(int newScore) { }
+            @Override public void onGameWon(boolean won) { }
+            @Override public void onGameOver(boolean isOver) { }
+            @Override public void onHighScoreChanged(int highScore) { }
+            @Override
+            public void onCoinsEatenChanged(int coinsEaten) {
+                latestCoins.set(coinsEaten);
+            }
+        });
+
+        game.incCoinsEaten();
+        game.incCoinsEaten();
+
+        assertEquals(2, latestCoins.get());
     }
 }

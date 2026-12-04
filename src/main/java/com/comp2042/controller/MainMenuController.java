@@ -1,15 +1,12 @@
 package com.comp2042.controller;
 
-import com.comp2042.model.Difficulty;
-import com.comp2042.model.Game;
+import com.comp2042.model.*;
 import com.comp2042.model.coins.PoisonField;
 import com.comp2042.view.GameView;
 import com.comp2042.Main;
 import com.comp2042.view.MenuSnakeAnimation;
 import com.comp2042.view.ViewManager;
 import com.comp2042.model.coins.Coin;
-import com.comp2042.model.Obstacle;
-import com.comp2042.model.Snake;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -27,8 +24,11 @@ public class MainMenuController {
     private static final int Y_VALUE = 20;
     private static final double MENU_SNAKE_X = 470.0;
     private static final boolean POWER_UP = true;
+
     private Scene gameScene;
     private ViewManager viewManager = Main.getViewManager();
+    private final HighScore highScore = new HighScore();
+
     @FXML
     private AnchorPane rootPane;
     private MenuSnakeAnimation menuSnake;
@@ -129,7 +129,7 @@ public class MainMenuController {
     }
 
     private void launchSnake(Stage gameStage, Difficulty difficulty) {
-        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, difficulty);
+        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, difficulty, highScore);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
@@ -149,13 +149,21 @@ public class MainMenuController {
         gameScene.setOnKeyPressed(controller.getInputHandler()::handle);
 
         gameView.makeScene(gameScene, snake, coin, controller);
-        gamePane.getChildren().addAll(gameView.getGridCanvas(), gameView.getGameOverLabel(),
-                gameView.getGameWonLabel(), gameView.getScoreLabel(),
-                gameView.getCountdownLabel(), gameView.getPauseMenu());
+
+        gamePane.getChildren().addAll(
+                gameView.getGridCanvas(),
+                gameView.getGameOverLabel(),
+                gameView.getGameWonLabel(),
+                gameView.getHighScoreLabel(),
+                gameView.getStatsBox(),
+                gameView.getCountdownLabel(),
+                gameView.getPauseMenu()
+        );
         gamePane.setPadding(new Insets(20));
         gamePane.setAlignment(gameView.getGameOverLabel(), Pos.TOP_CENTER);
         gamePane.setAlignment(gameView.getGameWonLabel(), Pos.TOP_CENTER);
-        gamePane.setAlignment(gameView.getScoreLabel(), Pos.BOTTOM_CENTER);
+        gamePane.setAlignment(gameView.getHighScoreLabel(), Pos.BOTTOM_LEFT);
+        gamePane.setAlignment(gameView.getStatsBox(), Pos.BOTTOM_RIGHT);
     }
 
     public ViewManager getViewManager() {

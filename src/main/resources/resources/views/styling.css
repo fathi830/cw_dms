@@ -60,9 +60,11 @@
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 30;
 }
-#scoreLabel {
+
+#scoreLabel, #coinsEatenLabel, #highScoreLabel {
     -fx-font-family: "SF Pixelate";
-    -fx-font-size: 20;
+    -fx-font-size: 14;
+    -fx-opacity: 0.75;
 }
 
 /* Default state for Exit button */

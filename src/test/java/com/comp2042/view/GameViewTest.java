@@ -21,4 +21,6 @@ class GameViewTest {
         assertEquals(20.0, GameView.cellSizeFor(50));   // 50 is not bigger than 50
         assertEquals(10.0, GameView.cellSizeFor(51));
     }
+
+
 }

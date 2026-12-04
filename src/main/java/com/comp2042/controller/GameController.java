@@ -109,7 +109,7 @@ public class GameController implements SpeedControl, PauseActions {
             soundManager.play(GameSound.COIN_EATEN);
         }
         powerCoin();
-        game.incScore();
+        game.incCoinsEaten();
     }
 
     public void reset() {
