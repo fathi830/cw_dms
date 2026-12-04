@@ -2,6 +2,7 @@ package com.comp2042.util;
 
 import javafx.scene.media.AudioClip;
 
+import java.net.URL;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -37,11 +38,15 @@ public class SoundManager {
     }
 
     private void loadClip(GameSound sound) {
+        URL url = getClass().getResource("/" + sound.getPath());
+        if (url == null) {
+            System.out.println("Sound file not found: " + sound.getPath());
+            return;
+        }
         try {
-            String url = getClass().getResource("/" + sound.getPath()).toExternalForm();
-            clips.put(sound, new AudioClip(url));
-        } catch (Exception e) {
-            System.out.println("Error loading sound " + sound + ": " + e.getMessage());
+            clips.put(sound, new AudioClip(url.toExternalForm()));
+        } catch (RuntimeException e) {
+            System.out.println("Cannot play sound " + sound + ": " + e.getMessage());
         }
     }
 

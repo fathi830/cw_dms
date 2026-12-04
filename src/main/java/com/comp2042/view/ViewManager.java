@@ -27,7 +27,7 @@ public class ViewManager {
             loader.setLocation(Main.class.getResource("/resources/views/MainMenu.fxml"));
             root = loader.load();
         } catch (IOException exception) {
-            exception.printStackTrace();
+            throw new IllegalStateException("Cannot load MainMenu.fxml", exception);
         }
 
         Scene mainScene = new Scene(root);
