@@ -26,7 +26,6 @@ public class MainMenuController implements CustomLevelActions {
     private static final boolean POWER_UP = true;
 
     private CustomLevelMenu customMenu;
-    private Scene gameScene;
     private ViewManager viewManager = Main.getViewManager();
     private final HighScore highScore = new HighScore();
 
@@ -195,18 +194,18 @@ public class MainMenuController implements CustomLevelActions {
         Stage gameStage = viewManager.getGameStage();
         gameStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         gameStage.setFullScreenExitHint("Press - to leave fullscreen");
-        launchSnake(gameStage, level);
+        Scene gameScene = buildGameScene(gameStage, level);
         gameStage.setScene(gameScene);
         viewManager.getPrimaryStage().close();
         gameStage.show();
     }
 
-    private void launchSnake(Stage gameStage, LevelSettings level) {
+    private Scene buildGameScene(Stage gameStage, LevelSettings level) {
         Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, level, highScore);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight(), game.getObstacleRule());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
-        obstacle.placeStartObstacles(snake, coin);     // new line, after the coin exists
+        obstacle.placeStartObstacles(snake, coin);
 
         PoisonField poisonField = new PoisonField(game.getWidth(), game.getHeight(), game.getPoisonRule());
 
@@ -215,7 +214,7 @@ public class MainMenuController implements CustomLevelActions {
         gameStage.setOnShown(event -> controller.beginGame());
 
         StackPane gamePane = new StackPane();
-        gameScene = new Scene(gamePane,
+        Scene gameScene = new Scene(gamePane,
                 game.getWidth() * gameView.getCellSize(),
                 game.getHeight() * gameView.getCellSize()
         );
@@ -239,17 +238,6 @@ public class MainMenuController implements CustomLevelActions {
         gamePane.setAlignment(gameView.getGameWonLabel(), Pos.TOP_CENTER);
         gamePane.setAlignment(gameView.getHighScoreLabel(), Pos.BOTTOM_LEFT);
         gamePane.setAlignment(gameView.getStatsBox(), Pos.BOTTOM_RIGHT);
-    }
-
-    public ViewManager getViewManager() {
-        return viewManager;
-    }
-
-    public static int getxValue() {
-        return X_VALUE;
-    }
-
-    public static int getyValue() {
-        return Y_VALUE;
+        return gameScene;
     }
 }
