@@ -10,30 +10,30 @@
         <URL value="@styling.css" />
     </stylesheets>
     <children>
-        <Label id="title" alignment="CENTER" contentDisplay="CENTER" layoutY="4.0" prefHeight="35.0" prefWidth="550.0" text="Snake Game" textAlignment="CENTER" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+        <Label id="title" alignment="CENTER" contentDisplay="CENTER" layoutX="-235.0" layoutY="180.0" prefHeight="35.0" prefWidth="550.0" rotate="-90.0" text="Snake Game" textAlignment="CENTER" AnchorPane.leftAnchor="-235.0" AnchorPane.rightAnchor="235.0" />
 
         <!-- Easy -->
-        <Button layoutX="56.0" layoutY="75.0" onAction="#handleStartEasy" onMouseEntered="#showEasyDesc" onMouseExited="#hideEasyDesc" prefHeight="39.0" prefWidth="115.0" text="Easy" />
-        <Label fx:id="easyDescLabel" layoutX="202.0" layoutY="58.0" prefHeight="73.0" prefWidth="270.0" style="-fx-font-size: 13px;" text="Slow.&#10;No walls.&#10;No poison." visible="false" />
+        <Button layoutX="85.0" layoutY="41.0" onAction="#handleStartEasy" onMouseEntered="#showEasyDesc" onMouseExited="#hideEasyDesc" prefHeight="39.0" prefWidth="115.0" text="Easy" />
+        <Label fx:id="easyDescLabel" layoutX="217.0" layoutY="33.0" prefHeight="57.0" prefWidth="280.0" style="-fx-font-size: 13px;" text="Slow.&#10;No walls.&#10;No poison." visible="false" />
 
         <!-- Medium -->
-        <Button layoutX="56.0" layoutY="125.0" onAction="#handleStartMedium" onMouseEntered="#showMediumDesc" onMouseExited="#hideMediumDesc" prefHeight="39.0" prefWidth="115.0" text="Medium" />
-        <Label fx:id="mediumDescLabel" layoutX="202.0" layoutY="108.0" prefHeight="73.0" prefWidth="287.0" style="-fx-font-size: 13px;" text="Normal speed.&#10;Walls.&#10;Poison after obstacles appear." visible="false" />
+        <Button layoutX="85.0" layoutY="97.0" onAction="#handleStartMedium" onMouseEntered="#showMediumDesc" onMouseExited="#hideMediumDesc" prefHeight="39.0" prefWidth="115.0" text="Medium" />
+        <Label fx:id="mediumDescLabel" layoutX="219.0" layoutY="86.0" prefHeight="57.0" prefWidth="280.0" style="-fx-font-size: 13px;" text="Normal speed.&#10;Walls.&#10;Poison after obstacles appear." visible="false" />
 
         <!-- Hard -->
-        <Button layoutX="56.0" layoutY="175.0" onAction="#handleStartHard" onMouseEntered="#showHardDesc" onMouseExited="#hideHardDesc" prefHeight="39.0" prefWidth="115.0" text="Hard" />
-        <Label fx:id="hardDescLabel" layoutX="202.0" layoutY="158.0" prefHeight="73.0" prefWidth="287.0" style="-fx-font-size: 13px;" text="Fast.&#10;Walls.&#10;Poison at any time." visible="false" />
+        <Button layoutX="85.0" layoutY="156.0" onAction="#handleStartHard" onMouseEntered="#showHardDesc" onMouseExited="#hideHardDesc" prefHeight="39.0" prefWidth="115.0" text="Hard" />
+        <Label fx:id="hardDescLabel" layoutX="217.0" layoutY="146.0" prefHeight="57.0" prefWidth="289.0" style="-fx-font-size: 13px;" text="Fast.&#10;Walls.&#10;Poison at any time." visible="false" />
 
         <!-- Extreme -->
-        <Button layoutX="56.0" layoutY="225.0" onAction="#handleStartExtreme" onMouseEntered="#showExtremeDesc" onMouseExited="#hideExtremeDesc" prefHeight="39.0" prefWidth="115.0" text="Extreme" />
-        <Label fx:id="extremeDescLabel" layoutX="202.0" layoutY="208.0" prefHeight="73.0" prefWidth="270.0" style="-fx-font-size: 13px;" text="Very fast. Speeds up.&#10;Walls. Poison any time.&#10;Hidden moving obstacles." visible="false" />
+        <Button layoutX="85.0" layoutY="210.0" onAction="#handleStartExtreme" onMouseEntered="#showExtremeDesc" onMouseExited="#hideExtremeDesc" prefHeight="39.0" prefWidth="115.0" text="Extreme" />
+        <Label fx:id="extremeDescLabel" layoutX="214.0" layoutY="203.0" prefHeight="57.0" prefWidth="289.0" style="-fx-font-size: 13px;" text="Very fast. Speeds up.&#10;Walls. Poison any time.&#10;Hidden moving obstacles." visible="false" />
 
         <!-- Custom -->
-        <Button layoutX="56.0" layoutY="275.0" onAction="#handleStartCustom" onMouseEntered="#showCustomDesc" onMouseExited="#hideCustomDesc" prefHeight="39.0" prefWidth="115.0" text="Custom" />
-        <Label fx:id="customDescLabel" layoutX="202.0" layoutY="258.0" prefHeight="73.0" prefWidth="270.0" style="-fx-font-size: 13px;" text="You choose speed, poison&#10;and blinking obstacles.&#10;No win. Survive and score." visible="false" />
+        <Button layoutX="85.0" layoutY="264.0" onAction="#handleStartCustom" onMouseEntered="#showCustomDesc" onMouseExited="#hideCustomDesc" prefHeight="39.0" prefWidth="115.0" text="Custom" />
+        <Label fx:id="customDescLabel" layoutX="212.0" layoutY="256.0" prefHeight="57.0" prefWidth="296.0" style="-fx-font-size: 13px;" text="You choose speed, poison&#10;and blinking obstacles.&#10;No win. Survive and score." visible="false" />
 
         <!-- Exit -->
-        <Button id="exitButton" layoutX="56.0" layoutY="335.0" onAction="#handleExit" onMouseEntered="#showExitDesc" onMouseExited="#hideExitDesc" prefHeight="39.0" prefWidth="115.0" text="Exit" />
-        <Label fx:id="exitDescLabel" layoutX="202.0" layoutY="332.0" prefHeight="47.0" prefWidth="270.0" style="-fx-font-size: 15px;" text="Are you sure? :(" visible="false" />
+        <Button id="exitButton" layoutX="85.0" layoutY="334.0" onAction="#handleExit" onMouseEntered="#showExitDesc" onMouseExited="#hideExitDesc" prefHeight="39.0" prefWidth="115.0" text="Exit" />
+        <Label fx:id="exitDescLabel" layoutX="210.0" layoutY="327.0" prefHeight="57.0" prefWidth="249.0" style="-fx-font-size: 15px;" text="Are you sure? :(" visible="false" />
     </children>
 </AnchorPane>
