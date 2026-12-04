@@ -135,7 +135,7 @@ public class MainMenuController {
 
         GameView gameView = new GameView(game, poisonField);
         GameController controller = new GameController(snake, coin, game, gameView, obstacle, poisonField, gameStage, viewManager);
-        gameStage.setOnShown(event -> controller.playStartSound());
+        gameStage.setOnShown(event -> controller.beginGame());
 
         StackPane gamePane = new StackPane();
         gameScene = new Scene(gamePane,
@@ -145,8 +145,10 @@ public class MainMenuController {
 
         gameScene.setOnKeyPressed(controller.getInputHandler()::handle);
 
-        gameView.makeScene(gameScene, snake, coin);
-        gamePane.getChildren().addAll(gameView.getGridCanvas(), gameView.getGameOverLabel(), gameView.getGameWonLabel(), gameView.getScoreLabel());
+        gameView.makeScene(gameScene, snake, coin, controller);
+        gamePane.getChildren().addAll(gameView.getGridCanvas(), gameView.getGameOverLabel(),
+                gameView.getGameWonLabel(), gameView.getScoreLabel(),
+                gameView.getCountdownLabel(), gameView.getPauseMenu());
         gamePane.setPadding(new Insets(20));
         gamePane.setAlignment(gameView.getGameOverLabel(), Pos.TOP_CENTER);
         gamePane.setAlignment(gameView.getGameWonLabel(), Pos.TOP_CENTER);

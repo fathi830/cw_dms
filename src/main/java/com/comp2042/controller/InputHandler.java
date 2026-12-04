@@ -15,19 +15,18 @@ public class InputHandler {
 
     public void handle(KeyEvent event) {
         KeyCode code = event.getCode();
-        if (code.isArrowKey()) gameController.startGame();
+
 
         Direction requested = toDirection(code);
-        if (requested != null && !keyPressed && !requested.isOpposite(direction)) {
+        if (requested != null && !gameController.isPaused() && !keyPressed && !requested.isOpposite(direction)) {
             direction = requested;
             keyPressed = true;
         }
 
-        if (code == KeyCode.P) gameController.pauseGame();
         if (code == KeyCode.TAB) gameController.reset();
         if (code == KeyCode.PLUS || code == KeyCode.EQUALS) gameController.setFullscreen(true);
         if (code == KeyCode.MINUS) gameController.setFullscreen(false);
-        if (code == KeyCode.ESCAPE) gameController.exitToMenu();
+        if (code == KeyCode.P || code == KeyCode.ESCAPE) gameController.togglePause();
         if (code == KeyCode.M) gameController.toggleMute();
     }
 
