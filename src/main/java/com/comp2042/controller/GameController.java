@@ -37,7 +37,6 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
     private final Countdown countdown = new Countdown(COUNTDOWN_SECONDS);
     private final Timeline countdownTimer;
     private boolean paused = false;
-    private boolean gameOver = false;
 
     public GameController(Snake snake, Coin coin, Game game, GameView gameView,
                           Obstacle obstacle, PoisonField poisonField, Stage stage, ViewManager viewManager) {
