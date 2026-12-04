@@ -19,7 +19,7 @@ import javafx.application.Platform;
 
 import java.util.Random;
 
-public class GameController implements SpeedControl, PauseActions {
+public class GameController implements SpeedControl, PauseActions, GameCommands {
     private static final int COUNTDOWN_SECONDS = 3;
 
     private Snake snake;

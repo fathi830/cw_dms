@@ -221,6 +221,7 @@ public class MainMenuController implements CustomLevelActions {
         );
 
         gameScene.setOnKeyPressed(controller.getInputHandler()::handle);
+        gameScene.setOnKeyReleased(controller.getInputHandler()::handleRelease);
 
         gameView.makeScene(gameScene, snake, coin, controller);
 
