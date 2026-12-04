@@ -66,6 +66,16 @@ class GameTest {
             @Override
             public void onGameOver(boolean isOver) {
             }
+
+            @Override
+            public void onCoinsEatenChanged(int coinsEaten) {
+
+            }
+
+            @Override
+            public void onHighScoreChanged(int highScore) {
+
+            }
         });
 
         game.addPoints(15);
@@ -93,6 +103,16 @@ class GameTest {
 
             @Override
             public void onGameOver(boolean isOver) {
+            }
+
+            @Override
+            public void onCoinsEatenChanged(int coinsEaten) {
+
+            }
+
+            @Override
+            public void onHighScoreChanged(int highScore) {
+
             }
         });
 
@@ -151,5 +171,59 @@ class GameTest {
 
         assertEquals(0, game.getCoinsEaten());
         assertFalse(game.gameWon());
+    }
+
+    @Test
+    void highScore_growsWithPointsAndSurvivesReset() {
+        game.addPoints(15);
+        assertEquals(15, game.getHighScore());
+
+        game.resetScore();
+
+        assertEquals(0, game.getScorePoints());
+        assertEquals(15, game.getHighScore());
+    }
+
+    @Test
+    void highScore_doesNotGoDownWhenPointsDrop() {
+        game.addPoints(30);
+
+        game.addPoints(-10);
+
+        assertEquals(20, game.getScorePoints());
+        assertEquals(30, game.getHighScore());
+    }
+
+    @Test
+    void highScore_isSharedBetweenGamesOfTheSameLevelOnly() {
+        HighScore shared = new HighScore();
+        Game first = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL, shared);
+        first.addPoints(40);
+
+        Game second = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL, shared);
+        Game hardGame = new Game(GRID_W, GRID_H, true, Difficulty.HARD, shared);
+
+        assertEquals(40, second.getHighScore());
+        assertEquals(0, hardGame.getHighScore());
+    }
+
+    @Test
+    void incCoinsEaten_notifiesObserver() {
+        AtomicInteger latestCoins = new AtomicInteger(-1);
+        game.addObserver(new GameObserver() {
+            @Override public void onScoreChanged(int newScore) { }
+            @Override public void onGameWon(boolean won) { }
+            @Override public void onGameOver(boolean isOver) { }
+            @Override public void onHighScoreChanged(int highScore) { }
+            @Override
+            public void onCoinsEatenChanged(int coinsEaten) {
+                latestCoins.set(coinsEaten);
+            }
+        });
+
+        game.incCoinsEaten();
+        game.incCoinsEaten();
+
+        assertEquals(2, latestCoins.get());
     }
 }

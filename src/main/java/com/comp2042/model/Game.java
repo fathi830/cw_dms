@@ -14,16 +14,21 @@ public class Game {
     private boolean powerUp;
     private boolean noBorder;
     private Difficulty difficulty;
+    private final HighScore highScore;
     private final List<GameObserver> observers = new ArrayList<>();
 
     public Game(int x, int y, boolean powerUp, Difficulty difficulty) {
-        Objects.requireNonNull(difficulty, "difficulty");
-        this.speed = difficulty.getSpeed();
+        this(x, y, powerUp, difficulty, new HighScore());
+    }
+
+    public Game(int x, int y, boolean powerUp, Difficulty difficulty, HighScore highScore) {
+        this.difficulty = Objects.requireNonNull(difficulty, "difficulty");
+        this.highScore = Objects.requireNonNull(highScore, "highScore");
         this.noBorder = difficulty.isNoBorder();
+        this.speed = difficulty.getSpeed();
         this.powerUp = powerUp;
-        this.difficulty = difficulty;
-        width = x;
-        height = y;
+        this.width = x;
+        this.height = y;
     }
 
     public int getWidth() {
@@ -74,14 +79,18 @@ public class Game {
         notifyGameOver(false);
     }
 
-    public void incCoinsEaten() {
-        coinsEaten++;
-        notifyGameWon();
-    }
-
     public void addPoints(int n) {
         scorePoints = Math.max(0, scorePoints + n);
         notifyScoreChanged();
+        if (highScore.submit(difficulty, scorePoints)) {
+            notifyHighScoreChanged();
+        }
+    }
+
+    public void incCoinsEaten() {
+        coinsEaten++;
+        notifyCoinsEatenChanged();
+        notifyGameWon();
     }
 
     private void notifyScoreChanged() {
@@ -99,6 +108,22 @@ public class Game {
     public void notifyGameOver(boolean isOver) {
         for (GameObserver o : observers) {
             o.onGameOver(isOver);
+        }
+    }
+
+    public int getHighScore() {
+        return highScore.get(difficulty);
+    }
+
+    private void notifyCoinsEatenChanged() {
+        for (GameObserver o : observers) {
+            o.onCoinsEatenChanged(coinsEaten);
+        }
+    }
+
+    private void notifyHighScoreChanged() {
+        for (GameObserver o : observers) {
+            o.onHighScoreChanged(getHighScore());
         }
     }
 

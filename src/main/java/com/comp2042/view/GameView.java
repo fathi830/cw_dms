@@ -7,10 +7,13 @@ import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
 import com.comp2042.model.coins.PoisonCoin;
 import com.comp2042.model.coins.PoisonField;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -24,14 +27,19 @@ import java.util.Map;
 public class GameView implements GameObserver {
     private static final double GAME_OVER_FONT_SIZE = 30;
     private static final double GAME_WON_FONT_SIZE = 30;
-    private static final double SCORE_FONT_SIZE = 20;
+    private static final double SCORE_FONT_SIZE = 14;
     private static final double COUNTDOWN_FONT_SIZE = 60;
+    private static final double COINS_FONT_SIZE = 14;
+    private static final double HIGH_SCORE_FONT_SIZE = 14;
     private static final Color BACKGROUND_COLOR = Color.web("feffe4");
 
     private final CoinRenderer coinRenderer = new CoinRenderer();
     private final ObstacleRenderer obstacleRenderer = new ObstacleRenderer();
     private final Map<String, Image> coinImageCache = new HashMap<>();
 
+    private Label coinsEatenLabel;
+    private Label highScoreLabel;
+    private VBox statsBox;
     private final double cellSize;
     private Canvas gridCanvas;
     private GraphicsContext gc;
@@ -85,6 +93,21 @@ public class GameView implements GameObserver {
         countdownLabel.getStylesheets().add(css);
         countdownLabel.setVisible(false);
         countdownLabel.setMouseTransparent(true);   // it never blocks the mouse
+
+        coinsEatenLabel = new Label(coinsText(game.getCoinsEaten()));
+        coinsEatenLabel.setId("coinsEatenLabel");
+        coinsEatenLabel.getStylesheets().add(css);
+
+        highScoreLabel = new Label("Best: " + game.getHighScore());
+        highScoreLabel.setId("highScoreLabel");
+        highScoreLabel.getStylesheets().add(css);
+        highScoreLabel.setMouseTransparent(true);
+
+        // the coins label is above the score label, both in the bottom right corner
+        statsBox = new VBox(coinsEatenLabel, scoreLabel);
+        statsBox.setAlignment(Pos.CENTER_RIGHT);
+        statsBox.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        statsBox.setMouseTransparent(true);
 
         pauseMenu = new PauseMenu(pauseActions);
     }
@@ -172,6 +195,34 @@ public class GameView implements GameObserver {
         gameWonLabel.setStyle(fontSize(GAME_WON_FONT_SIZE));
         scoreLabel.setStyle(fontSize(SCORE_FONT_SIZE));
         countdownLabel.setStyle(fontSize(COUNTDOWN_FONT_SIZE));
+        coinsEatenLabel.setStyle(fontSize(COINS_FONT_SIZE));
+        highScoreLabel.setStyle(fontSize(HIGH_SCORE_FONT_SIZE));
+    }
+
+    @Override
+    public void onCoinsEatenChanged(int coinsEaten) {
+        if (coinsEatenLabel != null) {
+            coinsEatenLabel.setText(coinsText(coinsEaten));
+        }
+    }
+
+    @Override
+    public void onHighScoreChanged(int highScore) {
+        if (highScoreLabel != null) {
+            highScoreLabel.setText("Best: " + highScore);
+        }
+    }
+
+    private String coinsText(int coinsEaten) {
+        return "Coins: " + coinsEaten + "/" + game.getCoinsToWin();
+    }
+
+    public VBox getStatsBox() {
+        return statsBox;
+    }
+
+    public Label getHighScoreLabel() {
+        return highScoreLabel;
     }
 
     private String fontSize(double baseSize) {
