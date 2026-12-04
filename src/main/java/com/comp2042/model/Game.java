@@ -83,6 +83,7 @@ public class Game {
         coinsEaten = 0;
         scorePoints = 0;
         notifyScoreChanged();
+        notifyCoinsEatenChanged();
         notifyGameWon();
         notifyGameOver(false);
     }
