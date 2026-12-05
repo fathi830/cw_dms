@@ -241,12 +241,13 @@ class SnakeTest {
 
     @Test
     void moveIntoWall_doesNotLeaveAnExtraBodyPiece() {
-        for (int i = 0; i < snake.getHead().x; i++) {
+        int stepsToEdge = snake.getHead().x;
+        for (int i = 0; i < stepsToEdge; i++) {
             snake.move(Direction.LEFT);
         }
         int bodyBefore = snake.getBody().size();
 
-        snake.move(Direction.LEFT);          // crash into the wall
+        snake.move(Direction.LEFT);
 
         assertTrue(snake.isDead());
         assertEquals(bodyBefore, snake.getBody().size());
