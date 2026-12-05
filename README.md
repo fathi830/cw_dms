@@ -127,7 +127,7 @@ All tests are in `src/test/java/com/comp2042/...` and do not need the JavaFX win
 | `CoinTest` | Coin spawn rules, points and images of each coin, effects of blue, rainbow (with a fake `SpeedControl`) and silver coin |
 | `CoinFactoryTest` | Power-up on/off, no silver coin when obstacles exist, `null` game, exact coin type for each `Random` value |
 
-[TODO: also list `DifficultyTest` and `GameViewTest` only if these files exist in your project.]
+[TODO: also list `DifficultyTest` and `BoardViewTest` only if these files exist in your project.]
 
 Classes that need JavaFX objects (`GameController`, `GameView` and the renderers) were checked by playing the game: moving, eating every coin type, pause, reset, fullscreen and `ESC` to the menu.
 

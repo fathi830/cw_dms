@@ -1,16 +1,11 @@
 package com.comp2042.controller;
 
-import com.comp2042.model.Countdown;
-import com.comp2042.model.Game;
-import com.comp2042.model.Obstacle;
-import com.comp2042.model.Snake;
-import com.comp2042.model.SpeedControl;
-import com.comp2042.model.coins.Coin;
-import com.comp2042.model.coins.CoinFactory;
-import com.comp2042.model.coins.PoisonCoin;
-import com.comp2042.model.coins.PoisonField;
 import com.comp2042.audio.GameSound;
 import com.comp2042.audio.SoundManager;
+import com.comp2042.model.Countdown;
+import com.comp2042.model.GameWorld;
+import com.comp2042.model.SpeedControl;
+import com.comp2042.model.StepResult;
 import com.comp2042.view.GameView;
 import com.comp2042.view.PauseActions;
 import com.comp2042.view.ViewManager;
@@ -21,160 +16,82 @@ import javafx.application.Platform;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-import java.util.Random;
-
+/** Connects the keyboard, the game loop, the sounds and the screen to the game world. */
 public class GameController implements SpeedControl, PauseActions, GameCommands {
     private static final int COUNTDOWN_SECONDS = 3;
 
-    private Snake snake;
-    private Coin coin;
+    private final GameWorld world;
     private final GameView gameView;
-    private final Game game;
-    private final Stage stage;
-    private final Obstacle obstacle;
-    private final ViewManager viewManager;
     private final SoundManager soundManager;
+    private final Stage stage;
+    private final ViewManager viewManager;
     private final InputHandler inputHandler;
     private final Timeline animation;
-    private final PoisonField poisonField;
-    private final Random random = new Random();
     private final Countdown countdown = new Countdown(COUNTDOWN_SECONDS);
     private final Timeline countdownTimer;
     private boolean paused = false;
 
-    public GameController(Snake snake, Coin coin, Game game, GameView gameView,
-                          Obstacle obstacle, PoisonField poisonField, Stage stage, ViewManager viewManager) {
-        this.snake = snake;
-        this.coin = coin;
+    public GameController(GameWorld world, GameView gameView, SoundManager soundManager, Stage stage, ViewManager viewManager) {
+        this.world = world;
         this.gameView = gameView;
-        this.game = game;
+        this.soundManager = soundManager;
         this.stage = stage;
-        this.obstacle = obstacle;
         this.viewManager = viewManager;
-        this.poisonField = poisonField;
-        this.soundManager = new SoundManager();
         this.inputHandler = new InputHandler(this);
 
         this.animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> tick()));
         animation.setCycleCount(Animation.INDEFINITE);
-        animation.setRate(game.getSpeed());
+        animation.setRate(world.getGame().getSpeed());
 
         this.countdownTimer = new Timeline(new KeyFrame(Duration.seconds(1), event -> countdownStep()));
         countdownTimer.setCycleCount(COUNTDOWN_SECONDS);
         countdownTimer.setOnFinished(event -> finishCountdown());
     }
 
-    /** One step of the game loop. */
+    /** One step of the game loop: the world runs the rules, we play the sound and draw. */
     private void tick() {
-        if (snake.isDead() || game.gameWon()) {
+        if (world.isFinished()) {
             return;
         }
 
-        snake.move(inputHandler.getDirection());
-
-        if (snake.isDead()) {
-            soundManager.play(GameSound.GAME_OVER);
-            obstacle.reveal();                      // show what killed the snake
-        } else {
-            if (snake.isOnCoin(coin)) {
-                handleCoinEaten();
-                if (game.gameWon()) {
-                    soundManager.play(GameSound.GAME_WON);
-                    gameView.drawGrid(coin, snake, obstacle);
-                    return;
-                }
-                newCoin();
-                poisonField.maybeSpawn(snake, coin, obstacle, random);
-            } else {
-                PoisonCoin poison = poisonField.take(snake.getHead());
-                if (poison != null) {
-                    poison.applyEffect(game, snake, obstacle, this);
-                    soundManager.play(GameSound.POISON_EATEN);
-                } else {
-                    snake.removeTail();
-                    ageCoin();
-                }
-            }
-            poisonField.tick();
-            obstacle.tick(snake, coin);
-        }
+        StepResult result = world.step(inputHandler.getDirection(), this);
+        playSoundFor(result);
 
         inputHandler.unlockInput();
-        gameView.drawGrid(coin, snake, obstacle);
-        game.setGameOver(snake.isDead());
+        gameView.drawGrid();
     }
 
-    private void handleCoinEaten() {
-        if (coin.isHarmful()) {
-            soundManager.play(GameSound.POISON_EATEN);
-        } else {
+    private void playSoundFor(StepResult result) {
+        if (result == StepResult.ATE_COIN) {
             soundManager.play(GameSound.COIN_EATEN);
+        } else if (result == StepResult.ATE_POISON) {
+            soundManager.play(GameSound.POISON_EATEN);
+        } else if (result == StepResult.WON) {
+            soundManager.play(GameSound.GAME_WON);
+        } else if (result == StepResult.DIED) {
+            soundManager.play(GameSound.GAME_OVER);
         }
-        game.addCoinsEaten(coin.getCoinCount());
-        powerCoin();
-    }
-
-    public void reset() {
-        animation.jumpTo(Duration.ZERO);
-        animation.stop();
-
-        snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
-        coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
-
-        game.resetScore();
-        animation.setRate(game.getSpeed());
-        inputHandler.resetInput();
-        obstacle.reset();
-        obstacle.placeStartObstacles(snake, coin);
-        poisonField.clear();
-
-        gameView.drawGrid(coin, snake, obstacle);
-
-        paused = false;
-        gameView.hidePauseMenu();
-        beginCountdown();
-    }
-
-    private void powerCoin() {
-        animation.setRate(game.getSpeed());
-        snake.ignoreBorders(false);
-        coin.applyEffect(game, snake, obstacle, this);
-        game.addPoints(coin.getPoints());
-    }
-
-    private void newCoin() {
-        coin = CoinFactory.createCoin(game, snake, obstacle);
-    }
-
-    public void setFullscreen(boolean full) {
-        gameView.scaleToFullscreen(full, stage, obstacle, snake, coin);
-    }
-
-    /** A coin that is not eaten gets older. If it is too old, a new coin replaces it. */
-    private void ageCoin() {
-        coin.tick();
-        if (coin.isExpired()) {
-            newCoin();
-        }
-    }
-
-    public InputHandler getInputHandler() {
-        return inputHandler;
-    }
-
-    @Override
-    public void setGameSpeed(double speed) {
-        animation.setRate(speed);
-    }
-
-    public void toggleMute() {
-        soundManager.toggleMute();
     }
 
     /** Called when the game window opens: plays the start sound and starts the countdown. */
     public void beginGame() {
         soundManager.play(GameSound.GAME_START);
-        gameView.drawGrid(coin, snake, obstacle);
+        gameView.drawGrid();                     // show the whole board during the countdown
+        beginCountdown();
+    }
+
+    @Override
+    public void reset() {
+        animation.jumpTo(Duration.ZERO);
+        animation.stop();
+
+        world.reset();
+        animation.setRate(world.getGame().getSpeed());
+        inputHandler.resetInput();
+
+        gameView.drawGrid();
+        paused = false;
+        gameView.hidePauseMenu();
         beginCountdown();
     }
 
@@ -199,6 +116,7 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
     }
 
     /** Opens the pause box, or closes it if it is already open. */
+    @Override
     public void togglePause() {
         if (paused) {
             onResume();
@@ -215,6 +133,7 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
         gameView.showPauseMenu();
     }
 
+    @Override
     public boolean isPaused() {
         return paused;
     }
@@ -236,15 +155,33 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
         animation.stop();
         countdownTimer.stop();
 
-        Stage gameStage = viewManager.getGameStage();
-        gameStage.setFullScreen(false);                        // leave fullscreen first
+        stage.setFullScreen(false);                            // leave fullscreen first
         viewManager.getPrimaryStage().setFullScreen(false);    // the menu must never be fullscreen
         viewManager.getPrimaryStage().show();
-        gameStage.close();
+        stage.close();
     }
 
     @Override
     public void onExit() {
         Platform.exit();
+    }
+
+    @Override
+    public void setFullscreen(boolean full) {
+        gameView.scaleToFullscreen(full, stage);
+    }
+
+    @Override
+    public void toggleMute() {
+        soundManager.toggleMute();
+    }
+
+    @Override
+    public void setGameSpeed(double speed) {
+        animation.setRate(speed);
+    }
+
+    public InputHandler getInputHandler() {
+        return inputHandler;
     }
 }

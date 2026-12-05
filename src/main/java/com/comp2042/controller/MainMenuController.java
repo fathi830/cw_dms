@@ -1,6 +1,8 @@
 package com.comp2042.controller;
 
 import com.comp2042.Main;
+import com.comp2042.audio.SoundManager;
+import com.comp2042.model.GameWorld;
 import com.comp2042.model.level.CustomLevel;
 import com.comp2042.model.level.Difficulty;
 import com.comp2042.model.Game;
@@ -38,6 +40,7 @@ public class MainMenuController implements CustomLevelActions {
     private CustomLevelMenu customMenu;
     private final ViewManager viewManager = Main.getViewManager();
     private final HighScore highScore = new HighScore();
+    private final SoundManager soundManager = new SoundManager();
 
     @FXML
     private Label easyDescLabel;
@@ -200,42 +203,14 @@ public class MainMenuController implements CustomLevelActions {
 
     private Scene buildGameScene(Stage gameStage, LevelSettings level) {
         Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, level, highScore);
-        Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight(), game.getObstacleRule());
-        Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
-        Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
-        obstacle.placeStartObstacles(snake, coin);
+        GameWorld world = new GameWorld(game);
+        GameView gameView = new GameView(world);
+        GameController controller = new GameController(world, gameView, soundManager, gameStage, viewManager);
 
-        PoisonField poisonField = new PoisonField(game.getWidth(), game.getHeight(), game.getPoisonRule());
-
-        GameView gameView = new GameView(game, poisonField);
-        GameController controller = new GameController(snake, coin, game, gameView, obstacle, poisonField, gameStage, viewManager);
-        gameStage.setOnShown(event -> controller.beginGame());
-
-        StackPane gamePane = new StackPane();
-        Scene gameScene = new Scene(gamePane,
-                game.getWidth() * gameView.getCellSize(),
-                game.getHeight() * gameView.getCellSize()
-        );
-
+        Scene gameScene = gameView.createScene(controller);
         gameScene.setOnKeyPressed(controller.getInputHandler()::handle);
         gameScene.setOnKeyReleased(controller.getInputHandler()::handleRelease);
-
-        gameView.makeScene(gameScene, snake, coin, controller);
-
-        gamePane.getChildren().addAll(
-                gameView.getGridCanvas(),
-                gameView.getGameOverLabel(),
-                gameView.getGameWonLabel(),
-                gameView.getHighScoreLabel(),
-                gameView.getStatsBox(),
-                gameView.getCountdownLabel(),
-                gameView.getPauseMenu()
-        );
-        gamePane.setPadding(new Insets(20));
-        gamePane.setAlignment(gameView.getGameOverLabel(), Pos.TOP_CENTER);
-        gamePane.setAlignment(gameView.getGameWonLabel(), Pos.TOP_CENTER);
-        gamePane.setAlignment(gameView.getHighScoreLabel(), Pos.BOTTOM_LEFT);
-        gamePane.setAlignment(gameView.getStatsBox(), Pos.BOTTOM_RIGHT);
+        gameStage.setOnShown(event -> controller.beginGame());
         return gameScene;
     }
 }
