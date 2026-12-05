@@ -1,11 +1,11 @@
 package com.comp2042.controller;
 
 import com.comp2042.Main;
-import com.comp2042.model.CustomLevel;
-import com.comp2042.model.Difficulty;
+import com.comp2042.model.level.CustomLevel;
+import com.comp2042.model.level.Difficulty;
 import com.comp2042.model.Game;
 import com.comp2042.model.HighScore;
-import com.comp2042.model.LevelSettings;
+import com.comp2042.model.level.LevelSettings;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
 import com.comp2042.model.coins.Coin;

@@ -1,6 +1,7 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coins.Coin;
+import com.comp2042.model.level.ObstacleRule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;

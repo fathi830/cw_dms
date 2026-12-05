@@ -1,4 +1,4 @@
-package com.comp2042.model;
+package com.comp2042.model.level;
 
 /** Tells when poison coins may appear on the board. */
 public enum PoisonRule {

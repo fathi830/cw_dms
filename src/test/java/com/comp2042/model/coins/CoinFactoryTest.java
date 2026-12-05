@@ -1,10 +1,10 @@
 package com.comp2042.model.coins;
 
-import com.comp2042.model.CustomLevel;
-import com.comp2042.model.Difficulty;
+import com.comp2042.model.level.CustomLevel;
+import com.comp2042.model.level.Difficulty;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
-import com.comp2042.model.PoisonRule;
+import com.comp2042.model.level.PoisonRule;
 import com.comp2042.model.Snake;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
