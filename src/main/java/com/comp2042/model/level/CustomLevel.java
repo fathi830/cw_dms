@@ -13,16 +13,29 @@ public class CustomLevel implements LevelSettings {
     private final double speed;
     private final PoisonRule poisonRule;
     private final boolean blinkingObstacles;
+    private final boolean powerUps;
+
+    /**
+     * Creates a level with power-ups on.
+     *
+     * @param speed             steps per second, from MIN_SPEED to MAX_SPEED
+     * @param poisonRule        when poison may appear
+     * @param blinkingObstacles true for hidden, blinking and moving obstacles
+     */
+    public CustomLevel(double speed, PoisonRule poisonRule, boolean blinkingObstacles) {
+        this(speed, poisonRule, blinkingObstacles, true);
+    }
 
     /**
      * Creates a level with the chosen settings.
      *
      * @param speed             steps per second, from MIN_SPEED to MAX_SPEED
-     * @param poisonRule        when poison may appear
+     * @param poisonRule        when poison may appear (ignored if power-ups are off)
      * @param blinkingObstacles true for hidden, blinking and moving obstacles
+     * @param powerUps          true if special coins can appear, false for red coins only
      * @throws IllegalArgumentException if the speed is outside the allowed range
      */
-    public CustomLevel(double speed, PoisonRule poisonRule, boolean blinkingObstacles) {
+    public CustomLevel(double speed, PoisonRule poisonRule, boolean blinkingObstacles, boolean powerUps) {
         if (speed < MIN_SPEED || speed > MAX_SPEED) {
             throw new IllegalArgumentException(
                     "speed must be from " + MIN_SPEED + " to " + MAX_SPEED + " but was " + speed);
@@ -30,11 +43,13 @@ public class CustomLevel implements LevelSettings {
         this.speed = speed;
         this.poisonRule = Objects.requireNonNull(poisonRule, "poisonRule");
         this.blinkingObstacles = blinkingObstacles;
+        this.powerUps = powerUps;
     }
 
     @Override
     public String getName() {
-        return "CUSTOM speed=" + speed + " poison=" + poisonRule + " blinking=" + blinkingObstacles;
+        return "CUSTOM speed=" + speed + " power-ups=" + powerUps
+                + " poison=" + getPoisonRule() + " blinking=" + blinkingObstacles;
     }
 
     @Override
@@ -59,6 +74,9 @@ public class CustomLevel implements LevelSettings {
 
     @Override
     public PoisonRule getPoisonRule() {
+        if (!powerUps) {
+            return PoisonRule.NONE;      // no special coins, so no poison either
+        }
         return poisonRule;
     }
 
@@ -68,5 +86,10 @@ public class CustomLevel implements LevelSettings {
             return ObstacleRule.MEMORY;
         }
         return ObstacleRule.NONE;
+    }
+
+    @Override
+    public boolean hasPowerUps() {
+        return powerUps;
     }
 }
