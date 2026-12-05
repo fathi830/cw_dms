@@ -1,4 +1,4 @@
-# Snake Game – COMP2042 Coursework (Software Maintenance and Extension)
+# Snake Game – COMP2042 Coursework
 
 **Student:** Muhammad Fathi Bin Ahmad @ Ahmad Nasir **Student ID:** 20814284
 
