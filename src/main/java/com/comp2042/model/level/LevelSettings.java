@@ -51,4 +51,11 @@ public interface LevelSettings {
      * @return the obstacle rule
      */
     ObstacleRule getObstacleRule();
+
+    /**
+     * Tells if special coins can appear.
+     *
+     * @return true if power-ups are on, false if there is only the red coin
+     */
+    boolean hasPowerUps();
 }

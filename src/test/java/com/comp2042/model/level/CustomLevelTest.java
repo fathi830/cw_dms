@@ -65,4 +65,35 @@ class CustomLevelTest {
         assertNotEquals(first.getName(), otherPoison.getName());
         assertNotEquals(first.getName(), otherBlinking.getName());
     }
+
+    @Test
+    void powerUps_areOnByDefaultAndCanBeTurnedOff() {
+        assertTrue(new CustomLevel(10, PoisonRule.NONE, false).hasPowerUps());
+        assertTrue(new CustomLevel(10, PoisonRule.NONE, false, true).hasPowerUps());
+        assertFalse(new CustomLevel(10, PoisonRule.NONE, false, false).hasPowerUps());
+    }
+
+    @Test
+    void withoutPowerUps_poisonIsOffWhateverWasChosen() {
+        CustomLevel level = new CustomLevel(10, PoisonRule.ALWAYS, false, false);
+
+        assertEquals(PoisonRule.NONE, level.getPoisonRule());
+    }
+
+    @Test
+    void withPowerUps_poisonRuleIsWhatThePlayerChose() {
+        CustomLevel level = new CustomLevel(10, PoisonRule.WITH_OBSTACLES, false, true);
+
+        assertEquals(PoisonRule.WITH_OBSTACLES, level.getPoisonRule());
+    }
+
+    @Test
+    void name_changesWithPowerUps_butIgnoresThePoisonChoiceWhenTheyAreOff() {
+        CustomLevel on = new CustomLevel(10, PoisonRule.NONE, false, true);
+        CustomLevel off = new CustomLevel(10, PoisonRule.NONE, false, false);
+        CustomLevel offOtherPoison = new CustomLevel(10, PoisonRule.ALWAYS, false, false);
+
+        assertNotEquals(on.getName(), off.getName());
+        assertEquals(off.getName(), offOtherPoison.getName());   // the same level, so the same high score
+    }
 }

@@ -60,4 +60,11 @@ class DifficultyTest {
         assertEquals("EASY", Difficulty.EASY.getName());
         assertEquals("EXTREME", Difficulty.EXTREME.getName());
     }
+
+    @Test
+    void allFixedLevels_havePowerUps() {
+        for (Difficulty level : Difficulty.values()) {
+            assertTrue(level.hasPowerUps());
+        }
+    }
 }

@@ -66,4 +66,9 @@ public enum Difficulty implements LevelSettings {
     public String getName() {
         return name();
     }
+
+    @Override
+    public boolean hasPowerUps() {
+        return true;
+    }
 }

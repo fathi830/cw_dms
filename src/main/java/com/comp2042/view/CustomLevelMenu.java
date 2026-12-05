@@ -25,6 +25,7 @@ public class CustomLevelMenu extends VBox {
     private final Spinner<Integer> speedSpinner = new Spinner<>(CustomLevel.MIN_SPEED, CustomLevel.MAX_SPEED, DEFAULT_SPEED);
     private final ChoiceBox<String> poisonChoice = new ChoiceBox<>();
     private final CheckBox blinkingBox = new CheckBox("Blinking obstacles");
+    private final CheckBox powerUpBox = new CheckBox("Power-up coins");
 
     /**
      * Builds the box with the settings.
@@ -50,6 +51,10 @@ public class CustomLevelMenu extends VBox {
 
         blinkingBox.setStyle(TEXT_STYLE);
 
+        powerUpBox.setStyle(TEXT_STYLE);
+        powerUpBox.setSelected(true);                                           // on by default
+        poisonChoice.disableProperty().bind(powerUpBox.selectedProperty().not());   // no power-ups, no poison choice
+
         Button startButton = createButton("Start");
         startButton.setOnAction(event -> actions.onStartCustom(readChoices()));
 
@@ -61,9 +66,11 @@ public class CustomLevelMenu extends VBox {
 
         getChildren().addAll(title,
                 createRow("Speed", speedSpinner),
+                powerUpBox,
                 createRow("Poison", poisonChoice),
                 blinkingBox,
-                buttons);
+                buttons
+        );
     }
 
     /**
@@ -73,7 +80,12 @@ public class CustomLevelMenu extends VBox {
      */
     private CustomLevel readChoices() {
         PoisonRule poison = POISON_CHOICES[poisonChoice.getSelectionModel().getSelectedIndex()];
-        return new CustomLevel(speedSpinner.getValue(), poison, blinkingBox.isSelected());
+        return new CustomLevel(
+                speedSpinner.getValue(),
+                poison,
+                blinkingBox.isSelected(),
+                powerUpBox.isSelected()
+        );
     }
 
     /**

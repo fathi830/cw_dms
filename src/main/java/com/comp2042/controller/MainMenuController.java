@@ -28,7 +28,8 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-/** Controls the main menu:
+/**
+ * Controls the main menu:
  * it starts a game for the chosen level and shows the description of each level.
  */
 public class MainMenuController implements CustomLevelActions {
@@ -38,7 +39,6 @@ public class MainMenuController implements CustomLevelActions {
     private static final double MENU_SNAKE_X = 470.0;
     private static final double CUSTOM_MENU_X = 185.0;
     private static final double CUSTOM_MENU_Y = 110.0;
-    private static final boolean POWER_UP = true;
 
     private CustomLevelMenu customMenu;
     private final ViewManager viewManager = Main.getViewManager();
@@ -253,7 +253,7 @@ public class MainMenuController implements CustomLevelActions {
      * @return the scene for the game window
      */
     private Scene buildGameScene(Stage gameStage, LevelSettings level) {
-        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, level, highScore);
+        Game game = new Game(X_VALUE, Y_VALUE, level.hasPowerUps(), level, highScore);
         GameWorld world = new GameWorld(game);
         GameView gameView = new GameView(world);
         GameController controller = new GameController(world, gameView, soundManager, gameStage, viewManager);
