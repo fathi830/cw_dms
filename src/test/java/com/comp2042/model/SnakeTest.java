@@ -239,6 +239,31 @@ class SnakeTest {
         assertEquals(size, snake.getBody().size());
     }
 
+    @Test
+    void moveIntoWall_doesNotLeaveAnExtraBodyPiece() {
+        for (int i = 0; i < snake.getHead().x; i++) {
+            snake.move(Direction.LEFT);
+        }
+        int bodyBefore = snake.getBody().size();
+
+        snake.move(Direction.LEFT);          // crash into the wall
+
+        assertTrue(snake.isDead());
+        assertEquals(bodyBefore, snake.getBody().size());
+    }
+
+    @Test
+    void moveIntoObstacle_doesNotLeaveAnExtraBodyPiece() {
+        Point head = snake.getHead();
+        obstacle.add(new Point(head.x - 1, head.y));
+        int bodyBefore = snake.getBody().size();
+
+        snake.move(Direction.LEFT);
+
+        assertTrue(snake.isDead());
+        assertEquals(bodyBefore, snake.getBody().size());
+    }
+
     private void grow(Direction dir) {
         snake.move(dir);
     }
