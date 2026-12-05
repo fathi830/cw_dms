@@ -34,11 +34,20 @@ import javafx.stage.Stage;
  */
 public class MainMenuController implements CustomLevelActions {
 
+    /** The width of game window */
     private static final int X_VALUE = 20;
-    private static final int Y_VALUE = 20;
+
+    /** The height of game window */
+    private static final int Y_VALUE = 40;
+
+    /** The distance between end of window (left) and the main menu snake  */
     private static final double MENU_SNAKE_X = 470.0;
+
+    /** The distance between end of window (left) and the start of custom box */
     private static final double CUSTOM_MENU_X = 185.0;
-    private static final double CUSTOM_MENU_Y = 110.0;
+
+    /** The distance between top of window and top of custom box */
+    private static final double CUSTOM_MENU_Y = 100.0;
 
     private CustomLevelMenu customMenu;
     private final ViewManager viewManager = Main.getViewManager();

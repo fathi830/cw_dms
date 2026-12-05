@@ -3,6 +3,7 @@ package com.comp2042.model;
 import com.comp2042.model.coins.Coin;
 import com.comp2042.model.coins.PoisonCoin;
 import com.comp2042.model.coins.PoisonField;
+import com.comp2042.model.level.CustomLevel;
 import com.comp2042.model.level.Difficulty;
 import com.comp2042.model.level.PoisonRule;
 import org.junit.jupiter.api.BeforeEach;
@@ -164,5 +165,18 @@ class GameWorldTest {
                 return new Point(x, y);
             }
         };
+    }
+
+    @Test
+    void customLevelWithWrapping_snakeCrossesTheWallAndStaysAlive() {
+        CustomLevel wrapLevel = new CustomLevel(10, PoisonRule.NONE, false, false, true);
+        Game wrapGame = new Game(SIZE, SIZE, false, wrapLevel);
+        GameWorld world = new GameWorld(wrapGame);
+
+        for (int i = 0; i < 3 * SIZE; i++) {         // three times across the board
+            world.step(Direction.LEFT, IGNORE_SPEED);
+        }
+
+        assertFalse(world.isFinished());             // with walls, the snake would have died
     }
 }

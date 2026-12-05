@@ -96,4 +96,20 @@ class CustomLevelTest {
         assertNotEquals(on.getName(), off.getName());
         assertEquals(off.getName(), offOtherPoison.getName());   // the same level, so the same high score
     }
+
+    @Test
+    void walls_areOnByDefaultAndCanBeTurnedIntoWrapping() {
+        assertFalse(new CustomLevel(10, PoisonRule.NONE, false).isNoBorder());
+        assertFalse(new CustomLevel(10, PoisonRule.NONE, false, true).isNoBorder());
+        assertFalse(new CustomLevel(10, PoisonRule.NONE, false, true, false).isNoBorder());
+        assertTrue(new CustomLevel(10, PoisonRule.NONE, false, true, true).isNoBorder());
+    }
+
+    @Test
+    void name_changesWithWrapping() {
+        CustomLevel walls = new CustomLevel(10, PoisonRule.NONE, false, true, false);
+        CustomLevel wrap = new CustomLevel(10, PoisonRule.NONE, false, true, true);
+
+        assertNotEquals(walls.getName(), wrap.getName());
+    }
 }

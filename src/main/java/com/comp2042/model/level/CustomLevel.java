@@ -14,9 +14,11 @@ public class CustomLevel implements LevelSettings {
     private final PoisonRule poisonRule;
     private final boolean blinkingObstacles;
     private final boolean powerUps;
+    private final boolean noBorder;
+
 
     /**
-     * Creates a level with power-ups on.
+     * Creates a level with power-ups on and walls on.
      *
      * @param speed             steps per second, from MIN_SPEED to MAX_SPEED
      * @param poisonRule        when poison may appear
@@ -27,15 +29,29 @@ public class CustomLevel implements LevelSettings {
     }
 
     /**
+     * Creates a level with walls on.
+     *
+     * @param speed             steps per second, from MIN_SPEED to MAX_SPEED
+     * @param poisonRule        when poison may appear (ignored if power-ups are off)
+     * @param blinkingObstacles true for hidden, blinking and moving obstacles
+     * @param powerUps          true if special coins can appear, false for red coins only
+     */
+    public CustomLevel(double speed, PoisonRule poisonRule, boolean blinkingObstacles, boolean powerUps) {
+        this(speed, poisonRule, blinkingObstacles, powerUps, false);
+    }
+
+    /**
      * Creates a level with the chosen settings.
      *
      * @param speed             steps per second, from MIN_SPEED to MAX_SPEED
      * @param poisonRule        when poison may appear (ignored if power-ups are off)
      * @param blinkingObstacles true for hidden, blinking and moving obstacles
      * @param powerUps          true if special coins can appear, false for red coins only
+     * @param noBorder          true if the snake goes through the walls and comes out on the other side
      * @throws IllegalArgumentException if the speed is outside the allowed range
      */
-    public CustomLevel(double speed, PoisonRule poisonRule, boolean blinkingObstacles, boolean powerUps) {
+    public CustomLevel(double speed, PoisonRule poisonRule, boolean blinkingObstacles,
+                       boolean powerUps, boolean noBorder) {
         if (speed < MIN_SPEED || speed > MAX_SPEED) {
             throw new IllegalArgumentException(
                     "speed must be from " + MIN_SPEED + " to " + MAX_SPEED + " but was " + speed);
@@ -44,12 +60,14 @@ public class CustomLevel implements LevelSettings {
         this.poisonRule = Objects.requireNonNull(poisonRule, "poisonRule");
         this.blinkingObstacles = blinkingObstacles;
         this.powerUps = powerUps;
+        this.noBorder = noBorder;
     }
 
     @Override
     public String getName() {
         return "CUSTOM speed=" + speed + " power-ups=" + powerUps
-                + " poison=" + getPoisonRule() + " blinking=" + blinkingObstacles;
+                + " poison=" + getPoisonRule() + " blinking=" + blinkingObstacles
+                + " wrap=" + noBorder;
     }
 
     @Override
@@ -59,7 +77,7 @@ public class CustomLevel implements LevelSettings {
 
     @Override
     public boolean isNoBorder() {
-        return false;
+        return noBorder;
     }
 
     @Override
