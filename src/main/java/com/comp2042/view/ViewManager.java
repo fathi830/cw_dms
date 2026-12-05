@@ -11,23 +11,23 @@ import java.io.IOException;
 
 public class ViewManager {
 
-    private Stage primaryStage = new Stage();
-    private AnchorPane root;
+    private final Stage primaryStage = new Stage();
 
     private Stage gameStage;
 
-    private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
+    private final Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
 
     public ViewManager() {
     }
 
     public void initializeMainMenu() {
+        AnchorPane root;
         try {
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(Main.class.getResource("/resources/views/MainMenu.fxml"));
             root = loader.load();
         } catch (IOException exception) {
-            exception.printStackTrace();
+            throw new IllegalStateException("Cannot load MainMenu.fxml", exception);
         }
 
         Scene mainScene = new Scene(root);

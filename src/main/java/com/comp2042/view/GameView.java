@@ -2,9 +2,9 @@ package com.comp2042.view;
 
 import com.comp2042.model.Game;
 import com.comp2042.model.GameObserver;
-import com.comp2042.model.coins.Coin;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
+import com.comp2042.model.coins.Coin;
 import com.comp2042.model.coins.PoisonCoin;
 import com.comp2042.model.coins.PoisonField;
 import javafx.geometry.Pos;
@@ -14,15 +14,9 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
+import javafx.scene.paint.Color;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
-
-import java.awt.*;
-import java.util.HashMap;
-import java.util.Map;
 
 public class GameView implements GameObserver {
     private static final double GAME_OVER_FONT_SIZE = 30;
@@ -35,7 +29,6 @@ public class GameView implements GameObserver {
 
     private final CoinRenderer coinRenderer = new CoinRenderer();
     private final ObstacleRenderer obstacleRenderer = new ObstacleRenderer();
-    private final Map<String, Image> coinImageCache = new HashMap<>();
 
     private Label coinsEatenLabel;
     private Label highScoreLabel;
@@ -46,13 +39,13 @@ public class GameView implements GameObserver {
     private Label gameOverLabel;
     private Label gameWonLabel;
     private Label scoreLabel;
-    private Game game;
+    private final Game game;
     private double initX;
     private double initY;
     private double fullScale = 1;
-    private boolean fullsize = false;
-    private SnakeRenderer snakeRenderer;
-    private PoisonField poisonField;
+    private boolean fullSize = false;
+    private final SnakeRenderer snakeRenderer;
+    private final PoisonField poisonField;
     private PauseMenu pauseMenu;
     private Label countdownLabel;
 
@@ -65,8 +58,7 @@ public class GameView implements GameObserver {
     }
 
     public void makeScene(Scene scene, Snake snake, Coin coin, PauseActions pauseActions) {
-        Scene gameScene = scene;
-        gridCanvas = new Canvas(gameScene.getWidth(), gameScene.getHeight());
+        gridCanvas = new Canvas(scene.getWidth(), scene.getHeight());
         initX = scene.getWidth();
         initY = scene.getHeight();
         gc = gridCanvas.getGraphicsContext2D();
@@ -112,13 +104,13 @@ public class GameView implements GameObserver {
         pauseMenu = new PauseMenu(pauseActions);
     }
 
-    public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snake, Coin coin) {
-        primaryStage.setFullScreen(fullScreen);
+    public void scaleToFullscreen(boolean fullScreen, Stage gameStage, Obstacle obstacle, Snake snake, Coin coin) {
+        gameStage.setFullScreen(fullScreen);
 
         double heightScaling = Screen.getPrimary().getVisualBounds().getHeight() / initY;
         double widthScaling = Screen.getPrimary().getVisualBounds().getWidth() / initX;
 
-        if (fullScreen && !fullsize) {
+        if (fullScreen && !fullSize) {
             if (heightScaling < widthScaling) {
                 fullScale = heightScaling;
             } else {
@@ -126,20 +118,16 @@ public class GameView implements GameObserver {
             }
             gridCanvas.setWidth(gridCanvas.getWidth() * fullScale);
             gridCanvas.setHeight(gridCanvas.getHeight() * fullScale);
-            fullsize = true;
+            fullSize = true;
         } else if (!fullScreen) {
             fullScale = 1;
             gridCanvas.setWidth(initX);
             gridCanvas.setHeight(initY);
-            fullsize = false;
+            fullSize = false;
         }
 
-        gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
-        gameWonLabel.setFont(new Font("Arial", 25 * fullScale));
         scaleLabels();
         drawGrid(coin, snake, obstacle);
-
-
     }
 
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
@@ -273,9 +261,4 @@ public class GameView implements GameObserver {
     public Label getScoreLabel() {
         return scoreLabel;
     }
-
-    private javafx.scene.image.Image getCoinImage(Coin coin) {
-        return coinImageCache.computeIfAbsent(coin.getImagePath(), Image::new);
-    }
-
 }

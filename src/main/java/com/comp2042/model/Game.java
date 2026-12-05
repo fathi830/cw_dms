@@ -4,19 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/** The state and the rules of one game: score, coins eaten and the level. */
 public class Game {
     private static final int COINS_PER_SPEED_UP = 5;
-    private static final double MAX_SPEED = 25.0;
 
-    private int width;
-    private int height;
-    private int coinsEaten;
-    private int scorePoints;
-    private boolean powerUp;
-    private boolean noBorder;
+    private final int width;
+    private final int height;
+    private final boolean powerUp;
+    private final boolean noBorder;
     private final LevelSettings level;
     private final HighScore highScore;
     private final List<GameObserver> observers = new ArrayList<>();
+    private int coinsEaten;
+    private int scorePoints;
+    private boolean gameOver = false;
 
     public Game(int x, int y, boolean powerUp, LevelSettings level) {
         this(x, y, powerUp, level, new HighScore());
@@ -34,12 +35,11 @@ public class Game {
     /**
      * Returns the current speed. In levels with a speed step it grows with the coins eaten.
      *
-     * @return the speed, never more than MAX_SPEED
+     * @return the speed
      */
     public double getSpeed() {
         int speedUps = coinsEaten / COINS_PER_SPEED_UP;      // whole number: 7 / 5 = 1
-        double current = level.getSpeed() + speedUps * level.getSpeedStep();
-        return Math.min(current, MAX_SPEED);
+        return level.getSpeed() + speedUps * level.getSpeedStep();
     }
 
     public int getWidth() {
@@ -83,8 +83,9 @@ public class Game {
         coinsEaten = 0;
         scorePoints = 0;
         notifyScoreChanged();
+        notifyCoinsEatenChanged();
         notifyGameWon();
-        notifyGameOver(false);
+        setGameOver(false);
     }
 
     public void addPoints(int n) {
@@ -130,10 +131,19 @@ public class Game {
         }
     }
 
-    public void notifyGameOver(boolean isOver) {
+    /** Sets the game over state. The observers are told only when it changes. */
+    public void setGameOver(boolean isOver) {
+        if (gameOver == isOver) {
+            return;
+        }
+        gameOver = isOver;
         for (GameObserver o : observers) {
             o.onGameOver(isOver);
         }
+    }
+
+    public boolean isGameOver() {
+        return gameOver;
     }
 
     public int getHighScore() {

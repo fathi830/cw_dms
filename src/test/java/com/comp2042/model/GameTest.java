@@ -45,83 +45,36 @@ class GameTest {
     }
 
     @Test
-    void constructor_withNullDifficulty_throwsException() {
+    void constructor_withNullLevel_throwsException() {
         assertThrows(NullPointerException.class,
                 () -> new Game(GRID_W, GRID_H, true, null));
     }
 
     @Test
     void addPointsAndResetScore_updatesPointsAndNotifiesObserver() {
-        AtomicInteger latestScore = new AtomicInteger(-1);
-        game.addObserver(new GameObserver() {
-            @Override
-            public void onScoreChanged(int newScore) {
-                latestScore.set(newScore);
-            }
-
-            @Override
-            public void onGameWon(boolean won) {
-            }
-
-            @Override
-            public void onGameOver(boolean isOver) {
-            }
-
-            @Override
-            public void onCoinsEatenChanged(int coinsEaten) {
-
-            }
-
-            @Override
-            public void onHighScoreChanged(int highScore) {
-
-            }
-        });
+        RecordingObserver observer = new RecordingObserver();
+        game.addObserver(observer);
 
         game.addPoints(15);
         assertEquals(15, game.getScorePoints());
-        assertEquals(15, latestScore.get());
+        assertEquals(15, observer.lastScore);
 
         game.resetScore();
         assertEquals(0, game.getScorePoints());
-        assertEquals(0, latestScore.get());
+        assertEquals(0, observer.lastScore);
     }
 
     @Test
-    void gameWon_triggersWhenScoreReachesMaxScore() {
-        int goal = Difficulty.NORMAL.getCoinsToWin();
-        AtomicBoolean wonFlag = new AtomicBoolean(false);
-        game.addObserver(new GameObserver() {
-            @Override
-            public void onScoreChanged(int newScore) {
-            }
+    void gameWon_triggersWhenCoinsReachTheGoal() {
+        RecordingObserver observer = new RecordingObserver();
+        game.addObserver(observer);
 
-            @Override
-            public void onGameWon(boolean won) {
-                wonFlag.set(won);
-            }
-
-            @Override
-            public void onGameOver(boolean isOver) {
-            }
-
-            @Override
-            public void onCoinsEatenChanged(int coinsEaten) {
-
-            }
-
-            @Override
-            public void onHighScoreChanged(int highScore) {
-
-            }
-        });
-
-        for (int i = 0; i < goal; i++) {
+        for (int i = 0; i < Difficulty.NORMAL.getCoinsToWin(); i++) {
             game.incCoinsEaten();
         }
 
         assertTrue(game.gameWon());
-        assertTrue(wonFlag.get());
+        assertTrue(observer.won);
     }
 
     @Test
@@ -209,22 +162,13 @@ class GameTest {
 
     @Test
     void incCoinsEaten_notifiesObserver() {
-        AtomicInteger latestCoins = new AtomicInteger(-1);
-        game.addObserver(new GameObserver() {
-            @Override public void onScoreChanged(int newScore) { }
-            @Override public void onGameWon(boolean won) { }
-            @Override public void onGameOver(boolean isOver) { }
-            @Override public void onHighScoreChanged(int highScore) { }
-            @Override
-            public void onCoinsEatenChanged(int coinsEaten) {
-                latestCoins.set(coinsEaten);
-            }
-        });
+        RecordingObserver observer = new RecordingObserver();
+        game.addObserver(observer);
 
         game.incCoinsEaten();
         game.incCoinsEaten();
 
-        assertEquals(2, latestCoins.get());
+        assertEquals(2, observer.lastCoins);
     }
 
     @Test
@@ -250,12 +194,12 @@ class GameTest {
     }
 
     @Test
-    void getSpeed_isCappedAtMaxSpeed() {
+    void getSpeed_onExtreme_stopsGrowingWhenTheGoalIsReached() {
         Game extreme = new Game(20, 20, true, Difficulty.EXTREME);
 
-        for (int i = 0; i < 400; i++) extreme.incCoinsEaten();
+        for (int i = 0; i < 400; i++) extreme.incCoinsEaten();      // far more than the goal
 
-        assertEquals(22.0, extreme.getSpeed(), 0.0001);
+        assertEquals(22.0, extreme.getSpeed(), 0.0001);             // 16 + 8 speed-ups * 0.75
     }
 
     @Test
@@ -314,5 +258,35 @@ class GameTest {
     @Test
     void addCoinsEaten_withNegativeAmount_throwsException() {
         assertThrows(IllegalArgumentException.class, () -> game.addCoinsEaten(-1));
+    }
+
+    @Test
+    void resetScore_tellsObserversThatCoinsAreBackToZero() {
+        RecordingObserver observer = new RecordingObserver();
+        game.addObserver(observer);
+        game.incCoinsEaten();
+        assertEquals(1, observer.lastCoins);
+
+        game.resetScore();
+
+        assertEquals(0, observer.lastCoins);       // before the fix, the label kept the old number
+    }
+
+    @Test
+    void setGameOver_tellsObserversOnlyWhenTheValueChanges() {
+        RecordingObserver observer = new RecordingObserver();
+        game.addObserver(observer);
+
+        game.setGameOver(true);
+        game.setGameOver(true);
+        game.setGameOver(true);
+
+        assertEquals(1, observer.gameOverCalls);
+        assertTrue(observer.gameOver);
+        assertTrue(game.isGameOver());
+
+        game.resetScore();                          // starts a new game
+        assertFalse(game.isGameOver());
+        assertEquals(2, observer.gameOverCalls);
     }
 }

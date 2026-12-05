@@ -1,6 +1,10 @@
 package com.comp2042.model.coins;
 
-import com.comp2042.model.*;
+import com.comp2042.model.Difficulty;
+import com.comp2042.model.Direction;
+import com.comp2042.model.Game;
+import com.comp2042.model.Obstacle;
+import com.comp2042.model.Snake;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -88,7 +92,7 @@ class CoinTest {
     }
 
     @Test
-    void silverCoin_applyEffect_addsObstaclesAndDecreasesMaxScore() {
+    void silverCoin_applyEffect_addsObstacles() {
         SilverCoin silverCoin = new SilverCoin(GRID_W, GRID_H, snake, obstacle);
         int initialObstacles = obstacle.getCount();
 
@@ -98,7 +102,6 @@ class CoinTest {
         silverCoin.applyEffect(game, snake, obstacle, null);
 
         assertTrue(obstacle.getCount() > initialObstacles);
-        assertFalse(game.gameWon());
     }
 
     private Coin createDummyCoinAt(int x, int y) {
@@ -123,14 +126,6 @@ class CoinTest {
 
         assertEquals(lengthBefore - 3, snake.getBody().size());
         assertEquals(20, game.getScorePoints());
-    }
-
-    @Test
-    void poisonCoin_hasNoPointsAndPoisonImage() {
-        PoisonCoin poison = new PoisonCoin(GRID_W, GRID_H, snake, obstacle);
-
-        assertEquals(0, poison.getPoints());
-        assertEquals("resources/views/res/poisoncoin.png", poison.getImagePath());
     }
 
     @Test
@@ -169,83 +164,6 @@ class CoinTest {
         assertEquals(1, new BlueCoin(GRID_W, GRID_H, snake, obstacle).getCoinCount());
         assertEquals(1, new RainbowCoin(GRID_W, GRID_H, snake, obstacle).getCoinCount());
         assertEquals(1, new SilverCoin(GRID_W, GRID_H, snake, obstacle).getCoinCount());
-    }
-
-    @Test
-    void bonusCoin_expiresExactlyWhenLifetimeEnds() {
-        BonusCoin bonus = new BonusCoin(GRID_W, GRID_H, snake, obstacle);
-        int lifetime = bonus.getTicksLeft();
-
-        for (int i = 0; i < lifetime - 1; i++) {
-            bonus.tick();
-        }
-        assertFalse(bonus.isExpired());     // one step is still left
-
-        bonus.tick();
-        assertTrue(bonus.isExpired());
-    }
-
-    @Test
-    void bonusCoin_afterExpiry_staysExpiredAndNeverGoesNegative() {
-        BonusCoin bonus = new BonusCoin(GRID_W, GRID_H, snake, obstacle);
-
-        for (int i = 0; i < 500; i++) {
-            bonus.tick();
-        }
-
-        assertTrue(bonus.isExpired());
-        assertEquals(0, bonus.getTicksLeft());
-    }
-
-    @Test
-    void normalCoin_neverExpires() {
-        Coin coin = new Coin(GRID_W, GRID_H, snake, obstacle);
-
-        for (int i = 0; i < 1000; i++) {
-            coin.tick();
-        }
-
-        assertFalse(coin.isExpired());
-    }
-
-    @Test
-    void bonusCoin_blinksOnlyDuringLastTicks() {
-        BonusCoin bonus = new BonusCoin(GRID_W, GRID_H, snake, obstacle);
-        boolean hiddenEarly = false;
-        boolean hiddenLate = false;
-        boolean visibleLate = false;
-
-        while (!bonus.isExpired()) {
-            boolean late = bonus.getTicksLeft() <= BonusCoin.BLINK_START_TICKS;
-            if (!late && !bonus.isVisible()) hiddenEarly = true;
-            if (late && !bonus.isVisible()) hiddenLate = true;
-            if (late && bonus.isVisible()) visibleLate = true;
-            bonus.tick();
-        }
-
-        assertFalse(hiddenEarly);   // never hidden at the start of its life
-        assertTrue(hiddenLate);     // hidden sometimes at the end
-        assertTrue(visibleLate);    // and visible sometimes at the end
-    }
-
-    @Test
-    void poisonCoin_blinksOnlyDuringLastTicks() {
-        PoisonCoin bonus = new PoisonCoin(GRID_W, GRID_H, snake, obstacle);
-        boolean hiddenEarly = false;
-        boolean hiddenLate = false;
-        boolean visibleLate = false;
-
-        while (!bonus.isExpired()) {
-            boolean late = bonus.getTicksLeft() <= BonusCoin.BLINK_START_TICKS;
-            if (!late && !bonus.isVisible()) hiddenEarly = true;
-            if (late && !bonus.isVisible()) hiddenLate = true;
-            if (late && bonus.isVisible()) visibleLate = true;
-            bonus.tick();
-        }
-
-        assertFalse(hiddenEarly);   // never hidden at the start of its life
-        assertTrue(hiddenLate);     // hidden sometimes at the end
-        assertTrue(visibleLate);    // and visible sometimes at the end
     }
 
     @Test

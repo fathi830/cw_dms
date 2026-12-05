@@ -24,30 +24,37 @@ public enum Difficulty implements LevelSettings {
         this.obstacleRule = obstacleRule;
     }
 
+    @Override
     public double getSpeed() {
         return speed;
     }
 
+    @Override
     public boolean isNoBorder() {
         return noBorder;
     }
 
+    @Override
     public double getSpeedStep() {
         return speedStep;
     }
 
+    @Override
     public int getCoinsToWin() {
         return coinsToWin;
     }
 
+    @Override
     public PoisonRule getPoisonRule() {
         return poisonRule;
     }
 
+    @Override
     public ObstacleRule getObstacleRule() {
         return obstacleRule;
     }
 
+    @Override
     public String getName() {
         return name();
     }

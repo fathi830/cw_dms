@@ -4,7 +4,7 @@ import com.comp2042.model.Obstacle;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-import java.awt.Point;
+import java.awt.*;
 
 /** Draws the obstacles as black squares. */
 public class ObstacleRenderer {

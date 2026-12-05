@@ -1,6 +1,10 @@
 package com.comp2042.controller;
 
-import com.comp2042.model.*;
+import com.comp2042.model.Countdown;
+import com.comp2042.model.Game;
+import com.comp2042.model.Obstacle;
+import com.comp2042.model.Snake;
+import com.comp2042.model.SpeedControl;
 import com.comp2042.model.coins.Coin;
 import com.comp2042.model.coins.CoinFactory;
 import com.comp2042.model.coins.PoisonCoin;
@@ -13,13 +17,13 @@ import com.comp2042.view.ViewManager;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.application.Platform;
 
 import java.util.Random;
 
-public class GameController implements SpeedControl, PauseActions {
+public class GameController implements SpeedControl, PauseActions, GameCommands {
     private static final int COUNTDOWN_SECONDS = 3;
 
     private Snake snake;
@@ -68,7 +72,10 @@ public class GameController implements SpeedControl, PauseActions {
 
         snake.move(inputHandler.getDirection());
 
-        if (!snake.isDead()) {
+        if (snake.isDead()) {
+            soundManager.play(GameSound.GAME_OVER);
+            obstacle.reveal();                      // show what killed the snake
+        } else {
             if (snake.isOnCoin(coin)) {
                 handleCoinEaten();
                 if (game.gameWon()) {
@@ -90,19 +97,11 @@ public class GameController implements SpeedControl, PauseActions {
             }
             poisonField.tick();
             obstacle.tick(snake, coin);
-        } else {
-            soundManager.play(GameSound.GAME_OVER);
-            obstacle.reveal();                                // show what killed the snake
-            gameView.drawGrid(coin, snake, obstacle);
         }
 
         inputHandler.unlockInput();
-
-        if (!snake.isDead() || snake.hitSelf()) {
-            gameView.drawGrid(coin, snake, obstacle);
-        }
-
-        game.notifyGameOver(snake.isDead());
+        gameView.drawGrid(coin, snake, obstacle);
+        game.setGameOver(snake.isDead());
     }
 
     private void handleCoinEaten() {
@@ -172,14 +171,10 @@ public class GameController implements SpeedControl, PauseActions {
         soundManager.toggleMute();
     }
 
-    /** Plays the start sound. It is called once, when the game window opens. */
-    public void playStartSound() {
-        soundManager.play(GameSound.GAME_START);
-    }
-
     /** Called when the game window opens: plays the start sound and starts the countdown. */
     public void beginGame() {
         soundManager.play(GameSound.GAME_START);
+        gameView.drawGrid(coin, snake, obstacle);
         beginCountdown();
     }
 

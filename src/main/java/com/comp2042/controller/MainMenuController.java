@@ -1,33 +1,42 @@
 package com.comp2042.controller;
 
-import com.comp2042.model.*;
-import com.comp2042.model.coins.PoisonField;
-import com.comp2042.view.*;
 import com.comp2042.Main;
+import com.comp2042.model.CustomLevel;
+import com.comp2042.model.Difficulty;
+import com.comp2042.model.Game;
+import com.comp2042.model.HighScore;
+import com.comp2042.model.LevelSettings;
+import com.comp2042.model.Obstacle;
+import com.comp2042.model.Snake;
 import com.comp2042.model.coins.Coin;
+import com.comp2042.model.coins.PoisonField;
+import com.comp2042.view.CustomLevelActions;
+import com.comp2042.view.CustomLevelMenu;
+import com.comp2042.view.GameView;
+import com.comp2042.view.MenuSnakeAnimation;
+import com.comp2042.view.ViewManager;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import javafx.application.Platform;
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 
 public class MainMenuController implements CustomLevelActions {
 
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
     private static final double MENU_SNAKE_X = 470.0;
-    private static final double CUSTOM_MENU_X = 240.0;
-    private static final double CUSTOM_MENU_Y = 40.0;
+    private static final double CUSTOM_MENU_X = 185.0;
+    private static final double CUSTOM_MENU_Y = 110.0;
     private static final boolean POWER_UP = true;
 
     private CustomLevelMenu customMenu;
-    private Scene gameScene;
-    private ViewManager viewManager = Main.getViewManager();
+    private final ViewManager viewManager = Main.getViewManager();
     private final HighScore highScore = new HighScore();
 
     @FXML
@@ -195,18 +204,18 @@ public class MainMenuController implements CustomLevelActions {
         Stage gameStage = viewManager.getGameStage();
         gameStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         gameStage.setFullScreenExitHint("Press - to leave fullscreen");
-        launchSnake(gameStage, level);
+        Scene gameScene = buildGameScene(gameStage, level);
         gameStage.setScene(gameScene);
         viewManager.getPrimaryStage().close();
         gameStage.show();
     }
 
-    private void launchSnake(Stage gameStage, LevelSettings level) {
+    private Scene buildGameScene(Stage gameStage, LevelSettings level) {
         Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, level, highScore);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight(), game.getObstacleRule());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
-        obstacle.placeStartObstacles(snake, coin);     // new line, after the coin exists
+        obstacle.placeStartObstacles(snake, coin);
 
         PoisonField poisonField = new PoisonField(game.getWidth(), game.getHeight(), game.getPoisonRule());
 
@@ -215,12 +224,13 @@ public class MainMenuController implements CustomLevelActions {
         gameStage.setOnShown(event -> controller.beginGame());
 
         StackPane gamePane = new StackPane();
-        gameScene = new Scene(gamePane,
+        Scene gameScene = new Scene(gamePane,
                 game.getWidth() * gameView.getCellSize(),
                 game.getHeight() * gameView.getCellSize()
         );
 
         gameScene.setOnKeyPressed(controller.getInputHandler()::handle);
+        gameScene.setOnKeyReleased(controller.getInputHandler()::handleRelease);
 
         gameView.makeScene(gameScene, snake, coin, controller);
 
@@ -238,17 +248,6 @@ public class MainMenuController implements CustomLevelActions {
         gamePane.setAlignment(gameView.getGameWonLabel(), Pos.TOP_CENTER);
         gamePane.setAlignment(gameView.getHighScoreLabel(), Pos.BOTTOM_LEFT);
         gamePane.setAlignment(gameView.getStatsBox(), Pos.BOTTOM_RIGHT);
-    }
-
-    public ViewManager getViewManager() {
-        return viewManager;
-    }
-
-    public static int getxValue() {
-        return X_VALUE;
-    }
-
-    public static int getyValue() {
-        return Y_VALUE;
+        return gameScene;
     }
 }

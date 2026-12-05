@@ -9,7 +9,10 @@ import java.util.Random;
 /** Creates coins, sometimes a special coin when power-ups are on. */
 public class CoinFactory {
     private static final Random DEFAULT_RANDOM = new Random();
-    private static final int ROLL_RANGE = 13;   // the roll is a number from 0 to 15
+    private static final int ROLL_RANGE = 13;   // the roll is a number from 0 to 12
+
+    private CoinFactory() {
+    }
 
     public static Coin createCoin(Game game, Snake snake, Obstacle obstacle) {
         return createCoin(game, snake, obstacle, DEFAULT_RANDOM);
@@ -20,6 +23,7 @@ public class CoinFactory {
         int h = game.getHeight();
 
         if (game.isPowerUp()) {
+            boolean poisonAllowed = game.getPoisonRule().allows(!obstacle.isEmpty());
             int ran = random.nextInt(ROLL_RANGE);
             if (ran == 1) {
                 return new GoldCoin(w, h, snake, obstacle);
@@ -29,12 +33,11 @@ public class CoinFactory {
                 return new BlueCoin(w, h, snake, obstacle);
             } else if (ran == 4 && obstacle.isEmpty()) {
                 return new SilverCoin(w, h, snake, obstacle);
-            } else if (ran == 5) {
+            } else if (ran == 5 && poisonAllowed) {
                 return new PoisonCoin(w, h, snake, obstacle);
             } else if (ran == 6) {
                 return new BonusCoin(w, h, snake, obstacle);
-        }
-
+            }
         }
         return new Coin(w, h, snake, obstacle);
     }

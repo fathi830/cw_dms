@@ -120,10 +120,10 @@ class SnakeTest {
     @Test
     void movingIntoOwnBody_whenLongEnough_marksSnakeDead() {
         // Grow on every step so the tail never moves out of the way
-        moveAndGrow(Direction.LEFT);
-        moveAndGrow(Direction.LEFT);
-        moveAndGrow(Direction.UP);
-        moveAndGrow(Direction.RIGHT);
+        grow(Direction.LEFT);
+        grow(Direction.LEFT);
+        grow(Direction.UP);
+        grow(Direction.RIGHT);
         assertFalse(snake.isDead());
         assertTrue(snake.getBody().size() > 4);
 
@@ -136,8 +136,8 @@ class SnakeTest {
     @Test
     void shortSnake_turningBackOnItself_doesNotDie() {
         // Body is only 4 long here, below the self-collision threshold
-        moveAndGrow(Direction.UP);
-        moveAndGrow(Direction.RIGHT);
+        grow(Direction.UP);
+        grow(Direction.RIGHT);
         snake.move(Direction.DOWN);
 
         assertFalse(snake.isDead());
@@ -211,23 +211,10 @@ class SnakeTest {
         assertEquals(0, wrapSnake.getHead().x);
     }
 
-    private void moveAndGrow(Direction dir) {
-        snake.move(dir);
-    }
-
-    private Coin coinAt(int x, int y) {
-        return new Coin(GRID_W, GRID_H, snake, obstacle) {
-            @Override
-            public Point getPos() {
-                return new Point(x, y);
-            }
-        };
-    }
-
     @Test
     void shrink_removesOldestPiecesFromTail() {
-        moveAndGrow(Direction.UP);
-        moveAndGrow(Direction.UP);          // body has 3 pieces now
+        grow(Direction.UP);
+        grow(Direction.UP);          // body has 3 pieces now
 
         snake.shrink(2);
 
@@ -243,12 +230,51 @@ class SnakeTest {
 
     @Test
     void shrink_withZeroOrNegativeAmount_changesNothing() {
-        moveAndGrow(Direction.UP);
+        grow(Direction.UP);
         int size = snake.getBody().size();
 
         snake.shrink(0);
         snake.shrink(-3);
 
         assertEquals(size, snake.getBody().size());
+    }
+
+    @Test
+    void moveIntoWall_doesNotLeaveAnExtraBodyPiece() {
+        int stepsToEdge = snake.getHead().x;
+        for (int i = 0; i < stepsToEdge; i++) {
+            snake.move(Direction.LEFT);
+        }
+        int bodyBefore = snake.getBody().size();
+
+        snake.move(Direction.LEFT);
+
+        assertTrue(snake.isDead());
+        assertEquals(bodyBefore, snake.getBody().size());
+    }
+
+    @Test
+    void moveIntoObstacle_doesNotLeaveAnExtraBodyPiece() {
+        Point head = snake.getHead();
+        obstacle.add(new Point(head.x - 1, head.y));
+        int bodyBefore = snake.getBody().size();
+
+        snake.move(Direction.LEFT);
+
+        assertTrue(snake.isDead());
+        assertEquals(bodyBefore, snake.getBody().size());
+    }
+
+    private void grow(Direction dir) {
+        snake.move(dir);
+    }
+
+    private Coin coinAt(int x, int y) {
+        return new Coin(GRID_W, GRID_H, snake, obstacle) {
+            @Override
+            public Point getPos() {
+                return new Point(x, y);
+            }
+        };
     }
 }

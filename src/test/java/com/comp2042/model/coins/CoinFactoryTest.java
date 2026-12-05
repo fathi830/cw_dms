@@ -1,8 +1,10 @@
 package com.comp2042.model.coins;
 
+import com.comp2042.model.CustomLevel;
 import com.comp2042.model.Difficulty;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
+import com.comp2042.model.PoisonRule;
 import com.comp2042.model.Snake;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -43,7 +45,7 @@ class CoinFactoryTest {
         assertInstanceOf(RainbowCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(2)));
         assertInstanceOf(BlueCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(3)));
         assertInstanceOf(SilverCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(4)));
-        assertInstanceOf(PoisonCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(5)));
+        assertInstanceOf(PoisonCoin.class, CoinFactory.createCoin(new Game(GRID_W, GRID_H, true, Difficulty.HARD), snake, obstacle, fixedRoll(5)));
         assertInstanceOf(BonusCoin.class, CoinFactory.createCoin(game, snake, obstacle, fixedRoll(6)));
     }
 
@@ -51,7 +53,7 @@ class CoinFactoryTest {
     void createCoin_withNonPowerUpRolls_returnsBaseCoin() {
         Game game = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);
 
-        int[] baseRolls = {0, 7, 12};   // 0 and 11 are the edges of the range 0..11
+        int[] baseRolls = {0, 7, 12};   // 0 and 12 are the edges of the range 0..12
         for (int roll : baseRolls) {
             Coin coin = CoinFactory.createCoin(game, snake, obstacle, fixedRoll(roll));
             assertEquals(Coin.class, coin.getClass());
@@ -76,6 +78,7 @@ class CoinFactoryTest {
 
         assertEquals(Coin.class, coin.getClass());
     }
+
     @Test
     void createCoin_whenPowerUpDisabled_alwaysReturnsBaseCoin() {
         Game noPowerUpGame = new Game(GRID_W, GRID_H, false, Difficulty.NORMAL);
@@ -122,7 +125,33 @@ class CoinFactoryTest {
     @Test
     void createCoin_withNullGame_throwsException() {
         assertThrows(NullPointerException.class,
-                () -> CoinFactory.createCoin(null, snake, obstacle));
+                () -> CoinFactory.createCoin(null, snake, obstacle)
+        );
+    }
+
+    @Test
+    void createCoin_poisonRoll_followsThePoisonRuleOfTheLevel() {
+        Game easy = new Game(GRID_W, GRID_H, true, Difficulty.EASY);      // never
+        Game medium = new Game(GRID_W, GRID_H, true, Difficulty.NORMAL);  // only with obstacles
+        Game hard = new Game(GRID_W, GRID_H, true, Difficulty.HARD);      // always
+
+        assertEquals(Coin.class, CoinFactory.createCoin(easy, snake, obstacle, fixedRoll(5)).getClass());
+        assertEquals(Coin.class, CoinFactory.createCoin(medium, snake, obstacle, fixedRoll(5)).getClass());
+        assertInstanceOf(PoisonCoin.class, CoinFactory.createCoin(hard, snake, obstacle, fixedRoll(5)));
+
+        obstacle.add(new Point(1, 1));       // now an obstacle exists
+
+        assertInstanceOf(PoisonCoin.class, CoinFactory.createCoin(medium, snake, obstacle, fixedRoll(5)));
+        assertEquals(Coin.class, CoinFactory.createCoin(easy, snake, obstacle, fixedRoll(5)).getClass());
+    }
+
+    @Test
+    void createCoin_withCustomLevelWithoutPoison_neverGivesPoisonCoin() {
+        Game custom = new Game(GRID_W, GRID_H, true, new CustomLevel(10, PoisonRule.NONE, false));
+
+        Coin coin = CoinFactory.createCoin(custom, snake, obstacle, fixedRoll(5));
+
+        assertEquals(Coin.class, coin.getClass());
     }
 
     private void assertValidPosition(Coin coin) {
