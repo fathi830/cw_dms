@@ -1,6 +1,6 @@
 package com.comp2042.model.coins;
 
-import com.comp2042.model.Difficulty;
+import com.comp2042.model.level.Difficulty;
 import com.comp2042.model.Direction;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;

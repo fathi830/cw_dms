@@ -1,6 +1,7 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coins.Coin;
+import com.comp2042.model.level.ObstacleRule;
 
 import java.awt.*;
 import java.util.ArrayList;

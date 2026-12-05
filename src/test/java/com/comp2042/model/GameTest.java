@@ -1,10 +1,11 @@
 package com.comp2042.model;
 
+import com.comp2042.model.level.CustomLevel;
+import com.comp2042.model.level.Difficulty;
+import com.comp2042.model.level.ObstacleRule;
+import com.comp2042.model.level.PoisonRule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 

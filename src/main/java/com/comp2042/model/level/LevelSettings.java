@@ -1,4 +1,4 @@
-package com.comp2042.model;
+package com.comp2042.model.level;
 
 /** The rules of a level. A level can be fixed (Difficulty) or chosen by the player (CustomLevel). */
 public interface LevelSettings {

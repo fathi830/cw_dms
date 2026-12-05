@@ -1,7 +1,7 @@
 package com.comp2042.view;
 
-import com.comp2042.model.CustomLevel;
-import com.comp2042.model.PoisonRule;
+import com.comp2042.model.level.CustomLevel;
+import com.comp2042.model.level.PoisonRule;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;

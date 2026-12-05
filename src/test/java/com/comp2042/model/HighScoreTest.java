@@ -1,5 +1,8 @@
 package com.comp2042.model;
 
+import com.comp2042.model.level.CustomLevel;
+import com.comp2042.model.level.Difficulty;
+import com.comp2042.model.level.PoisonRule;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

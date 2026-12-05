@@ -2,8 +2,9 @@ package com.comp2042.model;
 
 import com.comp2042.model.coins.Coin;
 
-import java.awt.*;
+import java.awt.Point;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class Snake {
@@ -103,7 +104,7 @@ public class Snake {
         return body.contains(head);
     }
 
-    public ArrayList<Point> getBody() {
+    public List<Point> getBody() {
         return new ArrayList<>(body);
     }
 

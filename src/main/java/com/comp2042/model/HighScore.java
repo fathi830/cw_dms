@@ -1,5 +1,7 @@
 package com.comp2042.model;
 
+import com.comp2042.model.level.LevelSettings;
+
 import java.util.HashMap;
 import java.util.Map;
 

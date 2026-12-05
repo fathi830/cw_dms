@@ -1,4 +1,4 @@
-package com.comp2042.model;
+package com.comp2042.model.level;
 
 /** The levels of the game. Each level has its own speed, border, goal and rules. */
 public enum Difficulty implements LevelSettings {
