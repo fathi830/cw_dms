@@ -75,78 +75,77 @@ public class MainMenuController implements CustomLevelActions {
     // Hover events for Easy
     @FXML
     private void showEasyDesc() {
-        easyDescLabel.setVisible(true);
-        menuSnake.pause();
+        showDescription(easyDescLabel);
     }
 
     @FXML
     private void hideEasyDesc() {
-        easyDescLabel.setVisible(false);
-        menuSnake.resume();
+        hideDescription(easyDescLabel);
     }
 
     // Hover events for Medium
     @FXML
     private void showMediumDesc() {
-        mediumDescLabel.setVisible(true);
-        menuSnake.pause();
+        showDescription(mediumDescLabel);
     }
 
     @FXML
     private void hideMediumDesc() {
-        mediumDescLabel.setVisible(false);
-        menuSnake.resume();
+        hideDescription(mediumDescLabel);
     }
 
     // Hover events for Hard
     @FXML
     private void showHardDesc() {
-        hardDescLabel.setVisible(true);
-        menuSnake.pause();
+        showDescription(hardDescLabel);
     }
 
     @FXML
     private void hideHardDesc() {
-        hardDescLabel.setVisible(false);
-        menuSnake.resume();
+        hideDescription(hardDescLabel);
     }
 
     // Hover events for Extreme
     @FXML
     private void showExtremeDesc() {
-        extremeDescLabel.setVisible(true);
-        menuSnake.pause();
+        showDescription(extremeDescLabel);
     }
 
     @FXML
     private void hideExtremeDesc() {
-        extremeDescLabel.setVisible(false);
-        menuSnake.resume();
+        hideDescription(extremeDescLabel);
     }
 
     // Hover events for Custom
     @FXML
     private void showCustomDesc() {
-        customDescLabel.setVisible(true);
-        menuSnake.pause();
+        showDescription(customDescLabel);
     }
 
     @FXML
     private void hideCustomDesc() {
-        customDescLabel.setVisible(false);
-        menuSnake.resume();
+        hideDescription(customDescLabel);
     }
 
     // Hover events for Exit
     @FXML
     private void showExitDesc() {
-        exitDescLabel.setVisible(true);
-        menuSnake.pause();
+        showDescription(exitDescLabel);
     }
 
     @FXML
     private void hideExitDesc() {
-        exitDescLabel.setVisible(false);
+        hideDescription(exitDescLabel);
+    }
+
+    // Hover Helper
+    private void showDescription(Label description) {
+        description.setVisible(true);
+        menuSnake.pause();
+    }
+
+    private void hideDescription(Label description) {
+        description.setVisible(false);
         menuSnake.resume();
     }
 
@@ -185,17 +184,6 @@ public class MainMenuController implements CustomLevelActions {
     @Override
     public void onBack() {
         customMenu.setVisible(false);
-    }
-
-    // Handle snake movement
-    @FXML
-    private void pauseMenuSnake() {
-        menuSnake.pause();
-    }
-
-    @FXML
-    private void resumeMenuSnake() {
-        menuSnake.resume();
     }
 
     private void startGame(LevelSettings level) {
