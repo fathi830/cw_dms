@@ -58,7 +58,6 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
     }
 
     /**
-     * [private]
      * Runs one game step: the world applies the rules, then the sound is played and the board is drawn.
      */
     private void tick() {
@@ -74,7 +73,6 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
     }
 
     /**
-     * [private]
      * Plays the sound that fits what happened.
      *
      * @param result what happened in the step
@@ -99,7 +97,6 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
     }
 
     /**
-     * [private]
      * Shows 3, 2, 1. After that the snake starts to move.
      */
     private void beginCountdown() {
@@ -110,7 +107,6 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
     }
 
     /**
-     * [private]
      * One second of the countdown has passed: counts down and shows the new number.
      */
     private void countdownStep() {
@@ -121,7 +117,6 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
     }
 
     /**
-     * [private]
      * Hides the number and starts the snake.
      */
     private void finishCountdown() {
@@ -140,7 +135,6 @@ public class GameController implements SpeedControl, PauseActions, GameCommands 
     }
 
     /**
-     * [private]
      * Stops the game and the countdown and shows the pause box.
      */
     private void openPauseMenu() {

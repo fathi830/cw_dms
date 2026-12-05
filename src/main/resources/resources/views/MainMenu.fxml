@@ -30,7 +30,7 @@
 
         <!-- Custom -->
         <Button layoutX="56.0" layoutY="265.0" onAction="#handleStartCustom" onMouseEntered="#showCustomDesc" onMouseExited="#hideCustomDesc" prefHeight="39.0" prefWidth="115.0" text="Custom" />
-        <Label fx:id="customDescLabel" layoutX="189.0" layoutY="246.0" prefHeight="70.0" prefWidth="338.0" style="-fx-font-size: 13px;" text="You choose speed, power-ups, poison&#10;and blinking obstacles.&#10;No win. Survive and score." visible="false" />
+        <Label fx:id="customDescLabel" layoutX="189.0" layoutY="246.0" prefHeight="70.0" prefWidth="338.0" style="-fx-font-size: 13px;" text="You choose speed, power-ups,&#10;poison and blinking obstacles.&#10;No win. Survive and score." visible="false" />
 
         <!-- Exit -->
         <Button id="exitButton" layoutX="56.0" layoutY="327.0" onAction="#handleExit" onMouseEntered="#showExitDesc" onMouseExited="#hideExitDesc" prefHeight="39.0" prefWidth="115.0" text="Exit" />

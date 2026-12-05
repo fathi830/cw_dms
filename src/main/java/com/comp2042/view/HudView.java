@@ -127,7 +127,6 @@ public class HudView implements GameObserver {
     }
 
     /**
-     * [private]
      * Makes a label with the style of the game.
      *
      * @param id the CSS id
@@ -142,7 +141,6 @@ public class HudView implements GameObserver {
     }
 
     /**
-     * [private]
      * Makes the text of the coins label.
      *
      * @param coinsEaten the coins eaten
@@ -157,7 +155,6 @@ public class HudView implements GameObserver {
     }
 
     /**
-     * [private]
      * Makes the CSS for a font size.
      *
      * @param baseSize the normal size

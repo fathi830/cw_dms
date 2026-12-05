@@ -63,7 +63,7 @@ public class MenuSnakeAnimation {
         crawl.play();
     }
 
-    /** [private]  Makes the head, the body pieces and the tail. */
+    /** Makes the head, the body pieces and the tail. */
     private void buildSnake() {
         // The head is at the top, the tail at the bottom, because the snake goes up.
         addPiece("resources/views/res/snakehead.png", FACING_UP_ANGLE, 0);

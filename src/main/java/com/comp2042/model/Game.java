@@ -255,28 +255,28 @@ public class Game {
         observers.add(observer);
     }
 
-    /** [private] Tells all observers about coins eaten changes. */
+    /** Tells all observers about coins eaten changes. */
     private void notifyCoinsEatenChanged() {
         for (GameObserver o : observers) {
             o.onCoinsEatenChanged(coinsEaten);
         }
     }
 
-    /** [private] Tells all observers about high score changes. */
+    /** Tells all observers about high score changes. */
     private void notifyHighScoreChanged() {
         for (GameObserver o : observers) {
             o.onHighScoreChanged(getHighScore());
         }
     }
 
-    /** [private] Tells all observers about score changes. */
+    /** Tells all observers about score changes. */
     private void notifyScoreChanged() {
         for (GameObserver o : observers) {
             o.onScoreChanged(getScorePoints());
         }
     }
 
-    /** [private] Tells all observers about game won. */
+    /** Tells all observers about game won. */
     private void notifyGameWon() {
         for (GameObserver o : observers) {
             o.onGameWon(gameWon());

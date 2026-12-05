@@ -26,6 +26,7 @@ public class CustomLevelMenu extends VBox {
     private final ChoiceBox<String> poisonChoice = new ChoiceBox<>();
     private final CheckBox blinkingBox = new CheckBox("Blinking obstacles");
     private final CheckBox powerUpBox = new CheckBox("Power-up coins");
+    private final CheckBox wrapBox = new CheckBox("Go through walls");
 
     /**
      * Builds the box with the settings.
@@ -50,6 +51,7 @@ public class CustomLevelMenu extends VBox {
         poisonChoice.getSelectionModel().select(0);
 
         blinkingBox.setStyle(TEXT_STYLE);
+        wrapBox.setStyle(TEXT_STYLE);
 
         powerUpBox.setStyle(TEXT_STYLE);
         powerUpBox.setSelected(true);                                           // on by default
@@ -69,6 +71,7 @@ public class CustomLevelMenu extends VBox {
                 powerUpBox,
                 createRow("Poison", poisonChoice),
                 blinkingBox,
+                wrapBox,
                 buttons
         );
     }
@@ -84,12 +87,12 @@ public class CustomLevelMenu extends VBox {
                 speedSpinner.getValue(),
                 poison,
                 blinkingBox.isSelected(),
-                powerUpBox.isSelected()
+                powerUpBox.isSelected(),
+                wrapBox.isSelected()
         );
     }
 
     /**
-     * [private]
      * Makes a row with a text and a control.
      *
      * @param text the text on the left
@@ -106,7 +109,6 @@ public class CustomLevelMenu extends VBox {
     }
 
     /**
-     * [private]
      * Makes a button of the menu size.
      *
      * @param text the text on the button

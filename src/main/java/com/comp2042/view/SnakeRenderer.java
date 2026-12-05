@@ -49,7 +49,6 @@ public class SnakeRenderer {
     }
 
     /**
-     * [private]
      * Chooses the image of a body piece:
      * tail, straight or bend.
      *
@@ -98,7 +97,6 @@ public class SnakeRenderer {
     }
 
     /**
-     * [private]
      * Direction from one cell to an adjacent cell, handling border wrapping.
      *
      * @param from the first cell
@@ -114,7 +112,6 @@ public class SnakeRenderer {
     }
 
     /**
-     * [private]
      * Gives an image turned by an angle.
      * It is made once and kept.
      *
