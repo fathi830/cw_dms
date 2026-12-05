@@ -183,7 +183,6 @@ public class Obstacle {
     }
 
     /**
-     * [private]
      * Puts obstacles on random free cells.
      *
      * @param snake the snake to avoid

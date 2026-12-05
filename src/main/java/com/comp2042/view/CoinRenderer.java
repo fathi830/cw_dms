@@ -38,7 +38,6 @@ public class CoinRenderer {
     }
 
     /**
-     * [private]
      * Loads an image once and keeps it.
      *
      * @param path the path of the image

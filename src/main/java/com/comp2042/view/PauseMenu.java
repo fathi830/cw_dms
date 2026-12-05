@@ -43,7 +43,6 @@ public class PauseMenu extends VBox {
     }
 
     /**
-     * [private]
      * Makes a button of the menu size.
      *
      * @param text the text on the button

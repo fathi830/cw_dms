@@ -3,10 +3,10 @@ package com.comp2042.model.level;
 /** The obstacle settings of a level. */
 public enum ObstacleRule {
 
-    /** NONE = no obstacles at the start, they never blink or move */
+    /** no obstacles at the start, they never blink or move */
     NONE(0, 0, 0, 0),
 
-    /** MEMORY = obstacles at the start that blink and move */
+    /** obstacles at the start that blink and move */
     MEMORY(8, 6, 14, 150);
 
     private final int startAmount;

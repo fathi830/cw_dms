@@ -93,7 +93,6 @@ public class CustomLevelMenu extends VBox {
     }
 
     /**
-     * [private]
      * Makes a row with a text and a control.
      *
      * @param text the text on the left
@@ -110,7 +109,6 @@ public class CustomLevelMenu extends VBox {
     }
 
     /**
-     * [private]
      * Makes a button of the menu size.
      *
      * @param text the text on the button

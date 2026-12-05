@@ -137,7 +137,7 @@ public class GameWorld {
         return poisonField;
     }
 
-    /** [private]  Makes a new snake in the middle, a new coin and the start obstacles.*/
+    /** Makes a new snake in the middle, a new coin and the start obstacles.*/
     private void createSnakeAndCoin() {
         snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
@@ -145,7 +145,6 @@ public class GameWorld {
     }
 
     /**
-     * [private]
      * Handles a step where the snake is on the coin.
      *
      * @param speedControl is told if the speed changes
@@ -173,7 +172,6 @@ public class GameWorld {
     }
 
     /**
-     * [private]
      * Handles a step where the snake is not on the coin:
      * poison or a normal move.
      *
@@ -201,7 +199,6 @@ public class GameWorld {
     }
 
     /**
-     * [private]
      * Makes the next coin.
      *
      * @return a new coin

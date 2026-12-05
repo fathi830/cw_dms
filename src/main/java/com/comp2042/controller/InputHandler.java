@@ -69,7 +69,7 @@ public class InputHandler {
     }
 
     /**
-     * [private]  Finds the direction of an arrow key.
+     * Finds the direction of an arrow key.
      *
      * @param code the key
      *

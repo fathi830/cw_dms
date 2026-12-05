@@ -39,7 +39,6 @@ public class SoundManager {
     }
 
     /**
-     * [private]
      * Loads one sound file.
      *
      * @param sound the sound to load
@@ -57,7 +56,7 @@ public class SoundManager {
         }
     }
 
-    /** [private]  Stops every sound that is playing. */
+    /** Stops every sound that is playing. */
     private void stopAll() {
         for (AudioClip clip : clips.values()) {
             clip.stop();

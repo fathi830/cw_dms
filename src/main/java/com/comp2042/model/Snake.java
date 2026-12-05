@@ -73,7 +73,6 @@ public class Snake {
     }
 
     /**
-     * [private]
      * Puts the head back on its old cell, removes the piece that move added, and marks the snake dead.
      *
      * @param previous the cell before the move
@@ -85,7 +84,6 @@ public class Snake {
     }
 
     /**
-     * [private]
      * Moves the head to the other side of the grid.
      *
      * @param dir the direction of the move
@@ -127,7 +125,6 @@ public class Snake {
     }
 
     /**
-     * [private]
      * Tells if the head is outside the grid.
      *
      * @return true if outside

@@ -38,7 +38,7 @@ public class MainMenuController implements CustomLevelActions {
     private static final int X_VALUE = 20;
 
     /** The height of game window */
-    private static final int Y_VALUE = 40;
+    private static final int Y_VALUE = 20;
 
     /** The distance between end of window (left) and the main menu snake  */
     private static final double MENU_SNAKE_X = 470.0;
@@ -236,7 +236,6 @@ public class MainMenuController implements CustomLevelActions {
     }
 
     /**
-     * [private]
      * Opens the game window for a level and closes the menu.
      *
      * @param level the rules of the game
@@ -254,7 +253,6 @@ public class MainMenuController implements CustomLevelActions {
     }
 
     /**
-     * [private]
      * Creates the game, the controller and the scene.
      *
      * @param gameStage the window of the game
