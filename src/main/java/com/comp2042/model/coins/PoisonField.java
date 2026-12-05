@@ -15,7 +15,6 @@ public class PoisonField {
     public static final int LIFETIME_TICKS = 60;
     public static final int MIN_AMOUNT = 3;
     public static final int MAX_AMOUNT = 7;
-
     private static final int SPAWN_CHANCE = 4;    // 1 in 4
     private static final int MAX_ATTEMPTS = 30;
 

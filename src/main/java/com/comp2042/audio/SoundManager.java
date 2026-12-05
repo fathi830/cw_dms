@@ -33,10 +33,6 @@ public class SoundManager {
         }
     }
 
-    public boolean isMuted() {
-        return muted;
-    }
-
     private void loadClip(GameSound sound) {
         URL url = getClass().getResource("/" + sound.getPath());
         if (url == null) {
