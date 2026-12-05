@@ -23,7 +23,7 @@ public class InputHandler {
     }
 
     public void handleRelease(KeyEvent event) {
-        heldKeys.remove(event.getCode());
+        releaseKey(event.getCode());
     }
 
     /** Handles one key press. */
@@ -70,5 +70,10 @@ public class InputHandler {
 
     public Direction getDirection() {
         return direction;
+    }
+
+    /** A key was released, so the next press counts again. */
+    void releaseKey(KeyCode code) {
+        heldKeys.remove(code);
     }
 }
