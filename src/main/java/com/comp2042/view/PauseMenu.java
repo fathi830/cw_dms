@@ -10,6 +10,11 @@ import javafx.scene.layout.VBox;
 public class PauseMenu extends VBox {
     private static final String STYLESHEET = "resources/views/styling.css";
 
+    /**
+     * Builds the box with its four buttons.
+     *
+     * @param actions what the buttons do
+     */
     public PauseMenu(PauseActions actions) {
         getStylesheets().add(STYLESHEET);
         setAlignment(Pos.CENTER);
@@ -37,6 +42,13 @@ public class PauseMenu extends VBox {
         getChildren().addAll(title, resumeButton, restartButton, menuButton, exitButton);
     }
 
+    /**
+     * [private]
+     * Makes a button of the menu size.
+     *
+     * @param text the text on the button
+     * @return the button
+     */
     private Button createButton(String text) {
         Button button = new Button(text);
         button.setPrefSize(115, 39);          // same size as the main menu buttons

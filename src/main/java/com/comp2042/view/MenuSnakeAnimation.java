@@ -21,6 +21,8 @@ public class MenuSnakeAnimation {
     private final TranslateTransition crawl;
 
     /**
+     * Creates the snake and its movement.
+     *
      * @param paneHeight the height of the menu, where the snake comes in from below
      * @param x          the horizontal place of the snake in the menu
      */
@@ -37,10 +39,16 @@ public class MenuSnakeAnimation {
         crawl.setCycleCount(Animation.INDEFINITE);    // forever
     }
 
+    /**
+     * Gives the snake.
+     *
+     * @return the node to put in the menu
+     */
     public Node getNode() {
         return snake;
     }
 
+    /** Starts the movement. */
     public void start() {
         crawl.play();
     }
@@ -55,6 +63,7 @@ public class MenuSnakeAnimation {
         crawl.play();
     }
 
+    /** [private]  Makes the head, the body pieces and the tail. */
     private void buildSnake() {
         // The head is at the top, the tail at the bottom, because the snake goes up.
         addPiece("resources/views/res/snakehead.png", FACING_UP_ANGLE, 0);
@@ -64,6 +73,13 @@ public class MenuSnakeAnimation {
         addPiece("resources/views/res/snaketail.png", FACING_UP_ANGLE, BODY_PIECES + 1);
     }
 
+    /**
+     * Adds one piece.
+     *
+     * @param imagePath the image
+     * @param angle the rotation in degrees
+     * @param position the place in the snake, 0 is the first
+     */
     private void addPiece(String imagePath, int angle, int position) {
         ImageView piece = new ImageView(new Image(imagePath));
         piece.setFitWidth(SEGMENT_SIZE);

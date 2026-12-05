@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/** Makes and keeps the two windows of the program: the main menu and the game. */
 public class ViewManager {
 
     private final Stage primaryStage = new Stage();
@@ -17,9 +18,14 @@ public class ViewManager {
 
     private final Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
 
-    public ViewManager() {
-    }
+    /** Creates the manager. The windows are made later. */
+    public ViewManager() {}
 
+    /**
+     * Loads the main menu and shows it.
+     *
+     * @throws IllegalStateException if the FXML file cannot be loaded
+     */
     public void initializeMainMenu() {
         AnchorPane root;
         try {
@@ -39,10 +45,16 @@ public class ViewManager {
         primaryStage.show();
     }
 
+    /**
+     * Gives the window of the main menu.
+     *
+     * @return the menu window
+     */
     public Stage getPrimaryStage() {
         return primaryStage;
     }
 
+    /** Makes a new window for a game. */
     public void initGameStage() {
         gameStage = new Stage();
         gameStage.setTitle("Snake Game");
@@ -50,6 +62,11 @@ public class ViewManager {
         gameStage.setResizable(false);
     }
 
+    /**
+     * Gives the window of the game.
+     *
+     * @return the game window, or null before the first game
+     */
     public Stage getGameStage() {
         return gameStage;
     }

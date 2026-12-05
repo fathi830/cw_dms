@@ -5,6 +5,12 @@ public class Countdown {
     private final int startSeconds;
     private int secondsLeft;
 
+    /**
+     * Creates a countdown.
+     *
+     * @param startSeconds the first number
+     * @throws IllegalArgumentException if it is not more than 0
+     */
     public Countdown(int startSeconds) {
         if (startSeconds <= 0) {
             throw new IllegalArgumentException("startSeconds must be more than 0");
@@ -25,10 +31,20 @@ public class Countdown {
         }
     }
 
+    /**
+     * Gives the number now.
+     *
+     * @return the seconds left
+     */
     public int getSecondsLeft() {
         return secondsLeft;
     }
 
+    /**
+     * Tells if the countdown reached 0
+     *
+     * @return true if finished
+     */
     public boolean isFinished() {
         return secondsLeft <= 0;
     }

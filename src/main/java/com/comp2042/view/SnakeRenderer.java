@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/** Draws the snake with images. The shape of each body piece comes from its two neighbours. */
 public class SnakeRenderer {
     private final ImageView imageHead = new ImageView(new Image("resources/views/res/snakehead.png"));
     private final ImageView imageBody = new ImageView(new Image("resources/views/res/snakebody.png"));
@@ -22,6 +23,17 @@ public class SnakeRenderer {
     // Rotated sprites are rendered once and reused
     private final Map<String, Image> spriteCache = new HashMap<>();
 
+    /** Creates the snake renderer. It loads the images of the snake. */
+    public SnakeRenderer() {}
+
+    /**
+     * Draws the head and all body pieces.
+     *
+     * @param gc the canvas to draw on
+     * @param snake the snake
+     * @param cellSize the size of one cell in pixels
+     * @param fullScale the size factor, 1 is normal
+     */
     public void draw(GraphicsContext gc, Snake snake, double cellSize, double fullScale) {
         double size = cellSize * fullScale;
         List<Point> body = snake.getBody();   // copy once, not per segment
@@ -36,6 +48,16 @@ public class SnakeRenderer {
         gc.drawImage(headSprite, head.x * size, head.y * size, size, size);
     }
 
+    /**
+     * [private]
+     * Chooses the image of a body piece:
+     * tail, straight or bend.
+     *
+     * @param body all body pieces
+     * @param head the head
+     * @param i the number of the piece
+     * @return the image
+     */
     private Image spriteForSegment(List<Point> body, Point head, int i) {
         Point cur = body.get(i);
         Point towardHead = (i == body.size() - 1) ? head : body.get(i + 1);
@@ -57,7 +79,13 @@ public class SnakeRenderer {
         return sprite("turn", imageTurn, bendAngle(toTail, toHead));
     }
 
-    /** snaketurnleft.png at 0° connects DOWN + LEFT; rotate clockwise from there. */
+    /**
+     * snaketurnleft.png at 0° connects DOWN + LEFT; rotate clockwise from there.
+     *
+     * @param a the first direction
+     * @param b the second direction
+     * @return the rotation in degrees
+     */
     private int bendAngle(Direction a, Direction b) {
         boolean up = a == Direction.UP || b == Direction.UP;
         boolean left = a == Direction.LEFT || b == Direction.LEFT;
@@ -69,7 +97,14 @@ public class SnakeRenderer {
         return 270;           // down + right
     }
 
-    /** Direction from one cell to an adjacent cell, handling border wrapping. */
+    /**
+     * [private]
+     * Direction from one cell to an adjacent cell, handling border wrapping.
+     *
+     * @param from the first cell
+     * @param to the next cell
+     * @return the direction, or null if the cells are not next to each other
+     */
     private Direction dirTo(Point from, Point to) {
         int dx = to.x - from.x;
         int dy = to.y - from.y;
@@ -78,6 +113,16 @@ public class SnakeRenderer {
         return Direction.fromDelta(dx, dy);
     }
 
+    /**
+     * [private]
+     * Gives an image turned by an angle.
+     * It is made once and kept.
+     *
+     * @param name the name of image
+     * @param view the image to turn
+     * @param angle the rotation in degrees
+     * @return the turned image
+     */
     private Image sprite(String name, ImageView view, double angle) {
         return spriteCache.computeIfAbsent(name + angle, k -> {
             view.setRotate(angle);

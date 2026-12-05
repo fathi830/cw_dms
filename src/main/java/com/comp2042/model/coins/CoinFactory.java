@@ -14,10 +14,27 @@ public class CoinFactory {
     private CoinFactory() {
     }
 
+    /**
+     * Makes the next coin: a normal coin, or sometimes a special one when power-ups are on.
+     *
+     * @param game the game with the size and the rules
+     * @param snake the snake to avoid
+     * @param obstacle the obstacles to avoid
+     * @return the new coin
+     */
     public static Coin createCoin(Game game, Snake snake, Obstacle obstacle) {
         return createCoin(game, snake, obstacle, DEFAULT_RANDOM);
     }
 
+    /**
+     * Same, but with a given random source, so tests can choose the roll.
+     *
+     * @param game the game with the size and the rules
+     * @param snake the snake to avoid
+     * @param obstacle the obstacles to avoid
+     * @param random the random source
+     * @return the new coin
+     */
     public static Coin createCoin(Game game, Snake snake, Obstacle obstacle, Random random) {
         int w = game.getWidth();
         int h = game.getHeight();

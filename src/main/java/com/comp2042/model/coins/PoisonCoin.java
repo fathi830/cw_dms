@@ -10,6 +10,14 @@ public class PoisonCoin extends TimedCoin {
     private static final int POINT_PENALTY = 10;
     private static final int SHRINK_AMOUNT = 3;
 
+    /**
+     * Creates a blue coin on a random free cell.
+     *
+     * @param x the width of the grid
+     * @param y the height of the grid
+     * @param snake the snake to avoid
+     * @param obstacle the obstacles to avoid
+     */
     public PoisonCoin(int x, int y, Snake snake, Obstacle obstacle) {
         super(x, y, snake, obstacle, 0, "resources/views/res/poisoncoin.png");
     }

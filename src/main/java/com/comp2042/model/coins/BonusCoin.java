@@ -8,6 +8,14 @@ public class BonusCoin extends TimedCoin {
     private static final int POINTS = 5;
     private static final int COIN_COUNT = 2;
 
+    /**
+     * Creates a blue coin on a random free cell.
+     *
+     * @param x the width of the grid
+     * @param y the height of the grid
+     * @param snake the snake to avoid
+     * @param obstacle the obstacles to avoid
+     */
     public BonusCoin(int x, int y, Snake snake, Obstacle obstacle) {
         super(x, y, snake, obstacle, POINTS, "resources/views/res/bonuscoin.png");
     }

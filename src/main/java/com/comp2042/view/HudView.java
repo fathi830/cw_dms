@@ -26,6 +26,11 @@ public class HudView implements GameObserver {
     private final Label countdownLabel;
     private final VBox statsBox;
 
+    /**
+     * Creates the labels and starts to listen to the game.
+     *
+     * @param game the game to show
+     */
     public HudView(Game game) {
         this.game = game;
 
@@ -54,7 +59,11 @@ public class HudView implements GameObserver {
         game.addObserver(this);
     }
 
-    /** Puts the labels in the pane and sets where each one goes. */
+    /**
+     * Puts the labels in the pane and sets where each one goes.
+     *
+     * @param pane the pane for the labels
+     */
     public void addTo(StackPane pane) {
         pane.getChildren().addAll(gameOverLabel, gameWonLabel, highScoreLabel, statsBox, countdownLabel);
         StackPane.setAlignment(gameOverLabel, Pos.TOP_CENTER);
@@ -63,16 +72,26 @@ public class HudView implements GameObserver {
         StackPane.setAlignment(statsBox, Pos.BOTTOM_RIGHT);
     }
 
+    /**
+     * Shows a number of the countdown.
+     *
+     * @param seconds the number to show
+     */
     public void showCountdown(int seconds) {
         countdownLabel.setText(String.valueOf(seconds));
         countdownLabel.setVisible(true);
     }
 
+    /** Hides the countdown number. */
     public void hideCountdown() {
         countdownLabel.setVisible(false);
     }
 
-    /** Makes the text bigger or smaller, like the board. 1 is the normal size. */
+    /**
+     * Makes the text bigger or smaller, like the board. 1 is the normal size.
+     *
+     * @param scale the size factor, 1 is normal
+     */
     public void setScale(double scale) {
         gameOverLabel.setStyle(fontSize(BIG_FONT_SIZE, scale));
         gameWonLabel.setStyle(fontSize(BIG_FONT_SIZE, scale));
@@ -107,6 +126,14 @@ public class HudView implements GameObserver {
         highScoreLabel.setText("Best: " + highScore);
     }
 
+    /**
+     * [private]
+     * Makes a label with the style of the game.
+     *
+     * @param id the CSS id
+     * @param text the first text
+     * @return the label
+     */
     private Label createLabel(String id, String text) {
         Label label = new Label(text);
         label.setId(id);
@@ -114,6 +141,13 @@ public class HudView implements GameObserver {
         return label;
     }
 
+    /**
+     * [private]
+     * Makes the text of the coins label.
+     *
+     * @param coinsEaten the coins eaten
+     * @return for example "Coins: 7/25", or "Coins: 7" if there is no goal
+     */
     private String coinsText(int coinsEaten) {
         int goal = game.getCoinsToWin();
         if (goal <= 0) {
@@ -122,6 +156,14 @@ public class HudView implements GameObserver {
         return "Coins: " + coinsEaten + "/" + goal;
     }
 
+    /**
+     * [private]
+     * Makes the CSS for a font size.
+     *
+     * @param baseSize the normal size
+     * @param scale the size factor
+     * @return the CSS text
+     */
     private String fontSize(double baseSize, double scale) {
         return "-fx-font-size: " + (baseSize * scale) + ";";
     }
