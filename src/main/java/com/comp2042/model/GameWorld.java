@@ -20,7 +20,10 @@ public class GameWorld {
     private Snake snake;
     private Coin coin;
 
-    /** Creates the world of a new game: a snake in the middle, one coin and the start obstacles. */
+    /** Creates the world of a new game: a snake in the middle, one coin and the start obstacles.
+     *
+     * @param game the game that this world belongs to
+     */
     public GameWorld(Game game) {
         this.game = Objects.requireNonNull(game, "game");
         this.obstacle = new Obstacle(game.getWidth(), game.getHeight(), game.getObstacleRule());
@@ -80,37 +83,74 @@ public class GameWorld {
         createSnakeAndCoin();
     }
 
-    /** @return true if the snake is dead or the player has won */
+    /**
+     * Tells if the round is over.
+     *
+     * @return true if the snake is dead or the player has won
+     */
     public boolean isFinished() {
         return snake.isDead() || game.gameWon();
     }
 
+    /**
+     * Gives the state of the game.
+     *
+     * @return the game
+     */
     public Game getGame() {
         return game;
     }
 
+    /**
+     * Gives the snake. It is a new snake after a reset.
+     *
+     * @return the current snake
+     */
     public Snake getSnake() {
         return snake;
     }
 
+    /**
+     * Gives the coin on the board.
+     *
+     * @return the current coin
+     */
     public Coin getCoin() {
         return coin;
     }
 
+    /**
+     * Gives the obstacles.
+     *
+     * @return the obstacles
+     */
     public Obstacle getObstacle() {
         return obstacle;
     }
 
+    /**
+     * Gives the poison on the board.
+     *
+     * @return the poison field
+     */
     public PoisonField getPoisonField() {
         return poisonField;
     }
 
+    /** [private]  Makes a new snake in the middle, a new coin and the start obstacles.*/
     private void createSnakeAndCoin() {
         snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
         obstacle.placeStartObstacles(snake, coin);
     }
 
+    /**
+     * [private]
+     * Handles a step where the snake is on the coin.
+     *
+     * @param speedControl is told if the speed changes
+     * @return WON, ATE_POISON or ATE_COIN
+     */
     private StepResult eatCoin(SpeedControl speedControl) {
         boolean harmful = coin.isHarmful();
 
@@ -132,6 +172,14 @@ public class GameWorld {
         return StepResult.ATE_COIN;
     }
 
+    /**
+     * [private]
+     * Handles a step where the snake is not on the coin:
+     * poison or a normal move.
+     *
+     * @param speedControl is told if the speed changes
+     * @return ATE_POISON or MOVED
+     */
     private StepResult moveWithoutCoin(SpeedControl speedControl) {
         PoisonCoin poison = poisonField.take(snake.getHead());
         if (poison != null) {
@@ -152,6 +200,12 @@ public class GameWorld {
         }
     }
 
+    /**
+     * [private]
+     * Makes the next coin.
+     *
+     * @return a new coin
+     */
     private Coin newCoin() {
         return CoinFactory.createCoin(game, snake, obstacle);
     }

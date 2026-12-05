@@ -1,6 +1,6 @@
 package com.comp2042.model;
 
-/** Lets game objects change the game speed without knowing who controls it. */
+/** Let's game objects change the game speed without knowing who controls it. */
 public interface SpeedControl {
     /**
      * Sets the animation rate of the game loop.

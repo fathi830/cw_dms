@@ -8,7 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** The state and the rules of one game: score, coins eaten and the level. */
+/** The state of one game: points, coins eaten, game over and the rules of the level.
+ * It tells its observers when something changes.
+ */
 public class Game {
     private static final int COINS_PER_SPEED_UP = 5;
 
@@ -23,10 +25,29 @@ public class Game {
     private int scorePoints;
     private boolean gameOver = false;
 
+    /**
+     * Creates a game with its own high score table.
+     *
+     * @param x the width of the grid in cells
+     * @param y the height of the grid in cells
+     * @param powerUp true if special coins are allowed
+     * @param level the rules of the level
+     *
+     * @throws NullPointerException if level is null
+     */
     public Game(int x, int y, boolean powerUp, LevelSettings level) {
         this(x, y, powerUp, level, new HighScore());
     }
 
+    /**
+     * Creates a game that uses a given high score table, so many games can share it.
+     *
+     * @param x the width of the grid in cells
+     * @param y the height of the grid in cells
+     * @param powerUp true if special coins are allowed
+     * @param level the rules of the level
+     * @param highScore the table of the best scores
+     */
     public Game(int x, int y, boolean powerUp, LevelSettings level, HighScore highScore) {
         this.level = Objects.requireNonNull(level, "level");
         this.highScore = Objects.requireNonNull(highScore, "highScore");
@@ -37,52 +58,10 @@ public class Game {
     }
 
     /**
-     * Returns the current speed. In levels with a speed step it grows with the coins eaten.
-     *
-     * @return the speed
+     * Starts a new round:
+     * points and coins go back to 0 and game over and win are cleared.
+     * The high score stays.
      */
-    public double getSpeed() {
-        int speedUps = coinsEaten / COINS_PER_SPEED_UP;      // whole number: 7 / 5 = 1
-        return level.getSpeed() + speedUps * level.getSpeedStep();
-    }
-
-    public int getWidth() {
-        return width;
-    }
-
-    public int getHeight() {
-        return height;
-    }
-
-    public int getScorePoints() {
-        return scorePoints;
-    }
-
-    public boolean isPowerUp() {
-        return powerUp;
-    }
-
-    public boolean isNoBorder() {
-        return noBorder;
-    }
-
-    public void addObserver(GameObserver observer) {
-        observers.add(observer);
-    }
-
-    public boolean gameWon() {
-        int goal = level.getCoinsToWin();
-        return goal > 0 && coinsEaten >= goal;     // goal 0 means: this level can never be won
-    }
-
-    public int getCoinsEaten() {
-        return coinsEaten;
-    }
-
-    public int getCoinsToWin() {
-        return level.getCoinsToWin();
-    }
-
     public void resetScore() {
         coinsEaten = 0;
         scorePoints = 0;
@@ -92,6 +71,13 @@ public class Game {
         setGameOver(false);
     }
 
+    /**
+     * Adds points.
+     * A negative number takes points away, but the points never go below 0.
+     * It also updates the high score.
+     *
+     * @param n the points to add
+     */
     public void addPoints(int n) {
         scorePoints = Math.max(0, scorePoints + n);
         notifyScoreChanged();
@@ -100,12 +86,14 @@ public class Game {
         }
     }
 
+    /** Counts one eaten coin. */
     public void incCoinsEaten() {
         addCoinsEaten(1);
     }
 
     /**
-     * Adds eaten coins. In a level with a goal, the number never goes above the goal.
+     * Counts eaten coins.
+     * In a level with a goal the number never goes above the goal.
      *
      * @param amount how many coins to add (not negative)
      * @throws IllegalArgumentException if the amount is negative
@@ -123,19 +111,11 @@ public class Game {
         notifyGameWon();
     }
 
-    private void notifyScoreChanged() {
-        for (GameObserver o : observers) {
-            o.onScoreChanged(getScorePoints());
-        }
-    }
-
-    private void notifyGameWon() {
-        for (GameObserver o : observers) {
-            o.onGameWon(gameWon());
-        }
-    }
-
-    /** Sets the game over state. The observers are told only when it changes. */
+    /**
+     * Sets the game over state. The observers are told only when it changes.
+     *
+     * @param isOver true if the snake died
+     */
     public void setGameOver(boolean isOver) {
         if (gameOver == isOver) {
             return;
@@ -146,31 +126,160 @@ public class Game {
         }
     }
 
+    /**
+     * Tells if the player has won. A level without a goal can never be won.
+     *
+     * @return true if the coin goal is reached
+     */
+    public boolean gameWon() {
+        int goal = level.getCoinsToWin();
+        return goal > 0 && coinsEaten >= goal;     // goal 0 means: this level can never be won
+    }
+
+    /**
+     * Gives the current speed.
+     * In a level with a speed step it grows with the coins eaten.
+     *
+     * @return the speed in steps per second
+     */
+    public double getSpeed() {
+        int speedUps = coinsEaten / COINS_PER_SPEED_UP;      // whole number: 7 / 5 = 1
+        return level.getSpeed() + speedUps * level.getSpeedStep();
+    }
+
+    /**
+     * Gives the width of the grid.
+     *
+     * @return the number of cells in a row
+     */
+    public int getWidth() {
+        return width;
+    }
+
+    /**
+     * Gives the height of the grid.
+     *
+     * @return the number of cells in a column
+     */
+    public int getHeight() {
+        return height;
+    }
+
+    /**
+     * Gives the points of the player.
+     *
+     * @return the points
+     */
+    public int getScorePoints() {
+        return scorePoints;
+    }
+
+    /**
+     * Tells if special coins are allowed.
+     *
+     * @return true if power-ups are on
+     */
+    public boolean isPowerUp() {
+        return powerUp;
+    }
+
+    /**
+     * Tells if the snake can go through the walls in this level.
+     *
+     * @return true if there are no walls
+     */
+    public boolean isNoBorder() {
+        return noBorder;
+    }
+
+    /**
+     * Gives the coins eaten in this round.
+     *
+     * @return the number of coins
+     */
+    public int getCoinsEaten() {
+        return coinsEaten;
+    }
+
+    /**
+     * Gives the goal of the level.
+     *
+     * @return the number of coins needed to win, or 0 if there is no goal
+     */
+    public int getCoinsToWin() {
+        return level.getCoinsToWin();
+    }
+
+    /**
+     * Tells if the snake died.
+     *
+     * @return if the game is over
+     */
     public boolean isGameOver() {
         return gameOver;
     }
 
+    /**
+     * Gives the best score of this level.
+     *
+     * @return the high score
+     */
     public int getHighScore() {
         return highScore.get(level);
     }
 
+    /**
+     * Tells when poison may appear in this level.
+     *
+     * @return the poison rule
+     */
+    public PoisonRule getPoisonRule() {
+        return level.getPoisonRule();
+    }
+
+    /**
+     * Tells how obstacles behave in this level.
+     *
+     * @return the obstacle rule
+     */
+    public ObstacleRule getObstacleRule() {
+        return level.getObstacleRule();
+    }
+
+    /**
+     * Registers someone who wants to know about changes.
+     *
+     * @param observer the observer to add
+     */
+    public void addObserver(GameObserver observer) {
+        observers.add(observer);
+    }
+
+    /** [private] Tells all observers about coins eaten changes. */
     private void notifyCoinsEatenChanged() {
         for (GameObserver o : observers) {
             o.onCoinsEatenChanged(coinsEaten);
         }
     }
 
+    /** [private] Tells all observers about high score changes. */
     private void notifyHighScoreChanged() {
         for (GameObserver o : observers) {
             o.onHighScoreChanged(getHighScore());
         }
     }
 
-    public PoisonRule getPoisonRule() {
-        return level.getPoisonRule();
+    /** [private] Tells all observers about score changes. */
+    private void notifyScoreChanged() {
+        for (GameObserver o : observers) {
+            o.onScoreChanged(getScorePoints());
+        }
     }
 
-    public ObstacleRule getObstacleRule() {
-        return level.getObstacleRule();
+    /** [private] Tells all observers about game won. */
+    private void notifyGameWon() {
+        for (GameObserver o : observers) {
+            o.onGameWon(gameWon());
+        }
     }
 }

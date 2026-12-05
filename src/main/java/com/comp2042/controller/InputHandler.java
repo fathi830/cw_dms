@@ -14,19 +14,39 @@ public class InputHandler {
     private Direction direction = Direction.LEFT;
     private boolean turnedThisStep = false;
 
+    /**
+     * Creates the handler.
+     *
+     * @param commands what the keys can ask the game to do
+     */
     public InputHandler(GameCommands commands) {
         this.commands = commands;
     }
 
+    /**
+     * Handles a key press from the scene.
+     *
+     * @param event the key event
+     */
     public void handle(KeyEvent event) {
         handleKey(event.getCode());
     }
 
+    /**
+     * Handles a key release from the scene.
+     *
+     * @param event the key event
+     */
     public void handleRelease(KeyEvent event) {
         releaseKey(event.getCode());
     }
 
-    /** Handles one key press. */
+    /**
+     * Handles one key press.
+     * A key that only repeats because it is held down is ignored, except for turning.
+     *
+     * @param code the key
+     */
     void handleKey(KeyCode code) {
         boolean firstPress = heldKeys.add(code);     // false if the key is only repeating
 
@@ -48,6 +68,13 @@ public class InputHandler {
         if (code == KeyCode.M) commands.toggleMute();
     }
 
+    /**
+     * [private]  Finds the direction of an arrow key.
+     *
+     * @param code the key
+     *
+     * @return the direction, or null if it is not an arrow key
+     */
     private Direction toDirection(KeyCode code) {
         return switch (code) {
             case UP -> Direction.UP;
@@ -58,6 +85,7 @@ public class InputHandler {
         };
     }
 
+    /** Puts the direction back to left and allows a turn. */
     public void resetInput() {
         direction = Direction.LEFT;
         turnedThisStep = false;
@@ -68,11 +96,20 @@ public class InputHandler {
         turnedThisStep = false;
     }
 
+    /**
+     * Gives the direction of the snake.
+     *
+     * @return the direction the snake goes now
+     */
     public Direction getDirection() {
         return direction;
     }
 
-    /** A key was released, so the next press counts again. */
+    /**
+     * Remembers that a key was released, so the next press counts again.
+     *
+     * @param code the key
+     */
     void releaseKey(KeyCode code) {
         heldKeys.remove(code);
     }

@@ -22,6 +22,11 @@ public class BoardView {
     private final SnakeRenderer snakeRenderer = new SnakeRenderer();
     private double scale = 1;
 
+    /**
+     *  Creates the board for a world.
+     *
+     * @param world the world to draw
+     */
     public BoardView(GameWorld world) {
         this.world = world;
         Game game = world.getGame();
@@ -32,7 +37,12 @@ public class BoardView {
         this.gc = canvas.getGraphicsContext2D();
     }
 
-    /** Big grids use smaller cells so the window still fits on the screen. */
+    /**
+     * Big grids use smaller cells so the window still fits on the screen.
+     *
+     * @param gridHeight the number of rows
+     * @return the size of one cell in pixels
+     */
     static double cellSizeFor(int gridHeight) {
         if (gridHeight > 50) {
             return 10;
@@ -53,21 +63,40 @@ public class BoardView {
         obstacleRenderer.draw(gc, world.getObstacle(), cellSize, scale);
     }
 
-    /** Makes the board bigger or smaller. 1 is the normal size. */
+    /**
+     * Makes the board bigger or smaller. 1 is the normal size.
+     *
+     * @param scale the size factor, 1 is normal
+     */
     public void setScale(double scale) {
         this.scale = scale;
         canvas.setWidth(initialWidth * scale);
         canvas.setHeight(initialHeight * scale);
     }
 
+    /**
+     * Gives the canvas.
+     *
+     * @return the canvas to put in the scene
+     */
     public Canvas getCanvas() {
         return canvas;
     }
 
+    /**
+     *  Gives the width at normal size.
+     *
+     * @return the width in pixels
+     */
     public double getInitialWidth() {
         return initialWidth;
     }
 
+    /**
+     * Gives the height at normal size.
+     *
+     * @return the height in pixels
+     */
     public double getInitialHeight() {
         return initialHeight;
     }

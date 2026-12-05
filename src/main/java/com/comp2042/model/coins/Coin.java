@@ -16,6 +16,16 @@ public class Coin {
     private final String imagePath;
     private final int points;
 
+    /**
+     * Creates a coin on a random free cell that is not on the snake or an obstacle.
+     *
+     * @param x the width of the grid
+     * @param y the height of the grid
+     * @param snake the snake to avoid
+     * @param obstacle the obstacle to avoid
+     * @param points the points the coin gives
+     * @param imagePath the path of the image
+     */
     public Coin(int x, int y, Snake snake, Obstacle obstacle, int points, String imagePath) {
         this.points = points;
         this.imagePath = imagePath;
@@ -29,11 +39,27 @@ public class Coin {
         this.pos = candidate;
     }
 
+    /**
+     * Creates a normal red coin worth 5 points.
+     *
+     * @param x the width of the grid
+     * @param y the height of the grid
+     * @param snake the snake to avoid
+     * @param obstacle the obstacle to avoid
+     */
     public Coin(int x, int y, Snake snake, Obstacle obstacle) {
         this(x, y, snake, obstacle, 5, "resources/views/res/redcoin.png");
     }
 
-    /** Applies the special effect of the coin. The base coin has none. */
+    /**
+     * Applies the special effect of the coin.
+     * The base coin has none.
+     *
+     * @param game the game
+     * @param snake the snake
+     * @param obstacle the obstacles
+     * @param speedControl is told if the speed changes
+     */
     public void applyEffect(Game game, Snake snake, Obstacle obstacle, SpeedControl speedControl) {
     }
 
@@ -77,14 +103,29 @@ public class Coin {
         return 1;
     }
 
+    /**
+     * Gives the points of the coin.
+     *
+     * @return the points
+     */
     public int getPoints() {
         return points;
     }
 
+    /**
+     * Gives the image of the coin.
+     *
+     * @return the path of the image
+     */
     public String getImagePath() {
         return imagePath;
     }
 
+    /**
+     * Gives the place of the coin.
+     *
+     * @return a copy of the cell
+     */
     public Point getPos() {
         return new Point(pos);
     }

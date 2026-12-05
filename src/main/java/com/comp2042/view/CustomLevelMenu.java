@@ -14,18 +14,23 @@ import javafx.scene.layout.VBox;
 
 /** The box where the player chooses the settings of the custom level. */
 public class CustomLevelMenu extends VBox {
+
+    /** The default speed before user changes it */
     private static final int DEFAULT_SPEED = 10;
     private static final String TEXT_STYLE = "-fx-font-size: 12px;";
 
     // The order is the same as the texts in the choice box below
-    private static final PoisonRule[] POISON_CHOICES =
-            {PoisonRule.NONE, PoisonRule.WITH_OBSTACLES, PoisonRule.ALWAYS};
+    private static final PoisonRule[] POISON_CHOICES = {PoisonRule.NONE, PoisonRule.WITH_OBSTACLES, PoisonRule.ALWAYS};
 
-    private final Spinner<Integer> speedSpinner =
-            new Spinner<>(CustomLevel.MIN_SPEED, CustomLevel.MAX_SPEED, DEFAULT_SPEED);
+    private final Spinner<Integer> speedSpinner = new Spinner<>(CustomLevel.MIN_SPEED, CustomLevel.MAX_SPEED, DEFAULT_SPEED);
     private final ChoiceBox<String> poisonChoice = new ChoiceBox<>();
     private final CheckBox blinkingBox = new CheckBox("Blinking obstacles");
 
+    /**
+     * Builds the box with the settings.
+     *
+     * @param actions what the buttons do
+     */
     public CustomLevelMenu(CustomLevelActions actions) {
         setAlignment(Pos.CENTER);
         setSpacing(12);
@@ -61,12 +66,24 @@ public class CustomLevelMenu extends VBox {
                 buttons);
     }
 
-    /** Makes the level from what the player chose. */
+    /**
+     * Makes the level from what the player chose.
+     *
+     * @return the level with the chosen settings
+     */
     private CustomLevel readChoices() {
         PoisonRule poison = POISON_CHOICES[poisonChoice.getSelectionModel().getSelectedIndex()];
         return new CustomLevel(speedSpinner.getValue(), poison, blinkingBox.isSelected());
     }
 
+    /**
+     * [private]
+     * Makes a row with a text and a control.
+     *
+     * @param text the text on the left
+     * @param control the control on the right
+     * @return the row
+     */
     private HBox createRow(String text, Region control) {
         Label label = new Label(text);
         label.setStyle(TEXT_STYLE);
@@ -76,6 +93,13 @@ public class CustomLevelMenu extends VBox {
         return row;
     }
 
+    /**
+     * [private]
+     * Makes a button of the menu size.
+     *
+     * @param text the text on the button
+     * @return the button
+     */
     private Button createButton(String text) {
         Button button = new Button(text);
         button.setPrefSize(115, 39);          // same size as the other menu buttons

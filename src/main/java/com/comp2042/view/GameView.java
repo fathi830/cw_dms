@@ -15,6 +15,11 @@ public class GameView {
     private final HudView hudView;
     private PauseMenu pauseMenu;      // made in createScene, because it needs the pause actions
 
+    /**
+     * Creates the board and the labels for a world.
+     *
+     * @param world the world to show
+     */
     public GameView(GameWorld world) {
         this.boardView = new BoardView(world);
         this.hudView = new HudView(world.getGame());
@@ -45,7 +50,12 @@ public class GameView {
         boardView.draw();
     }
 
-    /** Goes into fullscreen or out of it. The board and the text change size together. */
+    /**
+     * Goes into fullscreen or out of it. The board and the text change size together.
+     *
+     * @param fullScreen true for fullscreen
+     * @param gameStage the game window
+     */
     public void scaleToFullscreen(boolean fullScreen, Stage gameStage) {
         gameStage.setFullScreen(fullScreen);
 
@@ -60,18 +70,26 @@ public class GameView {
         boardView.draw();
     }
 
+    /**
+     * Shows a number of the countdown.
+     *
+     * @param seconds seconds the number to show
+     */
     public void showCountdown(int seconds) {
         hudView.showCountdown(seconds);
     }
 
+    /** Hides the countdown number. */
     public void hideCountdown() {
         hudView.hideCountdown();
     }
 
+    /** Shows the pause box. */
     public void showPauseMenu() {
         pauseMenu.setVisible(true);
     }
 
+    /** Hides the pause box. */
     public void hidePauseMenu() {
         pauseMenu.setVisible(false);
     }

@@ -4,7 +4,10 @@ import java.util.Objects;
 
 /** A level where the player chooses the settings. It has no win goal. */
 public class CustomLevel implements LevelSettings {
+    /** The slowest speed the player can choose. */
     public static final int MIN_SPEED = 4;
+
+    /** The fastest speed the player can choose. */
     public static final int MAX_SPEED = 25;
 
     private final double speed;
@@ -12,6 +15,8 @@ public class CustomLevel implements LevelSettings {
     private final boolean blinkingObstacles;
 
     /**
+     * Creates a level with the chosen settings.
+     *
      * @param speed             steps per second, from MIN_SPEED to MAX_SPEED
      * @param poisonRule        when poison may appear
      * @param blinkingObstacles true for hidden, blinking and moving obstacles
