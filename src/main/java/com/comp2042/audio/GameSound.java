@@ -1,4 +1,4 @@
-package com.comp2042.util;
+package com.comp2042.audio;
 
 /** All sounds of the game, and the file of each sound. */
 public enum GameSound {
