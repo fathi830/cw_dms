@@ -2,16 +2,12 @@ package com.comp2042.controller;
 
 import com.comp2042.Main;
 import com.comp2042.audio.SoundManager;
+import com.comp2042.model.Game;
 import com.comp2042.model.GameWorld;
+import com.comp2042.model.HighScore;
 import com.comp2042.model.level.CustomLevel;
 import com.comp2042.model.level.Difficulty;
-import com.comp2042.model.Game;
-import com.comp2042.model.HighScore;
 import com.comp2042.model.level.LevelSettings;
-import com.comp2042.model.Obstacle;
-import com.comp2042.model.Snake;
-import com.comp2042.model.coins.Coin;
-import com.comp2042.model.coins.PoisonField;
 import com.comp2042.view.CustomLevelActions;
 import com.comp2042.view.CustomLevelMenu;
 import com.comp2042.view.GameView;
@@ -19,13 +15,10 @@ import com.comp2042.view.MenuSnakeAnimation;
 import com.comp2042.view.ViewManager;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 /**
