@@ -323,8 +323,8 @@ New resources: coin images (`poisoncoin.png`, `bonuscoin.png`) and the sound fil
 
 ## 11. Git Workflow
 
-- `main` has the stable version. Every change was made on a branch (for example `feature/extreme-level`, `refactor/game-world`, `bug/bug-pass`, `docs/javadocs`, `test/...`) and merged with a Pull Request: #1 to #31.
-- Total number of commits: 136.
+- `main` has the stable version. Every change was made on a branch (for example `feature/extreme-level`, `refactor/game-world`, `bug/bug-pass`, `docs/javadocs`) and merged with a Pull Request: #1 to #35.
+- Total number of commits: 142.
 - Commit messages say what the problem was and what the fix is.
 
 ---
